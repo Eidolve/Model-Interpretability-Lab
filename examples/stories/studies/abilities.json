@@ -1,0 +1,69 @@
+{
+  "title": "Four abilities of a trained story model at their best, usual and worst condition",
+  "question": "How often does the model choose the right continuation in four tasks when the text is short, when it is long, and when a rival for the answer is present; and what does stating the deciding fact again add?",
+  "model": "small:tinystories-15m",
+  "data": {
+    "file": "../data/abilities-rows.jsonl"
+  },
+  "tasks": [
+    {
+      "id": "behaviour",
+      "operation": "score",
+      "by": [
+        "ability",
+        [
+          "ability",
+          "condition",
+          "support"
+        ]
+      ],
+      "note": "One record per prompt goes to behaviour.records.jsonl; `mil behavior profile` and `calibrate` read it."
+    },
+    {
+      "id": "colour-by-owner",
+      "operation": "score",
+      "by": "asked",
+      "data": {
+        "where": {
+          "ability": "whose colour",
+          "condition": "plain",
+          "support": "alone"
+        }
+      },
+      "note": "`A had a red ball. B had a blue ball. A (or B) played with the`: asked for the first or for the second owner's colour."
+    },
+    {
+      "id": "looks-first-owner",
+      "operation": "attention",
+      "heads": [
+        "L4H0",
+        "L5H1"
+      ],
+      "data": {
+        "where": {
+          "ability": "whose colour",
+          "condition": "plain",
+          "support": "alone",
+          "asked": "first owner"
+        }
+      },
+      "note": "`A had a red ball. B had a blue ball. A played with the`: the first colour at position 4, the second at 10, the asked owner at 13."
+    },
+    {
+      "id": "looks-second-owner",
+      "operation": "attention",
+      "heads": [
+        "L4H0",
+        "L5H1"
+      ],
+      "data": {
+        "where": {
+          "ability": "whose colour",
+          "condition": "plain",
+          "support": "alone",
+          "asked": "second owner"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "calibration",
+  "stages": [
+    {
+      "id": "choose",
+      "purpose": "The reference model whose known mechanism matches the method",
+      "module": "reference-models"
+    },
+    {
+      "id": "run",
+      "purpose": "The method on the reference, with its reference measurement",
+      "module": "reference-models"
+    },
+    {
+      "id": "compare",
+      "purpose": "Result against the known mechanism",
+      "module": "reference-models"
+    },
+    {
+      "id": "transfer",
+      "purpose": "The same study on the model in question",
+      "module": "upstream-tools"
+    },
+    {
+      "id": "benchmark",
+      "purpose": "Shared tasks where they exist",
+      "module": "method-benchmarks"
+    }
+  ],
+  "iteration": "Return to the stage a result calls into question; later stages keep what still holds."
+}

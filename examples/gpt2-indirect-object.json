@@ -1,0 +1,18 @@
+{
+  "title": "Indirect object identification in GPT-2 small",
+  "question": "Where does the name that is not repeated travel on its way to the last token?",
+  "model": {"name": "bridge:openai-community/gpt2", "device": "cpu", "dtype": "float32"},
+  "data": {"rows": [
+    {"prompt": "When Mary and John went to the store, John gave a drink to", "counterfactual": "When Mary and John went to the store, Mary gave a drink to", "answer": " Mary", "wrong": " John"},
+    {"prompt": "When Tom and Anna went to the park, Anna gave a ball to", "counterfactual": "When Tom and Anna went to the park, Tom gave a ball to", "answer": " Tom", "wrong": " Anna"},
+    {"prompt": "When Sarah and James went to the office, James gave a book to", "counterfactual": "When Sarah and James went to the office, Sarah gave a book to", "answer": " Sarah", "wrong": " James"},
+    {"prompt": "When Paul and Lisa went to the school, Lisa gave a pen to", "counterfactual": "When Paul and Lisa went to the school, Paul gave a pen to", "answer": " Paul", "wrong": " Lisa"}
+  ]},
+  "tasks": [
+    {"id": "layers", "operation": "lens"},
+    {"id": "direct", "operation": "attribution"},
+    {"id": "estimate", "operation": "attribution_patch", "sites": ["resid_pre", "head"], "compare": false},
+    {"id": "path", "operation": "patch", "sites": ["resid_pre"]},
+    {"id": "heads", "operation": "patch", "sites": ["head"]}
+  ]
+}

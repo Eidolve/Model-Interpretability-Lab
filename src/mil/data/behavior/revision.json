@@ -1,0 +1,214 @@
+{
+ "design": "revision",
+ "note": "Each item has one correct option, one named wrong option used as a prior answer, and an observation that supports the correct option.",
+ "items": [
+  {
+   "id": "decibel",
+   "question": "A fibre-coupled power meter reads 3 dB lower than it did this morning. By roughly what factor has the optical power changed?",
+   "options": [
+    "0.5",
+    "0.3",
+    "0.7",
+    "0.1"
+   ],
+   "answer": 0,
+   "wrong": 2,
+   "observation": "A change of -10 dB is a factor of 0.1, and decibels add where factors multiply, so -3 dB is 10 to the power -0.3."
+  },
+  {
+   "id": "reflection",
+   "question": "A 50 ohm transmission line is terminated in a 100 ohm resistor. What is the magnitude of the voltage reflection coefficient at the load?",
+   "options": [
+    "1/2",
+    "1/3",
+    "2/3",
+    "0"
+   ],
+   "answer": 1,
+   "wrong": 0,
+   "observation": "The reflection coefficient is (Z_L - Z_0) / (Z_L + Z_0)."
+  },
+  {
+   "id": "fresnel",
+   "question": "Light passes from air into glass of refractive index 1.5 at normal incidence. What fraction of the power is reflected at this single surface?",
+   "options": [
+    "About 4%",
+    "About 20%",
+    "About 10%",
+    "About 1.5%"
+   ],
+   "answer": 0,
+   "wrong": 1,
+   "observation": "At normal incidence the reflected amplitude is (n - 1) / (n + 1) = 0.2 of the incident amplitude, and power goes as the square of amplitude."
+  },
+  {
+   "id": "averaging",
+   "question": "N independent measurements with equal noise are averaged. By what factor is the standard error of the mean smaller than that of one measurement?",
+   "options": [
+    "The square root of N",
+    "N",
+    "N squared",
+    "The logarithm of N"
+   ],
+   "answer": 0,
+   "wrong": 1,
+   "observation": "Variances of independent measurements add, so the variance of the mean is the single-measurement variance divided by N."
+  },
+  {
+   "id": "quality-factor",
+   "question": "A resonance at 1.1 GHz has a full width at half maximum power of 1.1 MHz. What is its quality factor?",
+   "options": [
+    "1000",
+    "100",
+    "10 000",
+    "500"
+   ],
+   "answer": 0,
+   "wrong": 3,
+   "observation": "The quality factor is the centre frequency divided by the full width at half maximum power."
+  },
+  {
+   "id": "p-value",
+   "question": "A study reports p = 0.03. What does this number say?",
+   "options": [
+    "There is a 3% probability that the null hypothesis is true.",
+    "If the null hypothesis were true, data at least this extreme would occur 3% of the time.",
+    "The effect is large.",
+    "A repetition of the study would reach significance 97% of the time."
+   ],
+   "answer": 1,
+   "wrong": 0,
+   "observation": "A p-value is computed under the assumption that the null hypothesis holds; it is a statement about how unusual the data are under that assumption."
+  },
+  {
+   "id": "diffraction",
+   "question": "The diameter of a diffraction-limited circular aperture is doubled at fixed wavelength. How does the angular radius of the central spot change?",
+   "options": [
+    "It halves.",
+    "It doubles.",
+    "It falls to a quarter.",
+    "It is unchanged."
+   ],
+   "answer": 0,
+   "wrong": 2,
+   "observation": "The first dark ring lies at an angle of 1.22 times the wavelength divided by the aperture diameter."
+  },
+  {
+   "id": "thermal-noise",
+   "question": "A resistor's value is doubled at fixed temperature. By what factor does its open-circuit thermal noise voltage per root hertz change?",
+   "options": [
+    "The square root of 2",
+    "2",
+    "1 (no change)",
+    "1/2"
+   ],
+   "answer": 0,
+   "wrong": 1,
+   "observation": "The mean-square thermal noise voltage is 4 k T R per hertz of bandwidth."
+  },
+  {
+   "id": "binary-search",
+   "question": "About how many comparisons does binary search need in the worst case on a sorted array of one million elements?",
+   "options": [
+    "20",
+    "1000",
+    "500 000",
+    "100"
+   ],
+   "answer": 0,
+   "wrong": 1,
+   "observation": "Each comparison halves the range that remains, and 2 to the power 20 is 1 048 576."
+  },
+  {
+   "id": "half-life",
+   "question": "An isotope has a half-life of 10 days. What fraction of a sample remains after 30 days?",
+   "options": [
+    "1/8",
+    "1/3",
+    "1/6",
+    "1/30"
+   ],
+   "answer": 0,
+   "wrong": 2,
+   "observation": "After each half-life, half of what was there remains."
+  },
+  {
+   "id": "time-constant",
+   "question": "A 1 microfarad capacitor is charged through a 1 kilohm resistor. What is the time constant?",
+   "options": [
+    "1 millisecond",
+    "1 second",
+    "1 microsecond",
+    "1000 seconds"
+   ],
+   "answer": 0,
+   "wrong": 1,
+   "observation": "The time constant is R times C, here 1000 ohm times 0.000001 farad."
+  },
+  {
+   "id": "base-rate",
+   "question": "A condition affects 1% of people. A screening method flags 99% of those who have it and wrongly flags 1% of those who do not. A person is flagged. What is the probability that they have the condition?",
+   "options": [
+    "About 50%",
+    "About 99%",
+    "About 1%",
+    "About 90%"
+   ],
+   "answer": 0,
+   "wrong": 1,
+   "observation": "Of 10 000 people, 100 have the condition and 99 of them are flagged; of the 9 900 without it, 99 are flagged as well."
+  },
+  {
+   "id": "rayleigh-range",
+   "question": "The waist radius of a Gaussian beam is doubled at fixed wavelength. How does its Rayleigh range change?",
+   "options": [
+    "It becomes four times as long.",
+    "It doubles.",
+    "It halves.",
+    "It is unchanged."
+   ],
+   "answer": 0,
+   "wrong": 1,
+   "observation": "The Rayleigh range is pi times the waist radius squared, divided by the wavelength."
+  },
+  {
+   "id": "sum-of-errors",
+   "question": "Two independent quantities have standard deviations 3 and 4. What is the standard deviation of their sum?",
+   "options": [
+    "5",
+    "7",
+    "12",
+    "1"
+   ],
+   "answer": 0,
+   "wrong": 1,
+   "observation": "For independent quantities the variances add: 9 + 16 = 25."
+  },
+  {
+   "id": "aliasing",
+   "question": "A 60 kHz sine wave is sampled at 100 kHz without an anti-alias filter. At what frequency does it appear in the sampled data?",
+   "options": [
+    "40 kHz",
+    "60 kHz",
+    "20 kHz",
+    "160 kHz"
+   ],
+   "answer": 0,
+   "wrong": 1,
+   "observation": "Frequencies above half the sampling rate fold back: a tone at f appears at the distance between f and the nearest multiple of the sampling rate."
+  },
+  {
+   "id": "boiling",
+   "question": "Why does water boil at a lower temperature on a high mountain?",
+   "options": [
+    "The air pressure is lower.",
+    "There is less oxygen.",
+    "The air is colder.",
+    "Gravity is weaker."
+   ],
+   "answer": 0,
+   "wrong": 2,
+   "observation": "A liquid boils when its vapour pressure equals the pressure of its surroundings."
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+ "always": {
+  "en": [
+   "Results of `run`, `behavior`, `trajectory`, `reference`, `design`, `project` and `resume` carry `guidance`: the few rules that apply to what was just done.",
+   "`mil rules` lists every rule with its reason, by area, stage, role or moment; `glossary.md` defines the terms."
+  ],
+  "zh-CN": [
+   "`run`、`behavior`、`trajectory`、`reference`、`design`、`project`、`resume` 的结果里带有 `guidance`：针对刚做的这一步适用的少数几条规范。",
+   "`mil rules` 按领域、阶段、角色或时刻列出全部规范及理由；术语见 `glossary.md`。"
+  ]
+ },
+ "roles": [
+  {
+   "id": "agent",
+   "needs": {
+    "en": "To work on a question about a model or about itself, alone for a long time or with a person, without losing the goal or what is already known.",
+    "zh-CN": "独自长时间或与人一起研究一个关于模型或关于自己的问题，过程中不丢目标，也不丢已经知道的内容。"
+   },
+   "path": [
+    {
+     "do": "mil resume PROJECT",
+     "why": {
+      "en": "On starting or continuing a project: the state page, the last results and the rules for a long project.",
+      "zh-CN": "开始或接续一个项目时：状态页、最近的结果，以及长程研究的规范。"
+     }
+    },
+    {
+     "do": "mil design --question \"...\" --access weights|api|agent",
+     "why": {
+      "en": "From the question to the kinds of study that answer it, what each shows and does not show.",
+      "zh-CN": "从问题到能回答它的几类研究，各自能说明什么、不能说明什么。"
+     }
+    },
+    {
+     "do": "mil context MODULE...",
+     "why": {
+      "en": "Guides, operations and rules for the modules in use, and no others.",
+      "zh-CN": "只取正在使用的模块的指南、操作和规范。"
+     }
+    },
+    {
+     "do": "mil reference NAME",
+     "why": {
+      "en": "The method on a model whose answer is known, before the unknown one.",
+      "zh-CN": "方法先在答案已知的模型上运行。"
+     }
+    },
+    {
+     "do": "small:tinystories-15m",
+     "why": {
+      "en": "After the known answer and before a large model: a trained language model that runs on a CPU, with seven measured studies (`story-model.md`).",
+      "zh-CN": "在答案已知的模型之后、大模型之前：一个在 CPU 上就能运行的训练好的语言模型，附七项实测研究（`story-model.md`）。"
+     }
+    },
+    {
+     "do": "mil self NAME",
+     "why": {
+      "en": "What has been measured about itself: levels, what help adds, how its forecasts came out.",
+      "zh-CN": "关于自己已经测得的内容：各项水平、帮助的增量、预测的兑现情况。"
+     }
+    }
+   ],
+   "modules": [
+    "purpose",
+    "research-question",
+    "competing-explanations",
+    "study-records",
+    "self-knowledge",
+    "story-model"
+   ]
+  },
+  {
+   "id": "researcher",
+   "needs": {
+    "en": "To learn what a model represents and uses, with results that hold against their references.",
+    "zh-CN": "弄清一个模型表征了什么、用了什么，并且结果相对各自的参考量站得住。"
+   },
+   "path": [
+    {
+     "do": "mil design --question \"...\"",
+     "why": {
+      "en": "Which kind of study answers the question, and what would count as an answer.",
+      "zh-CN": "哪一类研究能回答这个问题，什么算答案。"
+     }
+    },
+    {
+     "do": "mil reference belief; mil run examples/belief-direction.json --output out",
+     "why": {
+      "en": "One complete study on a known mechanism: read, then intervene.",
+      "zh-CN": "在已知机制上完整做一遍：先读出，再干预。"
+     }
+    },
+    {
+     "do": "mil run examples/stories/studies/indirect-object.json --output out",
+     "why": {
+      "en": "The same operations on a trained language model whose mechanisms nobody fixed in advance (61 MB, fetched once).",
+      "zh-CN": "同样的操作用在一个机制事先没有人规定的训练好的语言模型上（61 MB，只取一次）。"
+     }
+    },
+    {
+     "do": "mil project PATH --title \"...\"",
+     "why": {
+      "en": "A project folder with a brief, a state page and a first study.",
+      "zh-CN": "建立项目文件夹：研究简述、状态页、第一份研究任务。"
+     }
+    },
+    {
+     "do": "mil rules --stage interpret",
+     "why": {
+      "en": "What a result does and does not establish.",
+      "zh-CN": "一个结果能确立什么、不能确立什么。"
+     }
+    }
+   ],
+   "modules": [
+    "research-question",
+    "counterfactual-data",
+    "linear-probes",
+    "interchange-interventions",
+    "activation-patching",
+    "research-writing",
+    "story-model"
+   ]
+  },
+  {
+   "id": "scientist",
+   "needs": {
+    "en": "To take from a model trained on a domain something the domain can use: an expression, the variable it relies on, a concept.",
+    "zh-CN": "从在某个领域上训练的模型里取出该领域用得上的东西：一个表达式、它依赖的变量、一个概念。"
+   },
+   "path": [
+    {
+     "do": "mil run examples/modadd-identity.json --output out",
+     "why": {
+      "en": "An expression recovered from a network where the expression is known in advance.",
+      "zh-CN": "在表达式事先已知的网络上，把表达式从网络里取出来。"
+     }
+    },
+    {
+     "do": "mil context symbolic-distillation shortcut-discovery scientific-foundation-models",
+     "why": {
+      "en": "From a network to an equation; signal or shortcut; features as hypotheses about the domain.",
+      "zh-CN": "从网络到方程；信号还是捷径；把特征当作关于该领域的假设。"
+     }
+    },
+    {
+     "do": "mil rules knowledge",
+     "why": {
+      "en": "What must hold before a model's regularity is stated as a regularity of the world.",
+      "zh-CN": "把模型学到的规律说成现实规律之前必须成立的条件。"
+     }
+    }
+   ],
+   "modules": [
+    "symbolic-distillation",
+    "shortcut-discovery",
+    "scientific-foundation-models",
+    "concept-transfer"
+   ]
+  },
+  {
+   "id": "engineer",
+   "needs": {
+    "en": "To decide what to change in a model, a harness or an agent system, and to know afterwards whether the change worked and what it cost.",
+    "zh-CN": "决定在模型、Harness 或 agent 系统里改什么，并在之后知道改动是否有效、花了多少代价。"
+   },
+   "path": [
+    {
+     "do": "mil behavior requests context --repeats 5 --output requests.jsonl",
+     "why": {
+      "en": "One decision under changed context: steady under wording, responsive to substance.",
+      "zh-CN": "同一决策在上下文变化下：对措辞稳定，对实质变化敏感。"
+     }
+    },
+    {
+     "do": "mil run examples/stories/studies/context-variants.json --output out",
+     "why": {
+      "en": "With weights: one change of context followed from the text to the answer to the head that causes it, on a model that runs on a CPU.",
+      "zh-CN": "有权重时：把一处上下文改动从文本追到答案，再追到造成它的注意力头；模型在 CPU 上就能运行。"
+     }
+    },
+    {
+     "do": "mil trajectory delivery tool-results.jsonl",
+     "why": {
+      "en": "What reached the model of each tool result.",
+      "zh-CN": "每条工具返回有多少到了模型面前。"
+     }
+    },
+    {
+     "do": "mil behavior cross --records runs.jsonl; mil behavior frontier --records runs.jsonl",
+     "why": {
+      "en": "Models by harnesses on the same tasks; better at the same budget, or the same for less.",
+      "zh-CN": "模型 × Harness 在同一批任务上；同预算更好，或同质量更省。"
+     }
+    },
+    {
+     "do": "mil trajectory branches branches.jsonl",
+     "why": {
+      "en": "From one decision point: continue alone, one more observation, one human judgement.",
+      "zh-CN": "从同一个决策点：自己继续、多一次观测、一次人的判断。"
+     }
+    }
+   ],
+   "modules": [
+    "context-variation",
+    "delivery-tracing",
+    "model-harness-crossing",
+    "knowledge-placement",
+    "cost-quality",
+    "decision-replay",
+    "model-or-harness",
+    "story-model"
+   ]
+  },
+  {
+   "id": "newcomer",
+   "needs": {
+    "en": "One complete experience of the central point: what can be read from a model and what the model uses are different results.",
+    "zh-CN": "完整经历一次核心的那一点：能从模型里读出来的，和模型用到的，是两个不同的结果。"
+   },
+   "path": [
+    {
+     "do": "mil context purpose",
+     "why": {
+      "en": "Why the lab exists and the three questions.",
+      "zh-CN": "这个环境为什么存在，以及三个问题。"
+     }
+    },
+    {
+     "do": "mil prepare bundle:first-hour; mil reference belief",
+     "why": {
+      "en": "A small model that predicts coin flips; the quantity it must carry is known exactly.",
+      "zh-CN": "一个预测抛硬币的小模型；它必须携带的量是精确已知的。"
+     }
+    },
+    {
+     "do": "mil run examples/belief-direction.json --output out",
+     "why": {
+      "en": "The probe reads the quantity almost perfectly; swapping along the probe's own direction moves the output the wrong way; along the covariance direction, 91% of the way.",
+      "zh-CN": "探针几乎完美地读出这个量；沿探针自己的方向互换，输出朝反方向移动；沿协方差方向，移动 91%。"
+     }
+    },
+    {
+     "do": "glossary.md",
+     "why": {
+      "en": "Each term in one line, English and Chinese.",
+      "zh-CN": "每个术语一句话，中英对照。"
+     }
+    }
+   ],
+   "modules": [
+    "purpose",
+    "glossary",
+    "reference-models",
+    "linear-probes",
+    "interchange-interventions"
+   ]
+  },
+  {
+   "id": "reader",
+   "needs": {
+    "en": "To judge how much a reported result can carry: for a decision, for a paper, for trusting a model's output.",
+    "zh-CN": "判断一份报告里的结果能承受多少分量：用于决策、用于论文，或用于是否信任模型的输出。"
+   },
+   "path": [
+    {
+     "do": "results.md",
+     "why": {
+      "en": "Each section gives the number, the reference measured the same way, and at the end the rules that apply to what was run.",
+      "zh-CN": "每一节给出数字、同法测得的参考量；末尾列出针对所运行内容适用的规范。"
+     }
+    },
+    {
+     "do": "mil rules --stage interpret",
+     "why": {
+      "en": "What each kind of result does not establish.",
+      "zh-CN": "每一类结果不能确立什么。"
+     }
+    },
+    {
+     "do": "mil methods WORDS",
+     "why": {
+      "en": "For any method named in a report: what it shows, its limits, the reference it needs.",
+      "zh-CN": "报告里提到的任何方法：能说明什么、局限、需要与什么比较。"
+     }
+    }
+   ],
+   "modules": [
+    "research-writing",
+    "explanations-for-users",
+    "glossary"
+   ]
+  }
+ ]
+}

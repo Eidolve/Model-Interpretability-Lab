@@ -1,0 +1,27 @@
+{
+  "title": "One story under changes of its context, in a trained story model",
+  "question": "Which changes of the text before `... gave the ball to` change the name that follows: other words for the same facts, other facts, or a sentence about a third person, and does it matter where that sentence stands?",
+  "model": "small:tinystories-15m",
+  "data": {"file": "../data/context-rows.jsonl"},
+  "tasks": [
+    {"id": "behaviour", "operation": "score", "by": ["variant", "class"],
+     "note": "In the two third-person variants the contrast is the third person; in the others it is the giver or the replaced name."},
+    {"id": "first-by-giver", "operation": "score", "by": "giver", "data": {"where": {"variant": "third person first"}}},
+    {"id": "between-by-giver", "operation": "score", "by": "giver", "data": {"where": {"variant": "third person between"}}},
+    {"id": "looks-first-second", "operation": "attention", "heads": ["L5H1", "L4H4"],
+     "data": {"where": {"variant": "third person first", "giver": "second"}},
+     "note": "`C was at home. A and B went to the park. B gave the ball to`: C at position 1, the answer A at 6, the giver's first mention at 8."},
+    {"id": "looks-first-first", "operation": "attention", "heads": ["L5H1", "L4H4"],
+     "data": {"where": {"variant": "third person first", "giver": "first"}},
+     "note": "`C was at home. A and B went to the park. A gave the ball to`: C at position 1, the giver's first mention at 6, the answer B at 8."},
+    {"id": "looks-between-second", "operation": "attention", "heads": ["L5H1", "L4H4"],
+     "data": {"where": {"variant": "third person between", "giver": "second"}},
+     "note": "`A and B went to the park. C was at home. B gave the ball to`: the answer A at position 1, the giver's first mention at 3, C at 9."},
+    {"id": "looks-between-first", "operation": "attention", "heads": ["L5H1", "L4H4"],
+     "data": {"where": {"variant": "third person between", "giver": "first"}},
+     "note": "`A and B went to the park. C was at home. A gave the ball to`: the giver's first mention at position 1, the answer B at 3, C at 9."},
+    {"id": "direct-lost", "operation": "attribution", "data": {"where": {"variant": "third person first", "giver": "second"}},
+     "note": "Who writes the third person's name where the answer is always lost."},
+    {"id": "without-lost", "operation": "ablate", "targets": ["L5H1", "L4H4"], "data": {"where": {"variant": "third person first", "giver": "second"}}}
+  ]
+}

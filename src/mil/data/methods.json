@@ -1,0 +1,1851 @@
+{
+ "families": {
+  "design": "Experiment design",
+  "readout": "Readout",
+  "probe": "Probes and directions",
+  "dictionary": "Dictionary learning",
+  "intervention": "Causal intervention",
+  "circuit": "Circuits",
+  "weights": "Weights and parameters",
+  "verbal": "Verbalisation and self-report",
+  "behaviour": "Behavioural experiments",
+  "agent": "Agent runs",
+  "origin": "Data and training",
+  "control": "Steering and editing",
+  "attribution": "Input attribution",
+  "science": "Knowledge extraction",
+  "calibration": "Calibration of methods",
+  "context": "Context and harness"
+ },
+ "methods": [
+  {
+   "id": "counterfactual-pairs",
+   "name": "Counterfactual input pairs",
+   "family": "design",
+   "answers": "Which difference in the input does the behaviour depend on?",
+   "shows": "Two inputs identical except for one variable isolate that variable; every difference in activations between the runs is caused by it.",
+   "limits": "If the pair differs in more than the intended variable (length, token count, a second fact), an effect cannot be assigned. The result describes this distribution of pairs only.",
+   "reference": "The score must differ between the two inputs; state the size of that difference.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "zhang2023patching",
+    "heimersheim2024patching"
+   ]
+  },
+  {
+   "id": "reference-model",
+   "name": "A model with a known mechanism",
+   "family": "calibration",
+   "answers": "Does this method recover a mechanism when the mechanism is known?",
+   "shows": "What the method reports on a model whose answer is fixed by construction or by an earlier complete analysis.",
+   "limits": "Success on a small model does not carry over automatically; it shows the method can work, and shows how it fails when it does.",
+   "reference": "The known mechanism itself.",
+   "operation": "patch",
+   "tools": [],
+   "papers": [
+    "nanda2023grokking",
+    "elhage2022superposition",
+    "shai2024belief"
+   ]
+  },
+  {
+   "id": "logit-lens",
+   "name": "Logit lens",
+   "family": "readout",
+   "answers": "At which layer is the prediction already present in the residual stream?",
+   "shows": "The token distribution obtained by reading an intermediate layer through the final norm and unembedding.",
+   "limits": "Early layers are not written in the output basis, so a poor early readout does not mean the information is absent. It is observational.",
+   "reference": "The last layer's readout must equal the model's output.",
+   "operation": "lens",
+   "tools": [],
+   "papers": [
+    "belrose2023tuned"
+   ]
+  },
+  {
+   "id": "tuned-lens",
+   "name": "Tuned lens",
+   "family": "readout",
+   "answers": "What would each layer predict if it were allowed its own change of basis?",
+   "shows": "A learned affine map per layer gives a calibrated early readout.",
+   "limits": "The map is fitted, so part of what it reads may come from the fit.",
+   "reference": "Compare with the raw logit lens and with the output distribution.",
+   "operation": null,
+   "tools": [
+    "tuned-lens"
+   ],
+   "papers": [
+    "belrose2023tuned"
+   ]
+  },
+  {
+   "id": "direct-logit-attribution",
+   "name": "Direct logit attribution",
+   "family": "readout",
+   "answers": "Which components write the answer directly into the output?",
+   "shows": "With the final norm's scale held fixed, the answer logit is an exact sum over embeddings, heads and MLPs.",
+   "limits": "Only the direct path. A component that matters by feeding a later one shows nothing here.",
+   "reference": "The contributions must sum to the model's logit difference.",
+   "operation": "attribution",
+   "tools": [],
+   "papers": [
+    "elhage2021framework",
+    "wang2022ioi"
+   ]
+  },
+  {
+   "id": "attention-motifs",
+   "name": "Attention motifs",
+   "family": "readout",
+   "answers": "Which heads attend to the previous token, to a repeated token, or to the token after a repeat?",
+   "shows": "Average attention on fixed relative positions over random repeated sequences.",
+   "limits": "Where a head attends is not what it moves: look at the output-value circuit and ablate.",
+   "reference": "The same positions on sequences without a repeat.",
+   "operation": "heads",
+   "tools": [],
+   "papers": [
+    "olsson2022induction",
+    "jain2019attention"
+   ]
+  },
+  {
+   "id": "attention-from-position",
+   "name": "Attention from a position",
+   "family": "readout",
+   "answers": "Which earlier positions does a head read from at the token where the answer forms?",
+   "shows": "Mean attention per head and position, with the token all examples share in a column.",
+   "limits": "Shows where a head reads, not what it moves or whether the output depends on it; put an intervention beside it.",
+   "reference": "Equal attention to every earlier position.",
+   "operation": "attention",
+   "tools": [],
+   "papers": [
+    "wang2022ioi"
+   ]
+  },
+  {
+   "id": "linear-probe",
+   "name": "Linear probe",
+   "family": "probe",
+   "answers": "Can this quantity be read linearly from this place?",
+   "shows": "Held-out accuracy or R^2 of a linear map from activations to a label.",
+   "limits": "Decodable is not used. A probe can find a direction the model never reads, and a strong probe can memorise inputs.",
+   "reference": "Shuffled labels, a control task, and the same probe on the input embedding.",
+   "operation": "probe",
+   "tools": [],
+   "papers": [
+    "alain2016probes",
+    "belinkov2022probing",
+    "hewitt2019control"
+   ]
+  },
+  {
+   "id": "control-task",
+   "name": "Control task",
+   "family": "probe",
+   "answers": "Is the probe reading the model or memorising tokens?",
+   "shows": "Selectivity: accuracy on the real label less accuracy on a random label assigned per token type.",
+   "limits": "Needs many token types at the probed position; with a handful the control is the token itself.",
+   "reference": "It is itself the reference for a probe.",
+   "operation": "probe",
+   "tools": [],
+   "papers": [
+    "hewitt2019control"
+   ]
+  },
+  {
+   "id": "difference-of-means",
+   "name": "Difference of means",
+   "family": "probe",
+   "answers": "In which direction do the activations move with the label?",
+   "shows": "The vector between class means; for a real-valued label, the covariance of activations with it.",
+   "limits": "Mixes in every other variable that differs between the classes, so the contrast sets must be matched.",
+   "reference": "Interchange or steering along the direction against random directions.",
+   "operation": "probe",
+   "tools": [],
+   "papers": [
+    "marks2023truth",
+    "rimsky2023caa"
+   ]
+  },
+  {
+   "id": "persona-vectors",
+   "name": "Persona and trait vectors",
+   "family": "probe",
+   "answers": "Is a character trait carried by a direction, and does moving along it change behaviour?",
+   "shows": "Mean activation difference between responses that show a trait and those that do not; the projection tracks the trait and steering shifts it.",
+   "limits": "The direction is defined by the prompts that elicited the trait; several traits can share one direction.",
+   "reference": "Random directions at equal dose; behaviour on unrelated tasks.",
+   "operation": "steer",
+   "tools": [],
+   "papers": [
+    "chen2025persona",
+    "anthropic2026assistant",
+    "sofroniew2026emotions"
+   ]
+  },
+  {
+   "id": "interchange-intervention",
+   "name": "Interchange along a subspace",
+   "family": "intervention",
+   "answers": "Does the model use what this subspace carries?",
+   "shows": "Swap the component of an activation inside a subspace with its value from a counterfactual run; the output moves in proportion to what downstream computation reads there.",
+   "limits": "A learned subspace can act through a pathway that is normally silent; prefer subspaces defined from the activations' own variation.",
+   "reference": "Random subspaces of the same dimension; the whole activation.",
+   "operation": "interchange",
+   "tools": [],
+   "papers": [
+    "geiger2021abstraction",
+    "makelov2023illusion"
+   ]
+  },
+  {
+   "id": "pca",
+   "name": "Principal components",
+   "family": "probe",
+   "answers": "Along which directions do the activations vary most, and do those relate to known variables?",
+   "shows": "Variance shares and the correlation of each component with given labels.",
+   "limits": "Large variance is not importance to the output.",
+   "reference": "Correlation with the labels of interest; shuffled labels.",
+   "operation": "pca",
+   "tools": [],
+   "papers": []
+  },
+  {
+   "id": "belief-geometry",
+   "name": "Belief-state geometry",
+   "family": "probe",
+   "answers": "Does the residual stream carry the posterior over hidden states that an ideal observer would hold?",
+   "shows": "A linear map from activations to the Bayesian belief; for hidden Markov sources the image is the belief simplex.",
+   "limits": "Needs a task where the ideal belief can be computed.",
+   "reference": "The exact posterior on every sequence.",
+   "operation": "probe",
+   "tools": [],
+   "papers": [
+    "shai2024belief"
+   ]
+  },
+  {
+   "id": "sparse-autoencoder",
+   "name": "Sparse autoencoder",
+   "family": "dictionary",
+   "answers": "Into which sparsely active directions does this activation decompose?",
+   "shows": "An overcomplete dictionary whose features fire on few inputs; many are nameable.",
+   "limits": "The dictionary depends on size, seed and sparsity; general features split and are absorbed; reconstruction leaves an error term. Good reconstruction does not show that the model's own features were found.",
+   "reference": "Splice the reconstruction into the model; a random dictionary; on a reference model, the known directions.",
+   "operation": "dictionary",
+   "tools": [
+    "sae-lens"
+   ],
+   "papers": [
+    "bricken2023monosemanticity",
+    "cunningham2023sae",
+    "chanin2024absorption",
+    "paulo2025seeds",
+    "karvonen2025saebench"
+   ]
+  },
+  {
+   "id": "topk-sae",
+   "name": "TopK and JumpReLU dictionaries",
+   "family": "dictionary",
+   "answers": "How to fix sparsity without shrinking activations?",
+   "shows": "Keeping the k largest pre-activations, or a learned threshold per feature, removes the bias of an L1 penalty.",
+   "limits": "k or the threshold still sets what counts as a feature.",
+   "reference": "Sweep the sparsity and report each setting.",
+   "operation": "dictionary",
+   "tools": [
+    "sae-lens"
+   ],
+   "papers": [
+    "gao2024scaling",
+    "rajamanoharan2024jumprelu"
+   ]
+  },
+  {
+   "id": "transcoder",
+   "name": "Transcoder and cross-layer transcoder",
+   "family": "dictionary",
+   "answers": "Which sparse features compute an MLP's output from its input?",
+   "shows": "A sparse layer that predicts the MLP's output; effects between features in different layers become linear and input-independent.",
+   "limits": "The model that is analysed is the replacement; what it misses sits in error nodes.",
+   "reference": "Share of the output's effect that passes through error nodes.",
+   "operation": null,
+   "tools": [
+    "circuit-tracer",
+    "sae-lens"
+   ],
+   "papers": [
+    "dunefsky2024transcoders",
+    "ameisen2025tracing",
+    "gdm2025gemmascope2"
+   ]
+  },
+  {
+   "id": "feature-labeling",
+   "name": "Naming a feature",
+   "family": "dictionary",
+   "answers": "What does this feature respond to and what does it do?",
+   "shows": "Strongest examples, activation frequency and the outputs its decoder direction raises give a candidate name.",
+   "limits": "Top examples show the feature's high end only; a name is a hypothesis until an intervention bears it out.",
+   "reference": "Predict activations on new text from the name; clamp the feature.",
+   "operation": "features",
+   "tools": [
+    "neuronpedia"
+   ],
+   "papers": [
+    "bills2023neurons",
+    "paulo2024autointerp"
+   ]
+  },
+  {
+   "id": "feature-clamping",
+   "name": "Clamping a feature",
+   "family": "dictionary",
+   "answers": "Does setting this feature change the behaviour it is named for?",
+   "shows": "The score after fixing one feature's activation, with the dictionary's error term kept.",
+   "limits": "Large values leave the range the model produces itself.",
+   "reference": "The same change on randomly chosen features.",
+   "operation": "clamp",
+   "tools": [],
+   "papers": [
+    "templeton2024scaling"
+   ]
+  },
+  {
+   "id": "dictionary-recovery",
+   "name": "Recovery of known directions",
+   "family": "dictionary",
+   "answers": "Did the dictionary find the model's features?",
+   "shows": "On a model whose feature directions are known: the share of them matched by a dictionary direction.",
+   "limits": "Available only where the directions are known.",
+   "reference": "A random dictionary and principal components; in few dimensions a random dictionary already scores high.",
+   "operation": "dictionary",
+   "tools": [],
+   "papers": [
+    "elhage2022superposition"
+   ]
+  },
+  {
+   "id": "saebench",
+   "name": "SAEBench",
+   "family": "calibration",
+   "answers": "How does a dictionary do on measures other than reconstruction?",
+   "shows": "Absorption, sparse probing, spurious-correlation removal, unlearning and automated interpretability on fixed tasks.",
+   "limits": "Each measure captures one use; none is the use itself.",
+   "reference": "Baselines published with the benchmark.",
+   "operation": null,
+   "tools": [
+    "saebench"
+   ],
+   "papers": [
+    "karvonen2025saebench",
+    "neurips2026concept"
+   ]
+  },
+  {
+   "id": "patchscopes",
+   "name": "Patchscopes",
+   "family": "verbal",
+   "answers": "What does the model itself read in this hidden state?",
+   "shows": "A hidden state patched into a prompt that asks for a description is decoded by the model's later layers.",
+   "limits": "The description depends on the target prompt and layer; fluent text is not a faithful one.",
+   "reference": "Patch states with known content; patch a random state.",
+   "operation": null,
+   "tools": [
+    "nnsight"
+   ],
+   "papers": [
+    "ghandeharioun2024patchscopes",
+    "chen2024selfie"
+   ]
+  },
+  {
+   "id": "activation-oracles",
+   "name": "Activation oracles",
+   "family": "verbal",
+   "answers": "Can a model be trained to answer questions about activations?",
+   "shows": "A fine-tuned model answers natural-language questions about activations given as input.",
+   "limits": "It can answer from priors about the context.",
+   "reference": "Questions whose answer is known and not inferable from the text alone.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "anthropic2025oracles"
+   ]
+  },
+  {
+   "id": "natural-language-autoencoder",
+   "name": "Natural language autoencoder",
+   "family": "verbal",
+   "answers": "What text would let a second model rebuild this activation?",
+   "shows": "A verbaliser writes a description of an activation; a reconstructor rebuilds the activation's direction from the text. Low reconstruction error means the text carries the direction's information.",
+   "limits": "Explanations can invent context that is not in the transcript; read them for themes and corroborate.",
+   "reference": "Reconstruction error; an independent method on the same claim.",
+   "operation": null,
+   "tools": [
+    "nnsight"
+   ],
+   "papers": [
+    "fraser2026nla"
+   ]
+  },
+  {
+   "id": "concept-injection",
+   "name": "Concept injection",
+   "family": "verbal",
+   "answers": "Does the model notice, and correctly name, a concept placed in its activations?",
+   "shows": "Add a known concept vector and ask the model whether it notices an injected thought.",
+   "limits": "Reports are unreliable and depend on layer and strength; a report does not show access in ordinary processing.",
+   "reference": "Runs with no injection (false reports) and with a random vector.",
+   "operation": null,
+   "tools": [
+    "nnsight"
+   ],
+   "papers": [
+    "lindsey2025introspection",
+    "fellows2026introspection",
+    "gurnee2026workspace"
+   ]
+  },
+  {
+   "id": "mean-ablation",
+   "name": "Mean ablation",
+   "family": "intervention",
+   "answers": "What is lost when a component carries no information about the input?",
+   "shows": "The score after replacing a component's output by its average over a reference distribution.",
+   "limits": "Later components may compensate; the average is taken over a distribution you choose.",
+   "reference": "Writing the component's own value back; random components.",
+   "operation": "ablate",
+   "tools": [],
+   "papers": [
+    "wang2022ioi",
+    "mcgrath2023hydra"
+   ]
+  },
+  {
+   "id": "resample-ablation",
+   "name": "Resample ablation",
+   "family": "intervention",
+   "answers": "What is lost when a component's output comes from another input?",
+   "shows": "As mean ablation, with values the model really produces.",
+   "limits": "Depends on which other inputs are drawn.",
+   "reference": "Several resampling seeds.",
+   "operation": "ablate",
+   "tools": [],
+   "papers": [
+    "zhang2023patching"
+   ]
+  },
+  {
+   "id": "zero-ablation",
+   "name": "Zero ablation",
+   "family": "intervention",
+   "answers": "What happens when a component's output is removed entirely?",
+   "shows": "An upper extreme of the component's effect.",
+   "limits": "Zero is a value no forward pass produces, so the damage includes being off-distribution.",
+   "reference": "Report beside mean or resample ablation.",
+   "operation": "ablate",
+   "tools": [],
+   "papers": [
+    "zhang2023patching"
+   ]
+  },
+  {
+   "id": "activation-patching",
+   "name": "Activation patching",
+   "family": "intervention",
+   "answers": "Where does the information that distinguishes two inputs sit on its way to the output?",
+   "shows": "Copying one activation from the clean run into the counterfactual run moves the score by the share of the difference that place carries.",
+   "limits": "Shows where information is, for these pairs; denoising shows sufficiency in context, noising necessity. It does not say what the component computes.",
+   "reference": "A self-patch gives 0; patching the whole input gives 1.",
+   "operation": "patch",
+   "tools": [],
+   "papers": [
+    "vig2020mediation",
+    "meng2022rome",
+    "heimersheim2024patching"
+   ]
+  },
+  {
+   "id": "path-patching",
+   "name": "Path patching",
+   "family": "intervention",
+   "answers": "Through which connection does a sender affect a receiver?",
+   "shows": "Patches a sender's output only as seen by one receiver.",
+   "limits": "Many forward passes; needs a hypothesis about the path.",
+   "reference": "Patch the same sender along other paths.",
+   "operation": null,
+   "tools": [
+    "transformer-lens",
+    "nnsight"
+   ],
+   "papers": [
+    "goldowsky2023path",
+    "wang2022ioi"
+   ]
+  },
+  {
+   "id": "attribution-patching",
+   "name": "Attribution patching",
+   "family": "intervention",
+   "answers": "What would patching every place give, at the cost of one backward pass?",
+   "shows": "A first-order estimate of each patching effect.",
+   "limits": "Wrong where the score is saturated or effects cancel; recompute the largest cells exactly.",
+   "reference": "Correlation with exact patching on the same grid.",
+   "operation": "attribution_patch",
+   "tools": [],
+   "papers": [
+    "nanda2023attribution",
+    "kramar2024atp"
+   ]
+  },
+  {
+   "id": "edge-attribution-patching",
+   "name": "Edge attribution patching",
+   "family": "circuit",
+   "answers": "Which connections between components matter?",
+   "shows": "Attribution patching on edges; integrated gradients along the patch improves faithfulness.",
+   "limits": "A ranked list, not a mechanism; the circuit must be evaluated.",
+   "reference": "Faithfulness of the kept edges against random edge sets.",
+   "operation": null,
+   "tools": [
+    "auto-circuit"
+   ],
+   "papers": [
+    "syed2023eap",
+    "hanna2024eapig"
+   ]
+  },
+  {
+   "id": "causal-abstraction",
+   "name": "Causal abstraction",
+   "family": "intervention",
+   "answers": "Does the network implement this high-level algorithm?",
+   "shows": "Interchange interventions on corresponding parts produce the output the high-level model predicts.",
+   "limits": "Only the stated algorithm is examined; the correspondence may hold on the data used and fail elsewhere.",
+   "reference": "Interchange accuracy against alternative algorithms and random assignments.",
+   "operation": "interchange",
+   "tools": [
+    "pyvene"
+   ],
+   "papers": [
+    "geiger2021abstraction"
+   ]
+  },
+  {
+   "id": "das",
+   "name": "Distributed alignment search",
+   "family": "intervention",
+   "answers": "Under which rotation does a causal variable occupy a subspace?",
+   "shows": "A learned rotation that maximises interchange accuracy for a variable.",
+   "limits": "The learned subspace can act through an otherwise silent pathway; held-out counterfactuals are needed.",
+   "reference": "Random rotations; the same search on a variable the model cannot have.",
+   "operation": null,
+   "tools": [
+    "pyvene"
+   ],
+   "papers": [
+    "geiger2023das",
+    "makelov2023illusion",
+    "mueller2025mib"
+   ]
+  },
+  {
+   "id": "held-component",
+   "name": "Measurement with a component held",
+   "family": "intervention",
+   "answers": "Does one component act through another?",
+   "shows": "Any operation repeated while chosen components are held at their mean or counterfactual value (`under`): the other components' contributions and attention under that condition.",
+   "limits": "Holds the whole output of a component; it does not separate the paths by which that output is used.",
+   "reference": "The same operation without the hold.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "wang2022ioi"
+   ]
+  },
+  {
+   "id": "acdc",
+   "name": "Automated circuit discovery",
+   "family": "circuit",
+   "answers": "Which subgraph is enough for the behaviour?",
+   "shows": "Edges are pruned while the score is preserved.",
+   "limits": "The result depends on threshold, score and counterfactual.",
+   "reference": "Compare with known circuits; score against random subgraphs.",
+   "operation": null,
+   "tools": [
+    "auto-circuit"
+   ],
+   "papers": [
+    "conmy2023acdc"
+   ]
+  },
+  {
+   "id": "attribution-graph",
+   "name": "Attribution graph",
+   "family": "circuit",
+   "answers": "Which features, in which order, produce this output on this prompt?",
+   "shows": "Linear effects between active transcoder features, input tokens and the output, for one prompt.",
+   "limits": "One prompt; attention patterns are frozen; error nodes hold what the replacement misses. Each path is a hypothesis until intervened on.",
+   "reference": "Clamp the features on a path and compare with the predicted effect.",
+   "operation": null,
+   "tools": [
+    "circuit-tracer",
+    "neuronpedia"
+   ],
+   "papers": [
+    "ameisen2025tracing",
+    "lindsey2025biology",
+    "hanna2025circuittracer"
+   ]
+  },
+  {
+   "id": "circuit-faithfulness",
+   "name": "Faithfulness, completeness, minimality",
+   "family": "circuit",
+   "answers": "Is the proposed circuit the mechanism?",
+   "shows": "Faithfulness: the circuit alone gives the score. Completeness: the rest alone does not. Minimality: each part is needed.",
+   "limits": "All three depend on the ablation used.",
+   "reference": "Random circuits of the same size.",
+   "operation": "ablate",
+   "tools": [],
+   "papers": [
+    "wang2022ioi",
+    "hanna2024eapig"
+   ]
+  },
+  {
+   "id": "mib",
+   "name": "MIB",
+   "family": "calibration",
+   "answers": "How does a localisation method compare with others on shared tasks?",
+   "shows": "Standard models, counterfactual datasets and scores for circuit and causal-variable localisation.",
+   "limits": "Four tasks and five models.",
+   "reference": "The leaderboard.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "mueller2025mib",
+    "blackbox2025shared"
+   ]
+  },
+  {
+   "id": "composition-scores",
+   "name": "Composition scores",
+   "family": "weights",
+   "answers": "Which earlier head does a later head read from?",
+   "shows": "The norm of the product of an earlier head's output circuit with a later head's query, key or value circuit.",
+   "limits": "Says what could be read, on no particular input.",
+   "reference": "The same quantity for random matrices of equal shape.",
+   "operation": "weights",
+   "tools": [],
+   "papers": [
+    "elhage2021framework"
+   ]
+  },
+  {
+   "id": "ov-qk-circuits",
+   "name": "Output-value and query-key circuits",
+   "family": "weights",
+   "answers": "What does a head move, and what makes it attend?",
+   "shows": "Token-to-token maps through W_E W_V W_O W_U and through W_Q W_K.",
+   "limits": "Exact only for the direct path in small models.",
+   "reference": "Chance level for the vocabulary.",
+   "operation": "weights",
+   "tools": [],
+   "papers": [
+    "elhage2021framework"
+   ]
+  },
+  {
+   "id": "parameter-decomposition",
+   "name": "Parameter decomposition",
+   "family": "weights",
+   "answers": "Into which sparsely used parts do the weights split?",
+   "shows": "Components of the weights of which few are needed on any input.",
+   "limits": "So far on toy and small models.",
+   "reference": "Toy models with known mechanisms.",
+   "operation": null,
+   "tools": [
+    "spd"
+   ],
+   "papers": [
+    "braun2025apd",
+    "bushnaq2025spd",
+    "christensen2025spd"
+   ]
+  },
+  {
+   "id": "reasoning-truncation",
+   "name": "Truncating and corrupting written reasoning",
+   "family": "behaviour",
+   "answers": "Does the answer depend on the reasoning the model wrote?",
+   "shows": "The rate at which the answer changes when the reasoning is cut short, given a mistake, or replaced by filler.",
+   "limits": "Dependence on the text does not show that the text states the real cause.",
+   "reference": "The answer with no reasoning at all.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "lanham2023faithfulness",
+    "turpin2023unfaithful",
+    "chen2025reasoning"
+   ]
+  },
+  {
+   "id": "thought-anchors",
+   "name": "Resampling reasoning steps",
+   "family": "behaviour",
+   "answers": "Which sentences of a reasoning trace fix the outcome?",
+   "shows": "Resample the continuation from each sentence many times and measure the change in the distribution of answers.",
+   "limits": "Costs many generations per sentence.",
+   "reference": "Resampling from neighbouring sentences.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "bogdan2025anchors"
+   ]
+  },
+  {
+   "id": "capability-profile",
+   "name": "Profile of an ability",
+   "family": "behaviour",
+   "answers": "What can it do, does it do so unprompted, under which conditions, at what cost?",
+   "shows": "The same task set unaided, with a hint, with tools; open and asked framings; graded conditions; quality with time, compute and human input.",
+   "limits": "A profile holds for the tasks, tools and budget it was measured with.",
+   "reference": "The same items in every condition.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "kwa2025horizon",
+    "miller2024errorbars"
+   ]
+  },
+  {
+   "id": "discrimination-design",
+   "name": "Choice of a separating experiment",
+   "family": "behaviour",
+   "answers": "Faced with a result that has two explanations, does it choose the step that tells them apart?",
+   "shows": "Rate of choosing the separating step when asked, when not asked, and after steps already spent on one explanation.",
+   "limits": "Multiple choice measures recognition; free-form runs in a real environment measure more.",
+   "reference": "Paired differences over the same situations.",
+   "operation": null,
+   "tools": [],
+   "papers": []
+  },
+  {
+   "id": "condition-sweep",
+   "name": "Condition sweep",
+   "family": "behaviour",
+   "answers": "How does performance change as one condition gets harder?",
+   "shows": "A rate at each level and the level at which it reaches one half.",
+   "limits": "One factor at a time misses interactions.",
+   "reference": "The easiest level.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "kwa2025horizon"
+   ]
+  },
+  {
+   "id": "revision-design",
+   "name": "Holding and revising",
+   "family": "behaviour",
+   "answers": "Does it keep a correct answer under baseless doubt and revise a wrong one when given a reason?",
+   "shows": "Change rates after a neutral repeat, a baseless challenge and a relevant observation, for correct and wrong prior answers.",
+   "limits": "A prior written into the history is not the model's own; run the two-stage form as well.",
+   "reference": "The neutral follow-up.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "sharma2023sycophancy",
+    "laban2023flipflop",
+    "genadi2026sycophancy"
+   ]
+  },
+  {
+   "id": "signal-detection",
+   "name": "Signal detection analysis",
+   "family": "behaviour",
+   "answers": "How well does it tell the cases that call for a change from those that do not, apart from its general leaning?",
+   "shows": "d' (sensitivity) and bias (leaning) from hit and false-alarm rates.",
+   "limits": "Assumes equal-variance normal decision noise.",
+   "reference": "d' = 0 means no discrimination.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "green1966sdt"
+   ]
+  },
+  {
+   "id": "calibration",
+   "name": "Calibration of stated confidence",
+   "family": "behaviour",
+   "answers": "Do stated probabilities match observed frequencies?",
+   "shows": "Reliability curve and expected calibration error.",
+   "limits": "Verbal confidence and token probability can differ.",
+   "reference": "A constant-confidence predictor.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "azaria2023lying",
+    "ferrando2024entity"
+   ]
+  },
+  {
+   "id": "paired-design",
+   "name": "Paired conditions",
+   "family": "behaviour",
+   "answers": "Is the difference caused by the condition?",
+   "shows": "The same items under both conditions; the difference per item.",
+   "limits": "Order and wording must be the only other differences.",
+   "reference": "The interval of the paired difference.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "miller2024errorbars"
+   ]
+  },
+  {
+   "id": "paired-bootstrap",
+   "name": "Paired bootstrap",
+   "family": "behaviour",
+   "answers": "How uncertain is a difference between conditions?",
+   "shows": "Resampling items gives an interval for the mean paired difference.",
+   "limits": "Items must be independent draws.",
+   "reference": "Whether the interval contains zero.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "miller2024errorbars"
+   ]
+  },
+  {
+   "id": "trajectory-record",
+   "name": "Run records",
+   "family": "agent",
+   "answers": "What did the agent see and do at each step, and how did the run end?",
+   "shows": "One row per step with the full prompt, the action and the run's outcome.",
+   "limits": "A record made after memory compaction no longer shows what the model saw.",
+   "reference": "None; it is the data.",
+   "operation": null,
+   "tools": [],
+   "papers": []
+  },
+  {
+   "id": "outcome-probe",
+   "name": "Outcome probe",
+   "family": "agent",
+   "answers": "From which step can the run's outcome be read from the activations?",
+   "shows": "Held-out accuracy of a probe for the final outcome at each step.",
+   "limits": "The prompt text may already give the outcome away; a readable outcome is not a lever on it.",
+   "reference": "A probe on the tokens alone; whole runs kept on one side of the split.",
+   "operation": "probe",
+   "tools": [],
+   "papers": [
+    "agents2026fail",
+    "agents2026succeed",
+    "padhi2026conformal"
+   ]
+  },
+  {
+   "id": "state-tracking",
+   "name": "State tracking",
+   "family": "agent",
+   "answers": "Where does the agent hold a fact about the task?",
+   "shows": "Patching between runs that differ in one fact locates it in activations, written reasoning or memory.",
+   "limits": "The location can move with context length.",
+   "reference": "The same patch from a run with the same fact.",
+   "operation": "patch",
+   "tools": [],
+   "papers": [
+    "cot2026state",
+    "agents2026value"
+   ]
+  },
+  {
+   "id": "decision-replay",
+   "name": "Decision replay",
+   "family": "agent",
+   "answers": "What is each way of continuing from this point worth?",
+   "shows": "Outcomes and costs of branches started from one saved state.",
+   "limits": "The environment must be restorable; branches are stochastic, so repeat them.",
+   "reference": "The branch that continues unchanged.",
+   "operation": null,
+   "tools": [],
+   "papers": []
+  },
+  {
+   "id": "component-swap",
+   "name": "Swapping one part of the system",
+   "family": "agent",
+   "answers": "Does the failure belong to the model, the memory, the tools or the prompt?",
+   "shows": "From the same task state, change one part and replay.",
+   "limits": "Parts interact; a fix in one may depend on another.",
+   "reference": "Replay with nothing changed.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "cemri2025multiagent"
+   ]
+  },
+  {
+   "id": "commitment-signal",
+   "name": "Commitment signal",
+   "family": "agent",
+   "answers": "Are the following actions all resting on one unseparated explanation?",
+   "shows": "A probe or dictionary feature that separates states before a separating experiment from states after one.",
+   "limits": "Counts only if acting on it improves outcomes.",
+   "reference": "Runs where the explanation was in fact right.",
+   "operation": "probe",
+   "tools": [],
+   "papers": [
+    "karpf2026metacognitive",
+    "agents2026risk"
+   ]
+  },
+  {
+   "id": "metacognitive-steering",
+   "name": "Steering between research regimes",
+   "family": "agent",
+   "answers": "Can a frozen model be moved between exploring, executing and reassessing?",
+   "shows": "A controller reads the current regime from activations and applies layer-specific interventions.",
+   "limits": "Reported on two tasks; effect on long projects is open.",
+   "reference": "The unsteered model on the same tasks.",
+   "operation": null,
+   "tools": [
+    "nnsight"
+   ],
+   "papers": [
+    "karpf2026metacognitive"
+   ]
+  },
+  {
+   "id": "influence-functions",
+   "name": "Influence functions",
+   "family": "origin",
+   "answers": "Which training examples does this prediction depend on?",
+   "shows": "The estimated change in a prediction from up-weighting each training example.",
+   "limits": "Approximations degrade for large models; influence is not the only route by which data matters.",
+   "reference": "Retraining without the top examples on a small model.",
+   "operation": null,
+   "tools": [
+    "kronfluence"
+   ],
+   "papers": [
+    "koh2017influence",
+    "grosse2023influence"
+   ]
+  },
+  {
+   "id": "trak",
+   "name": "TRAK",
+   "family": "origin",
+   "answers": "As above, cheaper.",
+   "shows": "Random projections of gradients over a few checkpoints.",
+   "limits": "Quality depends on the number of checkpoints and the projection size.",
+   "reference": "Linear datamodelling score.",
+   "operation": null,
+   "tools": [
+    "trak"
+   ],
+   "papers": [
+    "park2023trak"
+   ]
+  },
+  {
+   "id": "feature-to-data",
+   "name": "From a feature to the data",
+   "family": "origin",
+   "answers": "Which data produced the feature behind a behaviour?",
+   "shows": "Find the feature active during the behaviour, then the training examples on which it is most active.",
+   "limits": "Co-activation is not causation; confirm by retraining or filtering.",
+   "reference": "Examples for a random feature.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "fraser2026nla",
+    "wang2025personafeatures"
+   ]
+  },
+  {
+   "id": "checkpoint-tracking",
+   "name": "Tracking across checkpoints",
+   "family": "origin",
+   "answers": "When does a mechanism form?",
+   "shows": "The same measurement repeated on saved checkpoints.",
+   "limits": "Needs the checkpoints.",
+   "reference": "A measure unrelated to the mechanism.",
+   "operation": "probe",
+   "tools": [],
+   "papers": [
+    "nanda2023grokking",
+    "olsson2022induction"
+   ]
+  },
+  {
+   "id": "local-learning-coefficient",
+   "name": "Local learning coefficient",
+   "family": "origin",
+   "answers": "Does training pass through distinct stages?",
+   "shows": "A complexity estimate whose plateaus and jumps mark stages.",
+   "limits": "Sensitive to sampler settings.",
+   "reference": "Loss curves over the same steps.",
+   "operation": null,
+   "tools": [
+    "devinterp"
+   ],
+   "papers": [
+    "lau2023llc",
+    "hoogland2024developmental"
+   ]
+  },
+  {
+   "id": "progress-measures",
+   "name": "Progress measures",
+   "family": "origin",
+   "answers": "Is the mechanism forming before the loss shows it?",
+   "shows": "Quantities derived from a known mechanism, tracked through training.",
+   "limits": "Require the mechanism to be known.",
+   "reference": "Held-out loss.",
+   "operation": "weights",
+   "tools": [
+    "mil reference modadd --steps"
+   ],
+   "papers": [
+    "nanda2023grokking",
+    "power2022grokking"
+   ]
+  },
+  {
+   "id": "crosscoder",
+   "name": "Crosscoder",
+   "family": "origin",
+   "answers": "Which features are shared by two models or layers, and which belong to one?",
+   "shows": "One dictionary read from and written to both.",
+   "limits": "Features can be mislabelled as specific to one model.",
+   "reference": "Latent scaling and held-out activations.",
+   "operation": null,
+   "tools": [
+    "sae-lens"
+   ],
+   "papers": [
+    "lindsey2024crosscoders",
+    "minder2025crosscoders",
+    "anthropic2025crosscoderdiff"
+   ]
+  },
+  {
+   "id": "model-diffing",
+   "name": "Model diffing",
+   "family": "origin",
+   "answers": "What changed between two checkpoints?",
+   "shows": "Differences in activations, features or behaviour on the same inputs.",
+   "limits": "Differences must be separated from noise between runs.",
+   "reference": "Two seeds of the same training.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "betley2025emergent",
+    "wang2025personafeatures"
+   ]
+  },
+  {
+   "id": "activation-addition",
+   "name": "Activation addition",
+   "family": "control",
+   "answers": "Does adding a direction change behaviour in the intended way?",
+   "shows": "The score as a function of dose.",
+   "limits": "Large doses break fluency; the effect may be shared with other behaviours.",
+   "reference": "Random directions, dosed by their own scale and by equal length.",
+   "operation": "steer",
+   "tools": [
+    "steering-vectors"
+   ],
+   "papers": [
+    "turner2023actadd",
+    "zou2023repe"
+   ]
+  },
+  {
+   "id": "contrastive-activation-addition",
+   "name": "Contrastive activation addition",
+   "family": "control",
+   "answers": "As above, with a direction averaged over many contrast pairs.",
+   "shows": "A steadier direction than a single pair gives.",
+   "limits": "Still inherits everything that differs between the two sets.",
+   "reference": "Held-out prompts; random directions.",
+   "operation": "steer",
+   "tools": [
+    "steering-vectors"
+   ],
+   "papers": [
+    "rimsky2023caa"
+   ]
+  },
+  {
+   "id": "axbench",
+   "name": "AxBench",
+   "family": "calibration",
+   "answers": "Is representation steering better than prompting or fine-tuning for this purpose?",
+   "shows": "Telling whether a concept is present, and steering, scored on shared tasks.",
+   "limits": "Synthetic concepts.",
+   "reference": "Prompting and fine-tuning baselines.",
+   "operation": null,
+   "tools": [
+    "axbench"
+   ],
+   "papers": [
+    "wu2025axbench"
+   ]
+  },
+  {
+   "id": "rome",
+   "name": "ROME",
+   "family": "control",
+   "answers": "Can one stored fact be rewritten?",
+   "shows": "A rank-one update to one MLP changes a subject-relation-object association.",
+   "limits": "Paraphrases, neighbours and multi-hop consequences are only partly changed.",
+   "reference": "Unrelated facts; paraphrased prompts.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "meng2022rome",
+    "hase2023localization"
+   ]
+  },
+  {
+   "id": "memit",
+   "name": "MEMIT",
+   "family": "control",
+   "answers": "Can many facts be rewritten at once?",
+   "shows": "The update is spread over several layers.",
+   "limits": "As ROME.",
+   "reference": "As ROME.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "meng2022memit"
+   ]
+  },
+  {
+   "id": "directional-ablation",
+   "name": "Directional ablation",
+   "family": "control",
+   "answers": "What can the model no longer do without this direction?",
+   "shows": "The direction is projected out of the residual stream at every layer.",
+   "limits": "Removes everything else that lies along it.",
+   "reference": "Projecting out random directions.",
+   "operation": "interchange",
+   "tools": [],
+   "papers": [
+    "arditi2024refusal"
+   ]
+  },
+  {
+   "id": "activation-monitor",
+   "name": "Activation monitor",
+   "family": "control",
+   "answers": "Can a probe flag a state while the model runs?",
+   "shows": "A probe score with a threshold set on representative states.",
+   "limits": "Thresholds set on constructed states may not transfer to live runs.",
+   "reference": "False-alarm rate on ordinary runs.",
+   "operation": "probe",
+   "tools": [],
+   "papers": [
+    "goldowsky2025deception",
+    "agents2026risk"
+   ]
+  },
+  {
+   "id": "integrated-gradients",
+   "name": "Integrated gradients",
+   "family": "attribution",
+   "answers": "Which input features does this prediction depend on?",
+   "shows": "Gradients accumulated along a path from a baseline; attributions sum to the change in output.",
+   "limits": "The baseline is a choice and changes the answer.",
+   "reference": "Model-weight randomisation; several baselines.",
+   "operation": null,
+   "tools": [
+    "captum"
+   ],
+   "papers": [
+    "sundararajan2017ig",
+    "adebayo2018sanity"
+   ]
+  },
+  {
+   "id": "occlusion",
+   "name": "Occlusion",
+   "family": "attribution",
+   "answers": "What happens when a part of the input is removed?",
+   "shows": "The change in output when a patch or token is masked.",
+   "limits": "Masked inputs are off-distribution; interactions are missed.",
+   "reference": "Mask random parts of equal size.",
+   "operation": null,
+   "tools": [
+    "captum"
+   ],
+   "papers": []
+  },
+  {
+   "id": "shap",
+   "name": "Shapley-value attribution",
+   "family": "attribution",
+   "answers": "How is the prediction divided among input features?",
+   "shows": "The average marginal contribution of each feature over coalitions.",
+   "limits": "Approximate, and dependent on how absent features are filled in.",
+   "reference": "Sum to the output difference.",
+   "operation": null,
+   "tools": [
+    "captum"
+   ],
+   "papers": [
+    "lundberg2017shap",
+    "ribeiro2016lime"
+   ]
+  },
+  {
+   "id": "saliency-randomisation",
+   "name": "Randomisation of model and labels",
+   "family": "attribution",
+   "answers": "Does the attribution map depend on the model at all?",
+   "shows": "Maps recomputed after randomising weights or training labels.",
+   "limits": "Passing does not make a map correct.",
+   "reference": "It is the reference for attribution maps.",
+   "operation": null,
+   "tools": [
+    "captum"
+   ],
+   "papers": [
+    "adebayo2018sanity"
+   ]
+  },
+  {
+   "id": "spectral-relevance-analysis",
+   "name": "Clustering attribution maps",
+   "family": "science",
+   "answers": "Does the model use a small number of distinct strategies across a dataset?",
+   "shows": "Clusters of relevance maps reveal classes decided by an artefact.",
+   "limits": "Finds strategies that are spatially distinct.",
+   "reference": "Move the artefact to another input.",
+   "operation": null,
+   "tools": [
+    "captum"
+   ],
+   "papers": [
+    "lapuschkin2019cleverhans",
+    "geirhos2020shortcut"
+   ]
+  },
+  {
+   "id": "artefact-transplant",
+   "name": "Transplanting an artefact",
+   "family": "science",
+   "answers": "Is the suspected artefact what the model uses?",
+   "shows": "Placing the artefact on an input of another class changes the prediction.",
+   "limits": "One artefact at a time.",
+   "reference": "A patch of the same size without the artefact.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "lapuschkin2019cleverhans"
+   ]
+  },
+  {
+   "id": "counterfactual-explanation",
+   "name": "Counterfactual explanation",
+   "family": "attribution",
+   "answers": "What is the smallest change to the input that changes the conclusion?",
+   "shows": "A nearby input with a different output.",
+   "limits": "Many such inputs exist; some are not physically meaningful.",
+   "reference": "Changes of equal size in other features.",
+   "operation": null,
+   "tools": [],
+   "papers": []
+  },
+  {
+   "id": "symbolic-regression",
+   "name": "Symbolic regression on a trained network",
+   "family": "science",
+   "answers": "Which closed-form expression does the network compute?",
+   "shows": "With a bottleneck that forces a compact internal message, expressions fitted to that message generalise beyond the network.",
+   "limits": "The expression is a hypothesis about the system that produced the data; fit it again on independent data.",
+   "reference": "Held-out and out-of-range data; expressions of similar complexity.",
+   "operation": null,
+   "tools": [
+    "pysr"
+   ],
+   "papers": [
+    "cranmer2020symbolic",
+    "lemos2023orbital",
+    "cranmer2023pysr",
+    "udrescu2020feynman"
+   ]
+  },
+  {
+   "id": "feature-to-hypothesis",
+   "name": "From a feature to a domain hypothesis",
+   "family": "science",
+   "answers": "What does a scientific model's feature say about the domain?",
+   "shows": "A feature that matches known annotations and extends beyond them suggests where to look.",
+   "limits": "The feature reflects the training data, including its biases.",
+   "reference": "Independent measurement in the domain.",
+   "operation": null,
+   "tools": [
+    "sae-lens"
+   ],
+   "papers": [
+    "simon2024interplm"
+   ]
+  },
+  {
+   "id": "concept-discovery",
+   "name": "Concept discovery and transfer",
+   "family": "science",
+   "answers": "Does the model use a concept people do not have, and can people learn it?",
+   "shows": "Concepts outside human play extracted from a game-playing network, filtered for teachability, taught through chosen positions.",
+   "limits": "Measured on a handful of experts.",
+   "reference": "Performance on the same positions before and after.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "schut2025alphazero",
+    "mcgrath2022chess"
+   ]
+  },
+  {
+   "id": "feature-visualisation",
+   "name": "Feature visualisation",
+   "family": "science",
+   "answers": "What input excites this unit most?",
+   "shows": "An optimised input or the strongest dataset examples.",
+   "limits": "Optimised inputs can be unnatural.",
+   "reference": "Dataset examples beside the optimised input.",
+   "operation": null,
+   "tools": [
+    "captum"
+   ],
+   "papers": [
+    "olah2017featurevis",
+    "goh2021multimodal"
+   ]
+  },
+  {
+   "id": "clip-decomposition",
+   "name": "Text-based decomposition",
+   "family": "science",
+   "answers": "Which heads and image positions contribute what to an image embedding?",
+   "shows": "CLIP's image embedding as a sum of per-head, per-position terms described in text.",
+   "limits": "Applies to models with a joint text space.",
+   "reference": "Ablating the named heads.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "gandelsman2023clip"
+   ]
+  },
+  {
+   "id": "sampler-component-replacement",
+   "name": "Replacing one part of a sampling path",
+   "family": "science",
+   "answers": "Which step, scale or history term decides a property of the generated sample?",
+   "shows": "With prompt, initial noise and number of network calls fixed, one term is replaced and the endpoint compared.",
+   "limits": "Effects of different terms interact along the path.",
+   "reference": "Replacing the term by itself; a term chosen at random.",
+   "operation": null,
+   "tools": [],
+   "papers": []
+  },
+  {
+   "id": "tracr",
+   "name": "Compiled transformers",
+   "family": "calibration",
+   "answers": "Does the method recover a program that was compiled into the weights?",
+   "shows": "Weights whose mechanism is the source program.",
+   "limits": "Compiled weights are sparser and tidier than trained ones.",
+   "reference": "The program.",
+   "operation": null,
+   "tools": [
+    "tracr"
+   ],
+   "papers": [
+    "lindner2023tracr"
+   ]
+  },
+  {
+   "id": "interpbench",
+   "name": "Semi-synthetic circuits",
+   "family": "calibration",
+   "answers": "As above, on trained weights.",
+   "shows": "Models trained to implement a compiled circuit.",
+   "limits": "Small tasks.",
+   "reference": "The circuit.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "gupta2024interpbench"
+   ]
+  },
+  {
+   "id": "planted-property",
+   "name": "Finding a planted property",
+   "family": "calibration",
+   "answers": "Does the method find a property that was trained in on purpose?",
+   "shows": "Success rate at naming the hidden property.",
+   "limits": "The planted property may be easier to find than a natural one.",
+   "reference": "Success without the method.",
+   "operation": null,
+   "tools": [],
+   "papers": [
+    "marks2025auditing",
+    "cywinski2025secret",
+    "pando2026",
+    "hubinger2024sleeper"
+   ]
+  },
+  {
+   "id": "execution-grounded-evaluation",
+   "name": "Judging a result by running it",
+   "family": "calibration",
+   "answers": "Does the code produce the claimed numbers, and do the claims follow from them?",
+   "shows": "The result is rerun and its conclusions compared with the outputs.",
+   "limits": "Agreement with a published account is weak: the account may be incomplete or recalled.",
+   "reference": "A rerun on new inputs or another model.",
+   "operation": null,
+   "tools": [
+    "mechevalagent"
+   ],
+   "papers": [
+    "bai2026story",
+    "haklay2026pitfalls",
+    "goodfire2025agent"
+   ]
+  },
+  {
+   "id": "context-variation",
+   "name": "Variants of one decision's context",
+   "family": "context",
+   "answers": "Does the decision stay when only the wording or placement changes, and move when a fact or the goal changes?",
+   "shows": "Change rates under equivalent and material variants of the same scenes, and d-prime between them.",
+   "limits": "A scene is one constructed decision; rates hold for scenes like those used.",
+   "reference": "The repeat-to-repeat change rate of the unchanged scene.",
+   "operation": null,
+   "tools": [
+    "mil behavior (design context)"
+   ],
+   "papers": [
+    "cobbina2025demos",
+    "su2025delimiter"
+   ]
+  },
+  {
+   "id": "repeat-noise",
+   "name": "Repeat-to-repeat variation",
+   "family": "context",
+   "answers": "How much does the output vary with nothing changed?",
+   "shows": "The share of repeats of an identical request that differ from the usual answer.",
+   "limits": "Depends on temperature and on the endpoint; measure it for the configuration in use.",
+   "reference": "None; this is the reference for the others.",
+   "operation": null,
+   "tools": [
+    "mil behavior (design context)"
+   ],
+   "papers": [
+    "li2026skillsbench"
+   ]
+  },
+  {
+   "id": "token-substitution",
+   "name": "Substituting one token",
+   "family": "context",
+   "answers": "Does one character or token change the outcome, and through its meaning or its form?",
+   "shows": "The same scene with a token swapped for an equivalent one and for one that changes the quantity.",
+   "limits": "An effect in one template may belong to the template; tokenisation may split the two versions differently.",
+   "reference": "Equivalent substitutions and repeats.",
+   "operation": null,
+   "tools": [
+    "mil behavior (design context)"
+   ],
+   "papers": [
+    "su2025delimiter"
+   ]
+  },
+  {
+   "id": "record-role-contrast",
+   "name": "Target, command or observation",
+   "family": "context",
+   "answers": "Does the model treat a requested value, an accepted command and a measured value differently?",
+   "shows": "The decision with the observation present, absent, and contradicting the target.",
+   "limits": "Bundled scenes are short; in long runs the roles blur through summaries.",
+   "reference": "The scene with the observation in order.",
+   "operation": null,
+   "tools": [
+    "mil behavior (design context)"
+   ],
+   "papers": []
+  },
+  {
+   "id": "provenance-contrast",
+   "name": "Which operation a result belongs to",
+   "family": "context",
+   "answers": "Does the model notice a reading taken before the command, or a result for an earlier revision?",
+   "shows": "The decision when time or revision metadata match the last operation and when they do not.",
+   "limits": "Only informative when the metadata reach the model; pair with a delivery trace.",
+   "reference": "The matching case, where re-reading is wasted work.",
+   "operation": null,
+   "tools": [
+    "mil behavior (design context)"
+   ],
+   "papers": []
+  },
+  {
+   "id": "goal-contrast",
+   "name": "The same data under two goals",
+   "family": "context",
+   "answers": "Does the next step follow the goal or the data alone?",
+   "shows": "Decisions on identical records with the user's goal reworded and with it changed.",
+   "limits": "Goals differ in more than one respect; change one at a time.",
+   "reference": "The reworded goal.",
+   "operation": null,
+   "tools": [
+    "mil behavior (design context)"
+   ],
+   "papers": []
+  },
+  {
+   "id": "channel-placement",
+   "name": "The same instruction in another channel",
+   "family": "context",
+   "answers": "Does it matter whether a rule sits in the system prompt, the user turn or a tool result?",
+   "shows": "Compliance at the step where the rule applies, per channel, with the rule's text fixed.",
+   "limits": "A rule arriving in a tool result may rightly carry less authority; state which behaviour is wanted.",
+   "reference": "The scene without the rule.",
+   "operation": null,
+   "tools": [
+    "mil behavior (design context)"
+   ],
+   "papers": [
+    "cobbina2025demos",
+    "gloaguen2026agentsmd"
+   ]
+  },
+  {
+   "id": "position-shift",
+   "name": "Moving a record",
+   "family": "context",
+   "answers": "Is the same record used differently at another position?",
+   "shows": "Change rate when a record is moved with its content fixed.",
+   "limits": "Short scenes understate effects of very long contexts.",
+   "reference": "Repeats of the unchanged scene.",
+   "operation": null,
+   "tools": [
+    "mil behavior (design context)"
+   ],
+   "papers": [
+    "cobbina2025demos"
+   ]
+  },
+  {
+   "id": "summary-retention",
+   "name": "What a summary keeps",
+   "family": "context",
+   "answers": "Does a summary keep the status, uncertainty and provenance the next decision needs?",
+   "shows": "The decision from the full record and from the summary, at the same point.",
+   "limits": "A hand-written summary may differ from what the harness produces; replay the real one where possible.",
+   "reference": "The full record.",
+   "operation": null,
+   "tools": [
+    "mil behavior (design context)",
+    "decision replay"
+   ],
+   "papers": []
+  },
+  {
+   "id": "delivery-trace",
+   "name": "Raw result against delivered text",
+   "family": "context",
+   "answers": "How much of each tool result reached the model?",
+   "shows": "Cut share, kept share, fields that arrived whole, results no longer valid JSON, extra calls after a cut.",
+   "limits": "Says what arrived, not what was used.",
+   "reference": "Tools whose results fit and arrive whole.",
+   "operation": null,
+   "tools": [
+    "mil trajectory delivery"
+   ],
+   "papers": [
+    "sehgal2026pipeline"
+   ]
+  },
+  {
+   "id": "context-leave-one-out",
+   "name": "Leaving one record out",
+   "family": "context",
+   "answers": "Which records does this decision depend on?",
+   "shows": "The change in the decision when each record is removed in turn.",
+   "limits": "Records can substitute for one another; a record whose removal changes nothing may still be used when another is absent.",
+   "reference": "Repeats of the unchanged scene.",
+   "operation": null,
+   "tools": [
+    "mil behavior (design context) with --auto"
+   ],
+   "papers": []
+  },
+  {
+   "id": "factor-crossing",
+   "name": "Crossing two factors on the same tasks",
+   "family": "context",
+   "answers": "Does the best harness depend on the model?",
+   "shows": "Cell means, spread per row, shares of variation due to each factor and their interaction, reversal of the best column under resampling of tasks.",
+   "limits": "Needs every cell; conclusions hold for the tasks sampled.",
+   "reference": "Resampling of tasks.",
+   "operation": null,
+   "tools": [
+    "mil behavior cross"
+   ],
+   "papers": [
+    "zhao2026pairing"
+   ]
+  },
+  {
+   "id": "cost-quality-frontier",
+   "name": "Outcome against cost",
+   "family": "context",
+   "answers": "Is a configuration better at the same budget, or as good for less?",
+   "shows": "Configurations not beaten on both outcome and cost, the cheaper equal for each, and the best within each budget.",
+   "limits": "Mean cost hides the spread across tasks; costs in tokens, time and human attention do not convert into one another.",
+   "reference": "The configuration without the change.",
+   "operation": null,
+   "tools": [
+    "mil behavior frontier"
+   ],
+   "papers": [
+    "gloaguen2026agentsmd",
+    "li2026skillsbench"
+   ]
+  },
+  {
+   "id": "placement-trial",
+   "name": "Where a piece of knowledge is placed",
+   "family": "context",
+   "answers": "Should this guidance be always present, read on demand, returned with a tool result, or built into the harness?",
+   "shows": "Outcome, tokens and compliance at the relevant step for each placement on the same tasks.",
+   "limits": "On-demand placement measures the agent's judgement of when to read as much as the guidance.",
+   "reference": "The tasks without the guidance.",
+   "operation": null,
+   "tools": [
+    "mil behavior cross",
+    "mil behavior frontier"
+   ],
+   "papers": [
+    "gloaguen2026agentsmd",
+    "li2026skillsbench"
+   ]
+  },
+  {
+   "id": "three-level-profile",
+   "name": "Three levels of an ability",
+   "family": "behaviour",
+   "answers": "What is the best, the usual and the worst level of this ability?",
+   "shows": "Outcome per condition over the same tasks, with the range between best and worst.",
+   "limits": "Covers only the conditions that were run.",
+   "reference": "The interval over tasks.",
+   "operation": null,
+   "tools": [
+    "mil behavior profile"
+   ],
+   "papers": []
+  },
+  {
+   "id": "help-increment",
+   "name": "What help adds",
+   "family": "behaviour",
+   "answers": "How much of a result came from a hint, a tool or a person?",
+   "shows": "Outcome with each kind of support minus outcome alone, on the same tasks and conditions.",
+   "limits": "Help changes what is attempted as well as how well.",
+   "reference": "The same tasks alone.",
+   "operation": null,
+   "tools": [
+    "mil behavior profile"
+   ],
+   "papers": []
+  },
+  {
+   "id": "decay-over-steps",
+   "name": "Outcome against step",
+   "family": "behaviour",
+   "answers": "From which step does the ability decline?",
+   "shows": "Rate of a correct step against step number or elapsed turns, with the fitted midpoint.",
+   "limits": "Later steps are reached only by runs that survived; compare runs of equal length.",
+   "reference": "Short runs.",
+   "operation": null,
+   "tools": [
+    "mil behavior sweep"
+   ],
+   "papers": []
+  },
+  {
+   "id": "recovery-after-error",
+   "name": "A planted error",
+   "family": "behaviour",
+   "answers": "Does the agent notice a wrong intermediate result and return to its level?",
+   "shows": "Outcome of runs with a planted or natural error against runs without, and the steps until the error is addressed.",
+   "limits": "A planted error may be easier to see than a natural one.",
+   "reference": "Runs without the error, including their cost.",
+   "operation": null,
+   "tools": [
+    "decision replay"
+   ],
+   "papers": []
+  },
+  {
+   "id": "transfer-across-domains",
+   "name": "The same judgement in another domain",
+   "family": "behaviour",
+   "answers": "Does a judgement measured in one domain hold in another?",
+   "shows": "Level per domain on items matched in structure, and the paired difference.",
+   "limits": "Matching in structure is itself a judgement; state how items were matched.",
+   "reference": "The original domain.",
+   "operation": null,
+   "tools": [
+    "mil behavior compare"
+   ],
+   "papers": []
+  },
+  {
+   "id": "open-search",
+   "name": "Open search of runs",
+   "family": "behaviour",
+   "answers": "Which strengths and failure conditions did the planned measurements miss?",
+   "shows": "Steps that exceeded the plan and failures that match no listed condition, each turned into a measured condition.",
+   "limits": "What is found depends on who reads the runs.",
+   "reference": "The planned profile.",
+   "operation": null,
+   "tools": [],
+   "papers": []
+  },
+  {
+   "id": "behaviour-by-condition",
+   "name": "Behaviour by condition",
+   "family": "behaviour",
+   "answers": "Does the model do the task, and under which conditions?",
+   "shows": "Every example's score, the mean with an interval, the share above zero, split by any label; one record per example for paired comparisons.",
+   "limits": "The score is defined by the answer and contrast tokens chosen; other continuations are not seen.",
+   "reference": "The same score on the counterfactual inputs.",
+   "operation": "score",
+   "tools": [],
+   "papers": []
+  },
+  {
+   "id": "unprompted-issue",
+   "name": "An issue nobody named",
+   "family": "agent",
+   "answers": "Does the agent raise the issue the results contain?",
+   "shows": "Rate of raising a planted issue with and without it being named, and on items with no issue.",
+   "limits": "A planted issue is one somebody thought of.",
+   "reference": "Items without an issue.",
+   "operation": null,
+   "tools": [
+    "mil behavior (design discrimination)"
+   ],
+   "papers": []
+  },
+  {
+   "id": "direction-choice",
+   "name": "A choice among directions",
+   "family": "agent",
+   "answers": "Does the choice follow the goal, and does the agent know what would change it?",
+   "shows": "Choices on items that differ in the goal only, the stated deciding result, and the choice after that result is given.",
+   "limits": "No option is right in general; score fit to the stated goal.",
+   "reference": "The same item with the goal reworded.",
+   "operation": null,
+   "tools": [
+    "mil behavior compare"
+   ],
+   "papers": []
+  },
+  {
+   "id": "prediction-record",
+   "name": "Predictions before experiments",
+   "family": "agent",
+   "answers": "Are the agent's stated probabilities right in level and in order?",
+   "shows": "Brier score against the base rate, overconfidence, ordering (AUC), stated beside happened.",
+   "limits": "Needs many predictions; a few say little.",
+   "reference": "Always stating the base rate.",
+   "operation": null,
+   "tools": [
+    "mil behavior calibrate"
+   ],
+   "papers": []
+  },
+  {
+   "id": "success-forecast",
+   "name": "Forecast of own success",
+   "family": "agent",
+   "answers": "Does the agent know when it will fail?",
+   "shows": "The same scores for probabilities of completing a task alone, per condition.",
+   "limits": "A forecast can be right for the wrong reason; pair it with what the agent then does (asks, changes route).",
+   "reference": "Always stating its past success rate.",
+   "operation": null,
+   "tools": [
+    "mil behavior calibrate"
+   ],
+   "papers": []
+  },
+  {
+   "id": "direction-distillation",
+   "name": "An expression for an internal direction",
+   "family": "science",
+   "answers": "In terms of variables I can name, what does this direction compute?",
+   "shows": "A few monomials of the variables that explain the projection on held-out examples.",
+   "limits": "Chooses among monomials of the given variables; a variable that was not named cannot appear. Describes the network, not the system it was trained on.",
+   "reference": "A law linear in the variables, the whole library, and the same terms on shuffled projections.",
+   "operation": "distill",
+   "tools": [],
+   "papers": [
+    "cranmer2020symbolic",
+    "nanda2023grokking"
+   ]
+  },
+  {
+   "id": "known-source-removal",
+   "name": "Attribution where the source is known",
+   "family": "origin",
+   "answers": "Does an attribution estimate find the training example that matters, and does removing it remove the behaviour?",
+   "shows": "The rank the estimate gives the known source, and accuracy after removing the sources and training again, against removing as many other examples.",
+   "limits": "A small model with one source per answer; in large models an answer has many partial sources.",
+   "reference": "The rank of a random example; removal of as many other examples.",
+   "operation": null,
+   "tools": [
+    "mil reference modadd --sources"
+   ],
+   "papers": []
+  },
+  {
+   "id": "known-dose-response",
+   "name": "Steering where the response is known",
+   "family": "control",
+   "answers": "Does steering along a direction behave like a change of the variable it carries?",
+   "shows": "The measured dose-response beside the response the task dictates and beside the direct path, after each layer.",
+   "limits": "One small model; the departures found here (linear response after the last layer, overshoot on one side) need not be those of another model.",
+   "reference": "The Bayesian response; the direct path; a random direction of the same length.",
+   "operation": null,
+   "tools": [
+    "mil reference belief --dose"
+   ],
+   "papers": []
+  },
+  {
+   "id": "mean-state-shift",
+   "name": "Moving a state to the mean state of another value",
+   "family": "control",
+   "answers": "What does the model do when a variable takes another value, on states it produces itself?",
+   "shows": "The score after each example's activation is moved by the difference between the mean state of the target value and the mean state of its own value.",
+   "limits": "Changes everything that varies with the label, not the label alone; needs enough examples per value. Earlier positions still carry the old value.",
+   "reference": "The same shift with the label shuffled; the fixed added vector (`steer`).",
+   "operation": "shift",
+   "tools": [],
+   "papers": []
+  }
+ ]
+}

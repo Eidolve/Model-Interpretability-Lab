@@ -1,0 +1,21 @@
+{
+  "title": "Attention motifs and weight structure of a trained story model",
+  "question": "Which heads look at the previous token, at an earlier copy of the same token, or at the token after an earlier copy; and how strongly do the weights alone tie one head to another?",
+  "model": "small:tinystories-15m",
+  "tasks": [
+    {
+      "id": "motifs",
+      "operation": "heads",
+      "bos": 1,
+      "low": 259,
+      "n": 12,
+      "sequences": 200,
+      "note": "Random tokens from the vocabulary above the byte tokens, each sequence repeated once after the start token."
+    },
+    {
+      "id": "structure",
+      "operation": "weights",
+      "note": "Composition between heads read from the weights, with random matrices as reference."
+    }
+  ]
+}

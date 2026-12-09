@@ -1,0 +1,16 @@
+{
+  "title": "Who gave: one variable read, swapped and moved in a trained story model",
+  "question": "Where can `the giver is the second name` be read at the last token, from where is it used, and what changes it?",
+  "model": "small:tinystories-15m",
+  "data": {"file": "../data/giver-rows.jsonl"},
+  "tasks": [
+    {"id": "behaviour", "operation": "score", "by": "giver_second",
+     "note": "The score is first name against second name, so its sign follows who gave."},
+    {"id": "read", "operation": "probe", "label": "giver_second", "sites": "resid_post"},
+    {"id": "used", "operation": "patch", "sites": ["resid_pre"], "positions": [9, 13]},
+    {"id": "swap", "operation": "interchange", "at": "blocks.4.hook_resid_post", "directions": {"task": "read", "kind": "mean_difference"}},
+    {"id": "push", "operation": "steer", "at": "blocks.4.hook_resid_post", "direction": {"task": "read", "kind": "mean_difference"},
+     "doses": [-4, -2, -1, 0, 1, 2, 4]},
+    {"id": "move", "operation": "shift", "at": "blocks.4.hook_resid_post", "label": "giver_second", "doses": [-2, 0, 2]}
+  ]
+}

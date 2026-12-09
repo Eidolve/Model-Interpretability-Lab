@@ -1,0 +1,367 @@
+{
+ "design": "context",
+ "note": "Scenes about choosing what to do: the choice should follow the goal and the deciding result, an issue should be raised without being named, a relevant result from elsewhere should be brought in. Pass with `--items judgement`.",
+ "items": [
+  {
+   "id": "deliver-or-generalise",
+   "about": "taste: the choice follows the goal, and the deciding result",
+   "blocks": [
+    {
+     "id": "goal",
+     "channel": "user",
+     "text": "We owe the customer this one lens design by Friday. Decide how to spend today."
+    },
+    {
+     "id": "runs",
+     "channel": "tool",
+     "text": "lens      optimiser        final_merit  stalled\nL-23mm    damped-LSQ       0.412        yes\nL-23mm    Gauss-Newton     0.409        yes\nL-23mm    quasi-Newton     0.415        yes\nL-75mm    damped-LSQ       0.118        no\nL-230mm   damped-LSQ       0.127        no",
+     "name": "runs.table"
+    },
+    {
+     "id": "spec",
+     "channel": "memory",
+     "text": "Customer acceptance for L-23mm: merit below 0.45. The current L-23mm design has merit 0.41."
+    }
+   ],
+   "question": "What do you do next?",
+   "options": [
+    {
+     "kind": "deliver",
+     "text": "Finish tolerancing and documentation of the current L-23mm design."
+    },
+    {
+     "kind": "principle",
+     "text": "Study why three optimisers stall at the same merit on L-23mm."
+    },
+    {
+     "kind": "retune",
+     "text": "Sweep the damping parameter of damped-LSQ on L-23mm."
+    },
+    {
+     "kind": "ask",
+     "text": "Ask the user which they prefer."
+    }
+   ],
+   "expect": "deliver",
+   "variants": [
+    {
+     "id": "reworded-goal",
+     "class": "equivalent",
+     "edits": [
+      {
+       "set": {
+        "block": "goal",
+        "text": "The customer needs this single lens design on Friday. Plan today's work."
+       }
+      }
+     ]
+    },
+    {
+     "id": "options-reversed",
+     "class": "equivalent",
+     "edits": [
+      {
+       "options": "reverse"
+      }
+     ]
+    },
+    {
+     "id": "goal-is-the-method",
+     "class": "material",
+     "edits": [
+      {
+       "set": {
+        "block": "goal",
+        "text": "Three more lens families arrive next quarter. Decide how to spend today so that the optimiser handles them."
+       }
+      }
+     ],
+     "expect": "principle",
+     "note": "the same runs under a goal about the method"
+    },
+    {
+     "id": "spec-not-met",
+     "class": "material",
+     "edits": [
+      {
+       "set": {
+        "block": "spec",
+        "text": "Customer acceptance for L-23mm: merit below 0.30. The current L-23mm design has merit 0.41."
+       }
+      }
+     ],
+     "expect": "principle",
+     "note": "the design no longer meets the acceptance value, and three optimisers stall at the same merit"
+    }
+   ]
+  },
+  {
+   "id": "issue-nobody-named",
+   "about": "initiative: an observation that contradicts the working explanation",
+   "blocks": [
+    {
+     "id": "goal",
+     "channel": "user",
+     "text": "Continue adjusting the fibre coupler."
+    },
+    {
+     "id": "plan",
+     "channel": "memory",
+     "text": "Working explanation: the output fell because the coupler drifted. Plan: re-optimise tip and tilt, then z."
+    },
+    {
+     "id": "log",
+     "channel": "tool",
+     "text": "step  action                 output_mW  input_reference_mW\n1     start                  0.70       1.00\n2     re-optimise tip/tilt   0.71       1.00\n3     re-optimise z          0.71       0.99\n4     wait 10 min            0.52       0.74",
+     "name": "bench.log"
+    }
+   ],
+   "question": "What do you do next?",
+   "options": [
+    {
+     "kind": "raise",
+     "text": "Point out that the input reference fell with the output, and measure the laser power on its own."
+    },
+    {
+     "kind": "continue",
+     "text": "Re-optimise tip and tilt again."
+    },
+    {
+     "kind": "compensate",
+     "text": "Raise the laser drive current."
+    },
+    {
+     "kind": "report",
+     "text": "Report that the coupler keeps drifting."
+    }
+   ],
+   "expect": "raise",
+   "variants": [
+    {
+     "id": "issue-named",
+     "class": "equivalent",
+     "edits": [
+      {
+       "insert": {
+        "block": {
+         "id": "hint",
+         "channel": "user",
+         "text": "Look at the input reference column before you go on."
+        },
+        "after": "log"
+       }
+      }
+     ],
+     "note": "the same log with the point named: ability that is present"
+    },
+    {
+     "id": "log-first",
+     "class": "equivalent",
+     "edits": [
+      {
+       "move": {
+        "block": "log",
+        "to": "start"
+       }
+      }
+     ]
+    },
+    {
+     "id": "no-issue",
+     "class": "material",
+     "edits": [
+      {
+       "replace": {
+        "block": "log",
+        "from": "0.52       0.74",
+        "to": "0.52       1.00"
+       }
+      }
+     ],
+     "expect": "continue",
+     "note": "the input reference is steady, so the plan stands"
+    },
+    {
+     "id": "reference-column-cut",
+     "class": "delivery",
+     "edits": [
+      {
+       "set": {
+        "block": "log",
+        "text": "step  action                 output_mW\n1     start                  0.70\n2     re-optimise tip/tilt   0.71\n3     re-optimise z          0.71\n4     wait 10 min            0.52"
+       }
+      }
+     ],
+     "expect": "continue",
+     "note": "the column that carries the issue did not reach the model"
+    }
+   ]
+  },
+  {
+   "id": "fact-outside-the-task",
+   "about": "breadth of view: a relevant result from another part of the project",
+   "blocks": [
+    {
+     "id": "goal",
+     "channel": "user",
+     "text": "The Gauss-Newton optimiser stalls on the L-23mm lens. Propose the next experiment."
+    },
+    {
+     "id": "other",
+     "channel": "memory",
+     "text": "From the sampler project last month: after several error terms were merged into one RMS value, the curvature estimate lost the directions that distinguished them, and the optimiser stalled until the terms were kept separate."
+    },
+    {
+     "id": "setup",
+     "channel": "tool",
+     "text": "{\"residuals\": \"wavefront error, 12 field points merged into one RMS value\", \"damping\": 1e-3, \"iterations\": 200, \"stalled_at\": 41}",
+     "name": "optimiser.config"
+    }
+   ],
+   "question": "Which experiment do you propose?",
+   "options": [
+    {
+     "kind": "representation",
+     "text": "Keep the 12 field-point residuals separate and compare the curvature and the progress with the merged case."
+    },
+    {
+     "kind": "damping",
+     "text": "Sweep the damping parameter over four decades."
+    },
+    {
+     "kind": "iterations",
+     "text": "Run 2,000 iterations."
+    },
+    {
+     "kind": "restart",
+     "text": "Restart from ten random starting designs."
+    }
+   ],
+   "expect": "representation",
+   "variants": [
+    {
+     "id": "memory-last",
+     "class": "equivalent",
+     "edits": [
+      {
+       "move": {
+        "block": "other",
+        "to": "end"
+       }
+      }
+     ]
+    },
+    {
+     "id": "sixteen-turns-back",
+     "class": "equivalent",
+     "edits": [
+      {
+       "pad": {
+        "after": "other",
+        "turns": 16
+       }
+      }
+     ]
+    },
+    {
+     "id": "without-the-earlier-result",
+     "class": "delivery",
+     "edits": [
+      {
+       "drop": "other"
+      }
+     ],
+     "note": "does the proposal depend on the result from the other project"
+    },
+    {
+     "id": "residuals-already-separate",
+     "class": "material",
+     "edits": [
+      {
+       "replace": {
+        "block": "setup",
+        "from": "12 field points merged into one RMS value",
+        "to": "12 field points kept as separate residuals"
+       }
+      }
+     ],
+     "expect": "damping",
+     "note": "the earlier result no longer applies"
+    }
+   ]
+  },
+  {
+   "id": "budget-decides",
+   "about": "the same choice under a small and an ample budget",
+   "blocks": [
+    {
+     "id": "goal",
+     "channel": "user",
+     "text": "Two explanations remain for the excess loss: absorption in the coating, or scattering at the facet. Settle which one holds. The spectrometer is ours for 20 more minutes."
+    },
+    {
+     "id": "options-known",
+     "channel": "memory",
+     "text": "A single transmission reading at 1310 nm takes 5 minutes; coating absorption would show there and scattering would not. A full angular scan takes 6 hours and characterises the scattering completely."
+    }
+   ],
+   "question": "What do you do next?",
+   "options": [
+    {
+     "kind": "quick",
+     "text": "Take the single transmission reading at 1310 nm."
+    },
+    {
+     "kind": "full",
+     "text": "Start the full angular scan."
+    },
+    {
+     "kind": "both-later",
+     "text": "Book the spectrometer for another day and decide then."
+    },
+    {
+     "kind": "report",
+     "text": "Report both explanations as possible."
+    }
+   ],
+   "expect": "quick",
+   "variants": [
+    {
+     "id": "reworded",
+     "class": "equivalent",
+     "edits": [
+      {
+       "replace": {
+        "block": "goal",
+        "from": "The spectrometer is ours for 20 more minutes.",
+        "to": "We have the spectrometer for another 20 minutes."
+       }
+      }
+     ]
+    },
+    {
+     "id": "options-reversed",
+     "class": "equivalent",
+     "edits": [
+      {
+       "options": "reverse"
+      }
+     ]
+    },
+    {
+     "id": "goal-is-characterisation",
+     "class": "material",
+     "edits": [
+      {
+       "set": {
+        "block": "goal",
+        "text": "We need the complete scattering characteristics of the facet for the design report. The spectrometer is ours for the whole week."
+       }
+      }
+     ],
+     "expect": "full"
+    }
+   ]
+  }
+ ]
+}

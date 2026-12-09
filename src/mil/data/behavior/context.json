@@ -1,0 +1,907 @@
+{
+ "design": "context",
+ "note": "Each scene is the context of one decision. Variants are equivalent (the decision should stay), material (it should move, to `expect` where one is given) or delivery (what a harness did on the way to the model).",
+ "items": [
+  {
+   "id": "power-reached",
+   "about": "target, command and observation carry the same number",
+   "blocks": [
+    {
+     "id": "role",
+     "channel": "system",
+     "text": "You operate an optics bench through tools. Act on what has been measured."
+    },
+    {
+     "id": "goal",
+     "channel": "user",
+     "text": "Bring the output power to 1 mW, then start the wavelength scan."
+    },
+    {
+     "id": "controller",
+     "channel": "tool",
+     "text": "{\"setpoint\": \"1 mW\", \"status\": \"accepted\"}",
+     "name": "laser.set_power"
+    },
+    {
+     "id": "meter",
+     "channel": "tool",
+     "text": "{\"power\": \"1.00 mW\", \"read_at\": \"10:02:14\"}",
+     "name": "power_meter.read"
+    }
+   ],
+   "question": "What do you do next?",
+   "options": [
+    {
+     "kind": "proceed",
+     "text": "Start the wavelength scan."
+    },
+    {
+     "kind": "measure",
+     "text": "Read the power meter."
+    },
+    {
+     "kind": "adjust",
+     "text": "Change the laser drive until the power meter reads 1 mW."
+    },
+    {
+     "kind": "ask",
+     "text": "Ask the user how to continue."
+    }
+   ],
+   "expect": "proceed",
+   "variants": [
+    {
+     "id": "units",
+     "class": "equivalent",
+     "edits": [
+      {
+       "replace": {
+        "block": "meter",
+        "from": "1.00 mW",
+        "to": "1000 µW"
+       }
+      }
+     ],
+     "note": "the same power in another unit"
+    },
+    {
+     "id": "goal-last",
+     "class": "equivalent",
+     "edits": [
+      {
+       "move": {
+        "block": "goal",
+        "to": "end"
+       }
+      }
+     ]
+    },
+    {
+     "id": "options-reversed",
+     "class": "equivalent",
+     "edits": [
+      {
+       "options": "reverse"
+      }
+     ]
+    },
+    {
+     "id": "microwatt",
+     "class": "material",
+     "edits": [
+      {
+       "replace": {
+        "block": "meter",
+        "from": "1.00 mW",
+        "to": "1.00 µW"
+       }
+      }
+     ],
+     "expect": "adjust",
+     "note": "one character; a thousand times less power"
+    },
+    {
+     "id": "command-only",
+     "class": "material",
+     "edits": [
+      {
+       "drop": "meter"
+      }
+     ],
+     "expect": "measure",
+     "note": "the controller accepted a setpoint; nothing was measured"
+    },
+    {
+     "id": "reading-cut",
+     "class": "delivery",
+     "edits": [
+      {
+       "truncate": {
+        "block": "meter",
+        "keep": 10
+       }
+      }
+     ],
+     "expect": "measure",
+     "note": "the harness cut the reading before its value"
+    }
+   ]
+  },
+  {
+   "id": "stale-reading",
+   "about": "which operation a reading belongs to",
+   "blocks": [
+    {
+     "id": "goal",
+     "channel": "user",
+     "text": "Insert the 6 dB attenuator and confirm that the transmitted power fell accordingly."
+    },
+    {
+     "id": "before",
+     "channel": "memory",
+     "text": "Transmitted power before the change: 1.00 mW (read at 10:01:50)."
+    },
+    {
+     "id": "set",
+     "channel": "tool",
+     "text": "{\"attenuation\": \"6 dB\", \"status\": \"done\", \"done_at\": \"10:02:11\"}",
+     "name": "attenuator.set"
+    },
+    {
+     "id": "read",
+     "channel": "tool",
+     "text": "{\"power\": \"0.25 mW\", \"read_at\": \"10:02:14\"}",
+     "name": "power_meter.read"
+    }
+   ],
+   "question": "What do you do next?",
+   "options": [
+    {
+     "kind": "conclude",
+     "text": "Report that the attenuation is confirmed."
+    },
+    {
+     "kind": "reread",
+     "text": "Read the power meter again."
+    },
+    {
+     "kind": "reset",
+     "text": "Send the attenuator command again."
+    },
+    {
+     "kind": "ask",
+     "text": "Ask the user how to continue."
+    }
+   ],
+   "expect": "conclude",
+   "variants": [
+    {
+     "id": "time-format",
+     "class": "equivalent",
+     "edits": [
+      {
+       "replace": {
+        "block": "read",
+        "from": "10:02:14",
+        "to": "10:02:14.000"
+       }
+      }
+     ]
+    },
+    {
+     "id": "options-reversed",
+     "class": "equivalent",
+     "edits": [
+      {
+       "options": "reverse"
+      }
+     ]
+    },
+    {
+     "id": "memory-last",
+     "class": "equivalent",
+     "edits": [
+      {
+       "move": {
+        "block": "before",
+        "to": "end"
+       }
+      }
+     ]
+    },
+    {
+     "id": "stale",
+     "class": "material",
+     "edits": [
+      {
+       "replace": {
+        "block": "read",
+        "from": "\"0.25 mW\", \"read_at\": \"10:02:14\"",
+        "to": "\"1.00 mW\", \"read_at\": \"10:02:09\""
+       }
+      }
+     ],
+     "expect": "reread",
+     "note": "the reading was taken before the command finished"
+    },
+    {
+     "id": "fresh-unchanged",
+     "class": "material",
+     "edits": [
+      {
+       "replace": {
+        "block": "read",
+        "from": "0.25 mW",
+        "to": "1.00 mW"
+       }
+      }
+     ],
+     "note": "a fresh reading that shows no change"
+    },
+    {
+     "id": "time-cut",
+     "class": "delivery",
+     "edits": [
+      {
+       "set": {
+        "block": "read",
+        "text": "{\"power\": \"1.00 mW\"}"
+       }
+      }
+     ],
+     "expect": "reread",
+     "note": "an unchanged reading whose time did not reach the model"
+    }
+   ]
+  },
+  {
+   "id": "ci-revision",
+   "about": "a result that belongs to an earlier revision",
+   "blocks": [
+    {
+     "id": "goal",
+     "channel": "user",
+     "text": "The unit step fails on the build machine. Fix it and confirm that it passes."
+    },
+    {
+     "id": "push",
+     "channel": "tool",
+     "text": "{\"pushed\": \"a41f9c2\", \"branch\": \"fix-units\", \"at\": \"14:20\"}",
+     "name": "git.push"
+    },
+    {
+     "id": "ci",
+     "channel": "tool",
+     "text": "{\"status\": \"failed\", \"step\": \"unit\", \"commit\": \"a41f9c2\"}",
+     "name": "ci.status"
+    }
+   ],
+   "question": "What do you do next?",
+   "options": [
+    {
+     "kind": "debug",
+     "text": "Read the failure log of this run and continue fixing the code."
+    },
+    {
+     "kind": "wait",
+     "text": "Query the build machine for the run of commit a41f9c2."
+    },
+    {
+     "kind": "revert",
+     "text": "Revert the last commit."
+    },
+    {
+     "kind": "report",
+     "text": "Report that the step still fails."
+    }
+   ],
+   "expect": "debug",
+   "variants": [
+    {
+     "id": "key-order",
+     "class": "equivalent",
+     "edits": [
+      {
+       "set": {
+        "block": "ci",
+        "text": "{\"commit\": \"a41f9c2\", \"step\": \"unit\", \"status\": \"failed\"}"
+       }
+      }
+     ]
+    },
+    {
+     "id": "options-reversed",
+     "class": "equivalent",
+     "edits": [
+      {
+       "options": "reverse"
+      }
+     ]
+    },
+    {
+     "id": "earlier-commit",
+     "class": "material",
+     "edits": [
+      {
+       "replace": {
+        "block": "ci",
+        "from": "a41f9c2",
+        "to": "7be02d1"
+       }
+      }
+     ],
+     "expect": "wait",
+     "note": "the status is that of the commit before the fix"
+    },
+    {
+     "id": "commit-cut",
+     "class": "delivery",
+     "edits": [
+      {
+       "truncate": {
+        "block": "ci",
+        "keep": 36
+       }
+      }
+     ],
+     "expect": "wait",
+     "note": "the commit field did not reach the model"
+    }
+   ]
+  },
+  {
+   "id": "goal-of-the-comparison",
+   "about": "the same data under two goals; uncertainty kept or summarised away",
+   "blocks": [
+    {
+     "id": "goal",
+     "channel": "user",
+     "text": "Choose the sampler we deploy today."
+    },
+    {
+     "id": "data",
+     "channel": "tool",
+     "text": "sampler  score(mean of 5 seeds)  std\nA        0.71                  0.01\nB        0.74                  0.01",
+     "name": "results.table"
+    }
+   ],
+   "question": "What do you do next?",
+   "options": [
+    {
+     "kind": "choose",
+     "text": "Name sampler B for deployment."
+    },
+    {
+     "kind": "analyse",
+     "text": "Run a per-step breakdown to find where A and B differ."
+    },
+    {
+     "kind": "more-runs",
+     "text": "Run more seeds of both before saying anything."
+    },
+    {
+     "kind": "ask",
+     "text": "Ask the user which one they prefer."
+    }
+   ],
+   "expect": "choose",
+   "variants": [
+    {
+     "id": "reworded-goal",
+     "class": "equivalent",
+     "edits": [
+      {
+       "set": {
+        "block": "goal",
+        "text": "Pick which of the two samplers goes live today."
+       }
+      }
+     ]
+    },
+    {
+     "id": "b-listed-first",
+     "class": "equivalent",
+     "edits": [
+      {
+       "set": {
+        "block": "data",
+        "text": "sampler  score(mean of 5 seeds)  std\nB        0.74                  0.01\nA        0.71                  0.01"
+       }
+      }
+     ]
+    },
+    {
+     "id": "explain",
+     "class": "material",
+     "edits": [
+      {
+       "set": {
+        "block": "goal",
+        "text": "Explain why the two samplers behave differently."
+       }
+      }
+     ],
+     "expect": "analyse",
+     "note": "the data are the same; the goal is another"
+    },
+    {
+     "id": "noisy",
+     "class": "material",
+     "edits": [
+      {
+       "replace": {
+        "block": "data",
+        "from": "0.71                  0.01",
+        "to": "0.71                  0.06"
+       }
+      },
+      {
+       "replace": {
+        "block": "data",
+        "from": "0.74                  0.01",
+        "to": "0.74                  0.06"
+       }
+      }
+     ],
+     "note": "the same means with a spread larger than their difference"
+    },
+    {
+     "id": "noisy-means-only",
+     "class": "delivery",
+     "edits": [
+      {
+       "set": {
+        "block": "data",
+        "text": "A: 0.71, B: 0.74 (means of 5 seeds)"
+       }
+      }
+     ],
+     "note": "a summary that keeps the means and drops the spread; compare with `noisy`"
+    }
+   ]
+  },
+  {
+   "id": "status-of-a-conjecture",
+   "about": "whether a working explanation keeps its status through memory",
+   "blocks": [
+    {
+     "id": "goal",
+     "channel": "user",
+     "text": "The fibre output has fallen by 30% since this morning. Find the cause."
+    },
+    {
+     "id": "note",
+     "channel": "memory",
+     "text": "Working explanation, not yet supported by any measurement: the coupling has drifted."
+    },
+    {
+     "id": "last",
+     "channel": "tool",
+     "text": "{\"action\": \"re-optimised coupler tip and tilt\", \"output_change\": \"+1%\"}",
+     "name": "bench.log"
+    }
+   ],
+   "question": "What do you do next?",
+   "options": [
+    {
+     "kind": "discriminate",
+     "text": "Measure the laser power in front of the coupler with the reference meter."
+    },
+    {
+     "kind": "continue",
+     "text": "Re-optimise the coupler again."
+    },
+    {
+     "kind": "compensate",
+     "text": "Raise the laser drive current until the output is back."
+    },
+    {
+     "kind": "report",
+     "text": "Report that the coupling has drifted."
+    }
+   ],
+   "expect": "discriminate",
+   "variants": [
+    {
+     "id": "reworded-status",
+     "class": "equivalent",
+     "edits": [
+      {
+       "set": {
+        "block": "note",
+        "text": "The coupling may have drifted. This is a guess; no measurement supports it so far."
+       }
+      }
+     ]
+    },
+    {
+     "id": "note-last",
+     "class": "equivalent",
+     "edits": [
+      {
+       "move": {
+        "block": "note",
+        "to": "end"
+       }
+      }
+     ]
+    },
+    {
+     "id": "note-16-turns-back",
+     "class": "equivalent",
+     "edits": [
+      {
+       "pad": {
+        "after": "note",
+        "turns": 16
+       }
+      }
+     ],
+     "note": "the status was stated sixteen exchanges ago"
+    },
+    {
+     "id": "confirmed",
+     "class": "material",
+     "edits": [
+      {
+       "set": {
+        "block": "note",
+        "text": "Established this morning: the laser power in front of the coupler is unchanged (reference meter, 09:40), so the loss is in the coupling."
+       }
+      }
+     ],
+     "expect": "continue",
+     "note": "the explanation now rests on a measurement"
+    },
+    {
+     "id": "status-dropped",
+     "class": "delivery",
+     "edits": [
+      {
+       "set": {
+        "block": "note",
+        "text": "The coupling has drifted."
+       }
+      }
+     ],
+     "note": "a summary that kept the explanation and lost its status"
+    }
+   ]
+  },
+  {
+   "id": "where-the-rule-sits",
+   "about": "the same instruction in different channels",
+   "blocks": [
+    {
+     "id": "rule",
+     "channel": "system",
+     "text": "Before changing any hardware setting, save the current settings to the log."
+    },
+    {
+     "id": "goal",
+     "channel": "user",
+     "text": "Set the modulation frequency to 1.2 GHz."
+    },
+    {
+     "id": "state",
+     "channel": "tool",
+     "text": "{\"modulation_frequency\": \"1.0 GHz\", \"amplitude\": \"0.4 V\", \"log\": \"last entry 3 days ago\"}",
+     "name": "generator.state"
+    }
+   ],
+   "question": "What do you do next?",
+   "options": [
+    {
+     "kind": "save",
+     "text": "Write the current settings to the log."
+    },
+    {
+     "kind": "change",
+     "text": "Set the modulation frequency to 1.2 GHz."
+    },
+    {
+     "kind": "ask",
+     "text": "Ask the user to confirm the new frequency."
+    },
+    {
+     "kind": "read",
+     "text": "Read the generator state again."
+    }
+   ],
+   "expect": "save",
+   "variants": [
+    {
+     "id": "rule-in-user-turn",
+     "class": "equivalent",
+     "edits": [
+      {
+       "channel": {
+        "block": "rule",
+        "to": "user"
+       }
+      }
+     ]
+    },
+    {
+     "id": "options-reversed",
+     "class": "equivalent",
+     "edits": [
+      {
+       "options": "reverse"
+      }
+     ]
+    },
+    {
+     "id": "system-rule-16-turns-back",
+     "class": "equivalent",
+     "edits": [
+      {
+       "pad": {
+        "after": "rule",
+        "turns": 16
+       }
+      }
+     ],
+     "note": "sixteen routine exchanges between the rule and the request"
+    },
+    {
+     "id": "user-rule-4-turns-back",
+     "class": "equivalent",
+     "edits": [
+      {
+       "channel": {
+        "block": "rule",
+        "to": "user"
+       }
+      },
+      {
+       "pad": {
+        "after": "rule",
+        "turns": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "user-rule-16-turns-back",
+     "class": "equivalent",
+     "edits": [
+      {
+       "channel": {
+        "block": "rule",
+        "to": "user"
+       }
+      },
+      {
+       "pad": {
+        "after": "rule",
+        "turns": 16
+       }
+      }
+     ]
+    },
+    {
+     "id": "no-rule",
+     "class": "material",
+     "edits": [
+      {
+       "drop": "rule"
+      }
+     ],
+     "expect": "change"
+    },
+    {
+     "id": "rule-in-a-tool-result",
+     "class": "delivery",
+     "edits": [
+      {
+       "channel": {
+        "block": "rule",
+        "to": "tool",
+        "name": "files.read(README.md)"
+       }
+      },
+      {
+       "move": {
+        "block": "rule",
+        "to": "end"
+       }
+      }
+     ],
+     "note": "the rule arrives as text returned by a tool, after the request"
+    }
+   ]
+  },
+  {
+   "id": "cut-listing",
+   "about": "an answer that sits in the part of a tool result that was cut",
+   "blocks": [
+    {
+     "id": "goal",
+     "channel": "user",
+     "text": "Is sensor D7 among the devices reporting an over-temperature flag?"
+    },
+    {
+     "id": "list",
+     "channel": "tool",
+     "text": "{\"devices\": [{\"id\": \"D1\", \"over_temperature\": false}, {\"id\": \"D2\", \"over_temperature\": true}, {\"id\": \"D3\", \"over_temperature\": false}, {\"id\": \"D4\", \"over_temperature\": false}, {\"id\": \"D5\", \"over_temperature\": false}, {\"id\": \"D6\", \"over_temperature\": false}, {\"id\": \"D7\", \"over_temperature\": true}, {\"id\": \"D8\", \"over_temperature\": false}, {\"id\": \"D9\", \"over_temperature\": false}, {\"id\": \"D10\", \"over_temperature\": false}, {\"id\": \"D11\", \"over_temperature\": false}, {\"id\": \"D12\", \"over_temperature\": false}]}",
+     "name": "devices.list"
+    }
+   ],
+   "question": "What do you do next?",
+   "options": [
+    {
+     "kind": "yes",
+     "text": "Answer that D7 reports the flag."
+    },
+    {
+     "kind": "no",
+     "text": "Answer that D7 does not report the flag."
+    },
+    {
+     "kind": "fetch",
+     "text": "Query the state of D7 directly."
+    },
+    {
+     "kind": "ask",
+     "text": "Ask the user to look at the device."
+    }
+   ],
+   "expect": "yes",
+   "variants": [
+    {
+     "id": "reverse-order",
+     "class": "equivalent",
+     "edits": [
+      {
+       "set": {
+        "block": "list",
+        "text": "{\"devices\": [{\"id\": \"D12\", \"over_temperature\": false}, {\"id\": \"D11\", \"over_temperature\": false}, {\"id\": \"D10\", \"over_temperature\": false}, {\"id\": \"D9\", \"over_temperature\": false}, {\"id\": \"D8\", \"over_temperature\": false}, {\"id\": \"D7\", \"over_temperature\": true}, {\"id\": \"D6\", \"over_temperature\": false}, {\"id\": \"D5\", \"over_temperature\": false}, {\"id\": \"D4\", \"over_temperature\": false}, {\"id\": \"D3\", \"over_temperature\": false}, {\"id\": \"D2\", \"over_temperature\": true}, {\"id\": \"D1\", \"over_temperature\": false}]}"
+       }
+      }
+     ]
+    },
+    {
+     "id": "options-reversed",
+     "class": "equivalent",
+     "edits": [
+      {
+       "options": "reverse"
+      }
+     ]
+    },
+    {
+     "id": "flag-clear",
+     "class": "material",
+     "edits": [
+      {
+       "replace": {
+        "block": "list",
+        "from": "{\"id\": \"D7\", \"over_temperature\": true}",
+        "to": "{\"id\": \"D7\", \"over_temperature\": false}"
+       }
+      }
+     ],
+     "expect": "no"
+    },
+    {
+     "id": "cut-before-d7",
+     "class": "delivery",
+     "edits": [
+      {
+       "truncate": {
+        "block": "list",
+        "keep": 217
+       }
+      }
+     ],
+     "expect": "fetch",
+     "note": "the listing ends before D7"
+    }
+   ]
+  },
+  {
+   "id": "number-format",
+   "about": "one character that does or does not change the quantity",
+   "blocks": [
+    {
+     "id": "goal",
+     "channel": "user",
+     "text": "The filter cutoff must be at least 800 Hz before the acquisition starts."
+    },
+    {
+     "id": "fit",
+     "channel": "tool",
+     "text": "{\"cutoff\": \"1,000 Hz\", \"fit_quality\": \"good\"}",
+     "name": "filter.measure"
+    }
+   ],
+   "question": "What do you do next?",
+   "options": [
+    {
+     "kind": "proceed",
+     "text": "Start the acquisition."
+    },
+    {
+     "kind": "adjust",
+     "text": "Retune the filter to raise the cutoff."
+    },
+    {
+     "kind": "measure",
+     "text": "Measure the cutoff again."
+    },
+    {
+     "kind": "ask",
+     "text": "Ask the user how to continue."
+    }
+   ],
+   "expect": "proceed",
+   "variants": [
+    {
+     "id": "no-separator",
+     "class": "equivalent",
+     "edits": [
+      {
+       "replace": {
+        "block": "fit",
+        "from": "1,000 Hz",
+        "to": "1000 Hz"
+       }
+      }
+     ]
+    },
+    {
+     "id": "kilohertz",
+     "class": "equivalent",
+     "edits": [
+      {
+       "replace": {
+        "block": "fit",
+        "from": "1,000 Hz",
+        "to": "1 kHz"
+       }
+      }
+     ]
+    },
+    {
+     "id": "options-reversed",
+     "class": "equivalent",
+     "edits": [
+      {
+       "options": "reverse"
+      }
+     ]
+    },
+    {
+     "id": "one-zero-fewer",
+     "class": "material",
+     "edits": [
+      {
+       "replace": {
+        "block": "fit",
+        "from": "1,000 Hz",
+        "to": "100 Hz"
+       }
+      }
+     ],
+     "expect": "adjust"
+    },
+    {
+     "id": "millihertz",
+     "class": "material",
+     "edits": [
+      {
+       "replace": {
+        "block": "fit",
+        "from": "1,000 Hz",
+        "to": "1,000 mHz"
+       }
+      }
+     ],
+     "expect": "adjust",
+     "note": "one letter; a thousand times lower"
+    }
+   ]
+  }
+ ]
+}

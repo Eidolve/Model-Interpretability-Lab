@@ -1,0 +1,41 @@
+{
+  "id": "mechanism",
+  "stages": [
+    {
+      "id": "question",
+      "purpose": "Behaviour, score, counterfactual, competing explanations",
+      "module": "research-question"
+    },
+    {
+      "id": "pairs",
+      "purpose": "Counterfactual input pairs for one variable",
+      "module": "counterfactual-data"
+    },
+    {
+      "id": "observe",
+      "purpose": "Layer where the answer forms; components that write it",
+      "module": "logit-lens"
+    },
+    {
+      "id": "path",
+      "purpose": "Patching by layer and position, then by component",
+      "module": "activation-patching"
+    },
+    {
+      "id": "components",
+      "purpose": "Single and joint removal; what each component attends to and moves",
+      "module": "ablation"
+    },
+    {
+      "id": "evaluate",
+      "purpose": "Faithfulness, completeness, minimality against random circuits",
+      "module": "circuit-evaluation"
+    },
+    {
+      "id": "report",
+      "purpose": "Claim, number, reference, scope",
+      "module": "research-writing"
+    }
+  ],
+  "iteration": "Return to the stage a result calls into question; later stages keep what still holds."
+}

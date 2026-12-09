@@ -1,0 +1,20 @@
+{
+  "title": "The path of a copied token",
+  "question": "In a sequence `... A B ... A`, the model predicts B. Where does B's identity sit on its way to the output, and where does the fact that A preceded it sit?",
+  "model": "reference:induction",
+  "data": {"change": "successor", "n": 256},
+  "tasks": [
+    {"id": "layers", "operation": "lens"},
+    {"id": "direct", "operation": "attribution"},
+    {"id": "token", "operation": "patch", "sites": ["resid_pre", "attn_out", "head"],
+     "note": "The counterfactual replaces B where it first appears (position 5). The prediction is read at position 12."},
+    {"id": "match", "operation": "patch", "sites": ["resid_pre"], "data": {"change": "previous"},
+     "note": "The counterfactual replaces A where it first appears (position 4), so nothing matches the repeated A."},
+    {"id": "estimate", "operation": "attribution_patch", "sites": ["resid_pre", "head"]},
+    {"id": "motifs", "operation": "heads", "n": 10, "low": 1},
+    {"id": "wiring", "operation": "weights"},
+    {"id": "one", "operation": "ablate", "targets": "heads", "data": {"change": "none"}},
+    {"id": "all", "operation": "ablate", "targets": ["L1H0", "L1H1", "L1H2", "L1H3"], "joint": true, "random_sets": 5,
+     "data": {"change": "none"}}
+  ]
+}

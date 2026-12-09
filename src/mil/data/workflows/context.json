@@ -1,0 +1,9 @@
+{"id": "context", "stages": [
+ {"id": "trace", "purpose": "For each step: what the tool returned, what entered the context, what the agent did next", "module": "delivery-tracing"},
+ {"id": "noise", "purpose": "Repeat the unchanged scene; the repeat-to-repeat rate is the reference for every change", "module": "context-variation"},
+ {"id": "vary", "purpose": "Equivalent, material and delivery variants of the same decision", "module": "context-variation"},
+ {"id": "depend", "purpose": "Leave out one record at a time: which records the decision depends on", "module": "context-attribution"},
+ {"id": "cross", "purpose": "Models by harnesses or placements on the same tasks, with cost", "module": "model-harness-crossing"},
+ {"id": "place", "purpose": "Where each piece of guidance goes: system prompt, on demand, with the tool result, or in the harness", "module": "knowledge-placement"},
+ {"id": "report", "purpose": "Better at the same budget, or the same for less; model and harness versions named", "module": "cost-quality"}],
+ "iteration": "Return to the stage a result calls into question; later stages keep what still holds."}

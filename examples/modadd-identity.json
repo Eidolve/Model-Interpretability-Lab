@@ -1,0 +1,34 @@
+{
+  "title": "The identity a small model uses to add",
+  "question": "The final residual stream carries cos and sin of the sum at a few frequencies. In terms of the operands' waves, what expression does each of those directions compute?",
+  "model": "reference:modadd",
+  "data": {
+    "n": 2048
+  },
+  "tasks": [
+    {
+      "id": "sum",
+      "operation": "probe",
+      "label": "sum_wave",
+      "sites": [
+        "blocks.0.hook_resid_post"
+      ],
+      "note": "Directions for cos and sin of the sum at the key frequencies."
+    },
+    {
+      "id": "identity",
+      "operation": "distill",
+      "at": "blocks.0.hook_resid_post",
+      "directions": {
+        "task": "sum",
+        "kind": "covariance"
+      },
+      "variables": [
+        "a_wave",
+        "b_wave"
+      ],
+      "note": "Known in advance: cos(k(a+b)) = cos(ka)cos(kb) - sin(ka)sin(kb), and sin(k(a+b)) = sin(ka)cos(kb) + cos(ka)sin(kb).",
+      "substitute": true
+    }
+  ]
+}

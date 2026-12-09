@@ -1,0 +1,47 @@
+{
+  "title": "Indirect object in a small local text model",
+  "question": "In `When A and B went to the store , B gave a drink to`, the model answers A. Which positions and heads carry that answer?",
+  "model": "bridge:ioi-small",
+  "data": {
+    "file": "ioi-rows.json"
+  },
+  "tasks": [
+    {
+      "id": "layers",
+      "operation": "lens"
+    },
+    {
+      "id": "direct",
+      "operation": "attribution"
+    },
+    {
+      "id": "route",
+      "operation": "patch",
+      "sites": [
+        "resid_pre",
+        "head"
+      ],
+      "note": "The counterfactual replaces the second mention of B (position 10) by a third name."
+    },
+    {
+      "id": "estimate",
+      "operation": "attribution_patch",
+      "sites": [
+        "resid_pre",
+        "head"
+      ]
+    },
+    {
+      "id": "one",
+      "operation": "ablate",
+      "targets": "heads"
+    },
+    {
+      "id": "name",
+      "operation": "probe",
+      "label": "first_name",
+      "sites": "resid_post",
+      "note": "Which name stands first, read at the last token."
+    }
+  ]
+}

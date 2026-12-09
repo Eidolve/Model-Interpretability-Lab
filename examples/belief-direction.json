@@ -1,0 +1,18 @@
+{
+  "title": "Reading a belief and moving it",
+  "question": "A model predicts flips of a coin whose bias is 0.25 or 0.75. Where is the posterior held, which direction carries it, and how does the prediction respond when that direction is moved?",
+  "model": "reference:belief",
+  "data": {"n": 2048, "pos": 16},
+  "tasks": [
+    {"id": "posterior", "operation": "probe", "label": "log_odds", "sites": "resid_post",
+     "note": "The Bayesian log-odds after 16 flips is known exactly on every sequence."},
+    {"id": "shape", "operation": "pca", "at": "blocks.1.hook_resid_post", "labels": ["log_odds", "step"]},
+    {"id": "written", "operation": "interchange", "at": "blocks.1.hook_resid_post", "directions": {"task": "posterior", "kind": "covariance"},
+     "note": "The counterfactual is an independent sequence; 1 means the prediction became that sequence's."},
+    {"id": "decoder", "operation": "interchange", "at": "blocks.1.hook_resid_post", "directions": {"task": "posterior", "kind": "probe"}},
+    {"id": "dose", "operation": "steer", "at": "blocks.1.hook_resid_post", "direction": {"task": "posterior", "kind": "covariance"}},
+    {"id": "by-step", "operation": "probe", "label": "hypothesis", "sites": ["blocks.1.hook_resid_post"],
+     "positions": [1, 2, 4, 8, 16, 24], "by_position": true,
+     "note": "How early the coin's hidden bias can be read: a small model of reading an agent run's outcome step by step."}
+  ]
+}

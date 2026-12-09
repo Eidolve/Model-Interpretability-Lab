@@ -1,0 +1,36 @@
+{
+  "id": "agent",
+  "stages": [
+    {
+      "id": "record",
+      "purpose": "One row per step with the full prompt and the run's outcome",
+      "module": "trajectory-records"
+    },
+    {
+      "id": "read",
+      "purpose": "From which step the outcome is readable, beyond the text",
+      "module": "outcome-probes"
+    },
+    {
+      "id": "replay",
+      "purpose": "Branches from saved decision points: continue, observe, human",
+      "module": "decision-replay"
+    },
+    {
+      "id": "attribute",
+      "purpose": "Change one of model, memory, tool, presentation",
+      "module": "model-or-harness"
+    },
+    {
+      "id": "value",
+      "purpose": "Where one more observation or one judgement gains most",
+      "module": "intervention-value"
+    },
+    {
+      "id": "report",
+      "purpose": "Which part can run alone, and which sign calls for a change",
+      "module": "research-writing"
+    }
+  ],
+  "iteration": "Return to the stage a result calls into question; later stages keep what still holds."
+}

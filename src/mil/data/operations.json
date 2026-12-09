@@ -1,0 +1,536 @@
+{
+ "study": {
+  "model": {
+   "reference:NAME": "a reference model (modadd, induction, belief, superposition), trained on first use",
+   "tiny:PATH": "a saved small transformer",
+   "bridge:CHECKPOINT": "a Hugging Face checkpoint through TransformerLens, by name (bridge:openai-community/gpt2) or as a folder beside the study file; as an object: {\"name\": \"bridge:...\", \"device\": \"cuda\", \"dtype\": \"float32\"}",
+   "small:NAME": "a small trained model listed in the catalogue with its files (`mil resources`): small:tinystories-15m is a 15M-parameter language model; fetched once (61 MB), then loaded like a checkpoint"
+  },
+  "data": {
+   "reference model": "options of its batch: n, seed, and per model: induction change (successor, previous, none), block, index; modadd change (a, b), frequencies; belief pos",
+   "text model": "rows (inline or `file`: .json / .jsonl) with prompt, optional counterfactual (same token count for cell-by-cell patching; any length for interchange at the read position), answer and wrong (each the one token that continues the prompt, written with the space that precedes it); every other key becomes a label. Rows without an answer are plain text: the score is then the mean log-probability the model gives the text's own tokens",
+   "metric": "logit_diff (default), logprob, prob, correct",
+   "where": "keep the rows whose field has a value: {\"where\": {\"variant\": \"base\"}}; a list keeps several values"
+  },
+  "task": {
+   "id": "name used by later tasks and in file names",
+   "operation": "one of the operations",
+   "data": "optional override of the study's data for this task",
+   "note": "a sentence printed in the report",
+   "{\"task\": ID}": "passes an earlier task's directions, dictionary or activations; for `feature`, {\"task\": ID, \"rank\": 0} is the first feature a `features` task listed and {\"task\": ID, \"count\": 6} its first six",
+   "under": "run the operation with components held at other values: {\"targets\": [\"L4H4\"], \"mode\": \"counterfactual\"} (mean: the batch average; counterfactual: the value on the counterfactual inputs; zero)",
+   "{\"file\": PATH}": "for `sae`: a dictionary saved by an earlier study (`<task>.dictionary.pt`)"
+  },
+  "activation names": [
+   "hook_embed",
+   "hook_pos_embed",
+   "blocks.L.hook_resid_pre",
+   "blocks.L.hook_resid_mid",
+   "blocks.L.hook_resid_post",
+   "blocks.L.hook_attn_out",
+   "blocks.L.hook_mlp_out",
+   "blocks.L.attn.hook_z",
+   "blocks.L.attn.hook_pattern",
+   "blocks.L.mlp.hook_post"
+  ],
+  "output": [
+   "results.json",
+   "results.md",
+   "<task>.<grid>.svg",
+   "<task>.records.jsonl",
+   "<task>.directions.pt",
+   "<task>.dictionary.pt",
+   "<task>.activations.pt"
+  ]
+ },
+ "operations": [
+  {
+   "id": "score",
+   "summary": "The behaviour itself: every example's score, overall and by the values of a label. The first task of a study.",
+   "needs": "answer tokens; labels for `by`",
+   "arguments": {
+    "by": "a label or a list of labels; an entry that is itself a list groups by every combination of its labels ([[\"condition\", \"support\"]]); a label with many values is grouped into `bins` groups of equal size",
+    "bins": "default 8"
+   },
+   "returns": [
+    "mean with a 95% interval over examples, spread",
+    "positive: share of examples whose score is above zero",
+    "answer_is_top",
+    "by: the same per value of each label",
+    "records_file: one line per example with its score, whether it is above zero, the share the model gives its preferred one of the two tokens (`confidence`) and every label, for `mil behavior compare`, `sweep`, `cross`, `profile` and `calibrate`"
+   ],
+   "reference": "The same score on the counterfactual inputs.",
+   "example": {
+    "id": "behaviour",
+    "operation": "score",
+    "by": [
+     "variant"
+    ]
+   }
+  },
+  {
+   "id": "lens",
+   "summary": "What each layer's residual stream already predicts, read through the model's own final norm and unembedding.",
+   "needs": "answer tokens",
+   "arguments": {},
+   "returns": [
+    "layers: score, share of examples whose top token equals the output's, KL to the output"
+   ],
+   "reference": "The last layer's KL to the output is 0.",
+   "example": {
+    "id": "layers",
+    "operation": "lens"
+   }
+  },
+  {
+   "id": "attribution",
+   "summary": "Direct contribution of each embedding, head and MLP to the answer logit less the contrast logit.",
+   "needs": "answer tokens; contrast tokens when the score is a difference",
+   "arguments": {},
+   "returns": [
+    "score",
+    "components: contribution and share, largest first"
+   ],
+   "reference": "identity_error: the contributions sum to the model's own score.",
+   "example": {
+    "id": "direct",
+    "operation": "attribution"
+   }
+  },
+  {
+   "id": "attention",
+   "summary": "Where each head looks from one position, averaged over the examples: one row per head, one column per position.",
+   "needs": "nothing beyond the inputs; prompts of one token shape give columns that mean the same in every example",
+   "arguments": {
+    "heads": "\"all\" (default) or names like L5H1",
+    "query": "the position to look from (default: the read position)",
+    "top": "columns listed per head (default 3)"
+   },
+   "returns": [
+    "grid of mean attention with the token every example shares in a column",
+    "strongest: each head's most attended columns"
+   ],
+   "reference": "Equal attention to every earlier position.",
+   "example": {
+    "id": "looks",
+    "operation": "attention",
+    "heads": [
+     "L5H1",
+     "L4H4"
+    ]
+   }
+  },
+  {
+   "id": "heads",
+   "summary": "Attention motifs of every head on random token sequences repeated once.",
+   "needs": "nothing from the study's data",
+   "arguments": {
+    "n": "length of the repeated block (default 10)",
+    "sequences": "number of sequences (default 200)",
+    "low, high": "range of token ids to draw from",
+    "bos": "id of the start token (default 0)"
+   },
+   "returns": [
+    "heads: previous, duplicate, induction, first_position, induction_without_repeat"
+   ],
+   "reference": "The induction score on sequences with no repeat.",
+   "example": {
+    "id": "motifs",
+    "operation": "heads",
+    "n": 10,
+    "low": 1
+   }
+  },
+  {
+   "id": "probe",
+   "summary": "Linear decodability of a label at each site on held-out examples, and two sets of directions for it.",
+   "needs": "a label in the data",
+   "arguments": {
+    "label": "name of the label",
+    "sites": "`resid_post` (every layer; also resid_pre, resid_mid, attn_out, mlp_out) or a list of activation names",
+    "positions": "`pos` (each example's read position), `all`, or a list of positions",
+    "group": "label that keeps whole groups (runs) on one side of the split",
+    "by_position": "also fit each position separately",
+    "held_out": "share held out (default 0.3)",
+    "l2": "ridge strength",
+    "activations": {
+     "task": "ID of a capture task, in place of a model"
+    }
+   },
+   "returns": [
+    "sites: score (accuracy or r2), shuffled, control, input",
+    "directions_file: probe, covariance or mean_difference per site"
+   ],
+   "reference": "shuffled labels; control task (integer labels, ten or more token types); the same probe on the input embedding.",
+   "example": {
+    "id": "wave",
+    "operation": "probe",
+    "label": "sum_wave",
+    "sites": [
+     "blocks.0.hook_resid_post"
+    ]
+   }
+  },
+  {
+   "id": "pca",
+   "summary": "Principal components of the activations at one site and their correlation with labels.",
+   "needs": "optional labels",
+   "arguments": {
+    "at": "activation name",
+    "positions": "`pos` (each example's read position), `all`, or a list of positions",
+    "components": "how many (default 6)",
+    "labels": "names of labels to correlate with"
+   },
+   "returns": [
+    "variance_share",
+    "cumulative",
+    "correlation_with_labels"
+   ],
+   "reference": "Correlation with the given labels.",
+   "example": {
+    "id": "shape",
+    "operation": "pca",
+    "at": "blocks.1.hook_resid_post",
+    "labels": [
+     "log_odds",
+     "step"
+    ]
+   }
+  },
+  {
+   "id": "weights",
+   "summary": "Structure read from the weights: composition between heads, copying by output circuits, Fourier spectrum of a cyclic embedding.",
+   "needs": "nothing from the study's data",
+   "arguments": {
+    "cyclic": "size p of a cyclic vocabulary, to analyse the first p token embeddings"
+   },
+   "returns": [
+    "composition.pairs: q, k, v for each earlier and later head",
+    "copying.heads: self_top",
+    "fourier: frequencies, share, top_share"
+   ],
+   "reference": "Composition of random matrices of equal shape; chance for copying; a random embedding's spectrum.",
+   "example": {
+    "id": "wiring",
+    "operation": "weights",
+    "cyclic": 53
+   }
+  },
+  {
+   "id": "ablate",
+   "summary": "Change in the score when components lose their information, singly and jointly.",
+   "needs": "a score",
+   "arguments": {
+    "targets": "`heads`, `mlps`, `attn`, or names such as L1H2, `mlp 0`, `attn 1`",
+    "mode": "mean (default), resample or zero",
+    "positions": "`pos` (each example's read position), `all`, or a list of positions",
+    "joint": "also remove all targets together",
+    "random_sets": "with joint: number of random head sets of the same size"
+   },
+   "returns": [
+    "score",
+    "targets: score and change, largest drop first",
+    "joint"
+   ],
+   "reference": "Writing each component's own value back changes nothing.",
+   "example": {
+    "id": "all",
+    "operation": "ablate",
+    "targets": [
+     "L1H0",
+     "L1H1",
+     "L1H2",
+     "L1H3"
+    ],
+    "joint": true,
+    "random_sets": 5
+   }
+  },
+  {
+   "id": "patch",
+   "summary": "Activation patching from the clean run into the counterfactual run, by layer and position or by head.",
+   "needs": "counterfactual inputs",
+   "arguments": {
+    "sites": "any of resid_pre, resid_mid, resid_post, attn_out, mlp_out, head",
+    "by_position": "one cell per position (default true)",
+    "positions": "`all` or a list"
+   },
+   "returns": [
+    "clean, counterfactual",
+    "grids: effect per layer and position (or head); 0 nothing, 1 everything",
+    "columns are positions with the token every example shares there; when prompts differ in length they count back from the read position",
+    "one SVG per grid"
+   ],
+   "reference": "A self-patch gives 0.",
+   "example": {
+    "id": "path",
+    "operation": "patch",
+    "sites": [
+     "resid_pre",
+     "attn_out",
+     "head"
+    ]
+   }
+  },
+  {
+   "id": "attribution_patch",
+   "summary": "A gradient estimate of every patching cell from two forward passes and one backward pass.",
+   "needs": "counterfactual inputs",
+   "arguments": {
+    "sites": "as for patch",
+    "compare": "also compute exact patching and report the correlation (default true)"
+   },
+   "returns": [
+    "grids",
+    "exact (with compare)"
+   ],
+   "reference": "Correlation with exact patching.",
+   "example": {
+    "id": "estimate",
+    "operation": "attribution_patch",
+    "sites": [
+     "resid_pre",
+     "head"
+    ]
+   }
+  },
+  {
+   "id": "interchange",
+   "summary": "Swap only the part of an activation that lies in a subspace, taken from the counterfactual run.",
+   "needs": "counterfactual inputs and directions",
+   "arguments": {
+    "at": "activation name",
+    "directions": {
+     "task": "ID of a probe task",
+     "kind": "probe, covariance or mean_difference",
+     "site": "defaults to `at`"
+    },
+    "positions": "`pos` (each example's read position), `all`, or a list of positions",
+    "random": "number of random subspaces (default 8)"
+   },
+   "returns": [
+    "dimensions",
+    "effect: 0 keeps the clean behaviour, 1 gives the counterfactual's"
+   ],
+   "reference": "Random subspaces of the same dimension; the whole activation.",
+   "example": {
+    "id": "swap",
+    "operation": "interchange",
+    "at": "blocks.0.hook_resid_post",
+    "directions": {
+     "task": "wave",
+     "kind": "covariance"
+    }
+   }
+  },
+  {
+   "id": "steer",
+   "summary": "The score as a function of how much of a direction is added at one site.",
+   "needs": "a direction",
+   "arguments": {
+    "at": "activation name",
+    "direction": {
+     "task": "ID of a probe task",
+     "kind": "which directions",
+     "index": "row to use when there are several"
+    },
+    "doses": "multiples of the direction's own standard deviation (default -4 to 4)",
+    "positions": "`pos` (each example's read position), `all`, or a list of positions",
+    "random": "number of random directions"
+   },
+   "returns": [
+    "dose_unit",
+    "doses, score",
+    "range"
+   ],
+   "reference": "Random directions dosed by their own scale, and by the same vector length.",
+   "example": {
+    "id": "dose",
+    "operation": "steer",
+    "at": "blocks.1.hook_resid_post",
+    "direction": {
+     "task": "belief",
+     "kind": "covariance"
+    }
+   }
+  },
+  {
+   "id": "dictionary",
+   "summary": "Fit a sparse dictionary at one site and score it on held-out activations.",
+   "needs": "a score for the splice",
+   "arguments": {
+    "at": "activation name",
+    "positions": "`pos` (each example's read position), `all` (every token an example really has, without padding and without a first token all examples share), or a list of positions",
+    "dict_size": "number of features (default four times the width)",
+    "kind": "topk (default) or l1",
+    "k": "active features per input for topk",
+    "l1": "penalty for l1",
+    "steps": "training steps",
+    "truth": "`reference` to score against a reference model's known directions"
+   },
+   "returns": [
+    "explained_variance, l0, dead_fraction",
+    "spliced: share of the site's effect that the reconstruction keeps",
+    "recovery (with truth)",
+    "dictionary_file"
+   ],
+   "reference": "Mean-ablating the site; as many principal components as there are active features; an unfitted dictionary; with truth, a random dictionary and principal components against the known directions.",
+   "example": {
+    "id": "sparse",
+    "operation": "dictionary",
+    "at": "hook_hidden",
+    "dict_size": 80,
+    "k": 2,
+    "truth": "reference"
+   }
+  },
+  {
+   "id": "features",
+   "summary": "What a dictionary's features respond to and which outputs they raise.",
+   "needs": "a dictionary",
+   "arguments": {
+    "at": "activation name",
+    "sae": {
+     "task": "ID of a dictionary task"
+    },
+    "which": "feature indices (default: the most frequent, or with `label` the ones that separate it best)",
+    "top": "how many features",
+    "examples": "strongest examples per feature",
+    "label": "rank the features by how well they separate the two halves of a label (each example counts with its largest activation)"
+   },
+   "returns": [
+    "features: active_fraction, strongest examples with the token and the text before it, raises_outputs (as text where the model has a tokenizer), separates (with `label`)"
+   ],
+   "reference": "None; a name read from this is a hypothesis for `clamp`.",
+   "example": {
+    "id": "read",
+    "operation": "features",
+    "at": "hook_hidden",
+    "sae": {
+     "task": "sparse"
+    },
+    "top": 5
+   }
+  },
+  {
+   "id": "clamp",
+   "summary": "Set one feature, or several together, to other values while keeping the dictionary's error term.",
+   "needs": "a dictionary",
+   "arguments": {
+    "at": "activation name",
+    "sae": {
+     "task": "ID of a dictionary task"
+    },
+    "feature": "an index, a list of indices, or {\"task\": ID, \"rank\": 0} / {\"task\": ID, \"count\": 6} from a `features` task",
+    "values": "numbers to set, or \"counterfactual\": each feature takes the activation it has on the counterfactual input",
+    "random": "number of random features"
+   },
+   "returns": [
+    "with numbers, settings: score, change, random_features_mean_change",
+    "with \"counterfactual\", moved: the share of the way from the prompt's score to the counterfactual's"
+   ],
+   "reference": "The same change on random features; for the counterfactual also all features at once.",
+   "example": {
+    "id": "set",
+    "operation": "clamp",
+    "at": "hook_hidden",
+    "sae": {
+     "task": "sparse"
+    },
+    "feature": 3,
+    "values": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "capture",
+   "summary": "Store activations with their labels, so later probes need no model.",
+   "needs": "labels to keep",
+   "arguments": {
+    "sites": "list of activation names",
+    "positions": "`pos` (each example's read position), `all`, or a list of positions"
+   },
+   "returns": [
+    "activations_file"
+   ],
+   "reference": "None.",
+   "example": {
+    "id": "store",
+    "operation": "capture",
+    "sites": [
+     "blocks.1.hook_resid_post"
+    ],
+    "positions": "pos"
+   }
+  },
+  {
+   "id": "distill",
+   "summary": "A closed-form expression for what a direction carries: a few monomials of given variables fitted to the projection, added one at a time.",
+   "needs": "labels to use as variables; directions from a probe task",
+   "arguments": {
+    "at": "activation name",
+    "directions": "{\"task\": ID, \"kind\": \"covariance\"} or a tensor file",
+    "variables": "names of labels; a label with several columns gives several variables",
+    "degree": "highest degree of a monomial (default 2)",
+    "only": "indices of the directions to fit (default all)",
+    "gain": "a term is kept when it adds at least this much R² (default 0.02)",
+    "max_terms": "most terms in an expression (default 6)",
+    "substitute": "true: write the expressions back along the directions and run the model on; reports accuracy with them and with the expressions of other inputs"
+   },
+   "returns": [
+    "expression",
+    "r2",
+    "substituted"
+   ],
+   "reference": "The fit linear in the variables, the whole library, and the same fit with the projections shuffled.",
+   "example": {
+    "id": "identity",
+    "operation": "distill",
+    "at": "blocks.0.hook_resid_post",
+    "directions": {
+     "task": "sum",
+     "kind": "covariance"
+    },
+    "variables": [
+     "a_wave",
+     "b_wave"
+    ],
+    "only": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "shift",
+   "summary": "Move each state to the mean state of another value of a label, and read the score: a change of a variable that stays on states the model produces.",
+   "needs": "a label with one value per example at the read position",
+   "arguments": {
+    "at": "activation name",
+    "label": "name of the label",
+    "doses": "shifts in standard deviations of the label (default -2 to 2)",
+    "bins": "groups of equal size, used when a label has many values or a value with fewer than 20 examples (default 16)"
+   },
+   "returns": [
+    "score",
+    "range",
+    "groups"
+   ],
+   "reference": "The same shift with the label shuffled across examples.",
+   "example": {
+    "id": "move",
+    "operation": "shift",
+    "at": "blocks.1.hook_resid_post",
+    "label": "log_odds",
+    "doses": [
+     -3,
+     -1,
+     0,
+     1,
+     3
+    ]
+   }
+  }
+ ]
+}

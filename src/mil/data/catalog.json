@@ -1,0 +1,4039 @@
+{
+ "fields": [
+  {
+   "id": "foundations",
+   "titles": {
+    "en": "Research foundations",
+    "zh-CN": "研究基础"
+   },
+   "summaries": {
+    "en": "Why the lab exists and how to work in it; from a behaviour to a question, competing explanations and experiments; models, tools, long projects, records and writing.",
+    "zh-CN": "这个环境为什么存在、怎样在里面工作；从现象到问题、竞争假设与实验；模型、工具、长程研究、记录与写作。"
+   },
+   "directions": [
+    {
+     "id": "working",
+     "titles": {
+      "en": "Working in the lab",
+      "zh-CN": "在环境里工作"
+     },
+     "modules": [
+      "purpose",
+      "starting-points",
+      "standards",
+      "guidance-delivery",
+      "glossary"
+     ]
+    },
+    {
+     "id": "question",
+     "titles": {
+      "en": "Questions and experiment design",
+      "zh-CN": "问题与实验设计"
+     },
+     "modules": [
+      "research-question",
+      "competing-explanations",
+      "counterfactual-data",
+      "literature"
+     ]
+    },
+    {
+     "id": "objects",
+     "titles": {
+      "en": "Models and tools",
+      "zh-CN": "模型与工具"
+     },
+     "modules": [
+      "model-access",
+      "reference-models",
+      "story-model",
+      "upstream-tools"
+     ]
+    },
+    {
+     "id": "reporting",
+     "titles": {
+      "en": "Records and writing",
+      "zh-CN": "记录与成文"
+     },
+     "modules": [
+      "long-projects",
+      "study-records",
+      "research-writing"
+     ]
+    }
+   ],
+   "kind": "shared"
+  },
+  {
+   "id": "representations",
+   "titles": {
+    "en": "Representations: what a model has learned",
+    "zh-CN": "表征：模型学到了什么"
+   },
+   "summaries": {
+    "en": "What is present inside the model, where, and in which form.",
+    "zh-CN": "模型内部有什么、在哪里、以什么形式存在。"
+   },
+   "directions": [
+    {
+     "id": "readout",
+     "titles": {
+      "en": "Readout",
+      "zh-CN": "读出"
+     },
+     "modules": [
+      "logit-lens",
+      "direct-attribution",
+      "attention-patterns"
+     ]
+    },
+    {
+     "id": "linear",
+     "titles": {
+      "en": "Linear representations",
+      "zh-CN": "线性表征"
+     },
+     "modules": [
+      "linear-probes",
+      "concept-directions",
+      "interchange-interventions",
+      "representation-geometry"
+     ]
+    },
+    {
+     "id": "dictionaries",
+     "titles": {
+      "en": "Dictionary learning",
+      "zh-CN": "字典学习"
+     },
+     "modules": [
+      "pretrained-dictionaries",
+      "dictionary-training",
+      "feature-labeling",
+      "feature-interventions",
+      "dictionary-evaluation"
+     ]
+    },
+    {
+     "id": "self-report",
+     "titles": {
+      "en": "What the model can say about itself",
+      "zh-CN": "模型对自身的陈述"
+     },
+     "modules": [
+      "activation-verbalization",
+      "introspection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mechanisms",
+   "titles": {
+    "en": "Mechanisms: how a model computes",
+    "zh-CN": "机制：模型怎样计算"
+   },
+   "summaries": {
+    "en": "Which components carry a behaviour, in what order, and what each does.",
+    "zh-CN": "一个行为由哪些部件承担、先后次序如何、各自做什么。"
+   },
+   "directions": [
+    {
+     "id": "interventions",
+     "titles": {
+      "en": "Causal interventions",
+      "zh-CN": "因果干预"
+     },
+     "modules": [
+      "counterfactual-data",
+      "ablation",
+      "activation-patching",
+      "attribution-patching",
+      "interchange-interventions",
+      "causal-abstraction"
+     ]
+    },
+    {
+     "id": "circuits",
+     "titles": {
+      "en": "Circuits",
+      "zh-CN": "回路"
+     },
+     "modules": [
+      "circuit-discovery",
+      "attribution-graphs",
+      "circuit-evaluation",
+      "story-model"
+     ]
+    },
+    {
+     "id": "weights",
+     "titles": {
+      "en": "Weights",
+      "zh-CN": "权重"
+     },
+     "modules": [
+      "weight-analysis",
+      "parameter-decomposition"
+     ]
+    },
+    {
+     "id": "reasoning",
+     "titles": {
+      "en": "Written reasoning",
+      "zh-CN": "文字推理"
+     },
+     "modules": [
+      "reasoning-interventions"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "behavior",
+   "titles": {
+    "en": "Behaviour: abilities, tendencies and limits",
+    "zh-CN": "行为：能力、倾向与边界"
+   },
+   "summaries": {
+    "en": "What a model does, what it does unprompted, under which conditions, and at what cost.",
+    "zh-CN": "模型能做什么、无人提醒时会做什么、在什么条件下可靠、付出什么代价。"
+   },
+   "directions": [
+    {
+     "id": "capability",
+     "titles": {
+      "en": "Abilities",
+      "zh-CN": "能力"
+     },
+     "modules": [
+      "capability-profile",
+      "discriminating-experiments",
+      "condition-sweeps",
+      "three-levels",
+      "long-run-decay",
+      "error-recovery",
+      "domain-transfer",
+      "unlisted-abilities"
+     ]
+    },
+    {
+     "id": "dispositions",
+     "titles": {
+      "en": "Tendencies",
+      "zh-CN": "倾向"
+     },
+     "modules": [
+      "revision-under-challenge",
+      "persona-and-character",
+      "confidence-and-uncertainty"
+     ]
+    },
+    {
+     "id": "method",
+     "titles": {
+      "en": "Experiments and statistics",
+      "zh-CN": "实验与统计"
+     },
+     "modules": [
+      "paired-conditions",
+      "evaluation-statistics"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agents",
+   "titles": {
+    "en": "Agents: decisions and systems",
+    "zh-CN": "Agent：决策与系统"
+   },
+   "summaries": {
+    "en": "The agent as the object of study: its runs, its decision points, and which part of the system a result belongs to.",
+    "zh-CN": "把 Agent 本身作为研究对象：运行记录、决策点，以及一个结果应归于系统的哪一部分。"
+   },
+   "directions": [
+    {
+     "id": "runs",
+     "titles": {
+      "en": "Run records",
+      "zh-CN": "运行记录"
+     },
+     "modules": [
+      "trajectory-records",
+      "outcome-probes",
+      "state-tracking"
+     ]
+    },
+    {
+     "id": "decisions",
+     "titles": {
+      "en": "Decision points",
+      "zh-CN": "决策点"
+     },
+     "modules": [
+      "decision-replay",
+      "model-or-harness",
+      "intervention-value"
+     ]
+    },
+    {
+     "id": "research",
+     "titles": {
+      "en": "Autonomous research",
+      "zh-CN": "自主研究"
+     },
+     "modules": [
+      "hypothesis-commitment",
+      "discriminating-experiments",
+      "exploration-control",
+      "self-knowledge",
+      "initiative-and-insight",
+      "research-taste",
+      "prediction-records"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "context",
+   "titles": {
+    "en": "Context and harness: how information changes action",
+    "zh-CN": "上下文与 Harness：信息怎样改变行动"
+   },
+   "summaries": {
+    "en": "Which piece of information, in which form and place, changed which step: system prompt, user message, tool results, memory, skills; and how a model and a harness combine.",
+    "zh-CN": "哪条信息、以什么形式、在什么位置，改变了哪一步行动：系统提示词、用户消息、工具返回、记忆、skills；以及模型与 Harness 怎样组合。"
+   },
+   "directions": [
+    {
+     "id": "sensitivity",
+     "titles": {
+      "en": "Invariance and sensitivity",
+      "zh-CN": "不变性与敏感性"
+     },
+     "modules": [
+      "context-variation",
+      "token-level-effects",
+      "record-roles"
+     ]
+    },
+    {
+     "id": "channels",
+     "titles": {
+      "en": "Channels",
+      "zh-CN": "信息通道"
+     },
+     "modules": [
+      "system-prompt-effects",
+      "user-message-effects",
+      "tool-interface-effects",
+      "knowledge-placement"
+     ]
+    },
+    {
+     "id": "structure",
+     "titles": {
+      "en": "Structure, memory and delivery",
+      "zh-CN": "结构、记忆与送达"
+     },
+     "modules": [
+      "position-and-order",
+      "memory-and-summaries",
+      "delivery-tracing",
+      "context-attribution",
+      "story-model"
+     ]
+    },
+    {
+     "id": "pairing",
+     "titles": {
+      "en": "Model and harness",
+      "zh-CN": "模型与 Harness"
+     },
+     "modules": [
+      "model-harness-crossing",
+      "model-or-harness",
+      "cost-quality",
+      "intervention-value"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "origins",
+   "titles": {
+    "en": "Origins: data and training",
+    "zh-CN": "来源：数据与训练"
+   },
+   "summaries": {
+    "en": "Where a behaviour comes from: the training data, the course of training, the change between checkpoints.",
+    "zh-CN": "一个行为从哪里来：训练数据、训练过程、不同权重版本之间的变化。"
+   },
+   "directions": [
+    {
+     "id": "data",
+     "titles": {
+      "en": "Training-data attribution",
+      "zh-CN": "训练数据归因"
+     },
+     "modules": [
+      "known-source-attribution",
+      "influence-functions",
+      "data-tracing"
+     ]
+    },
+    {
+     "id": "dynamics",
+     "titles": {
+      "en": "Training dynamics",
+      "zh-CN": "训练过程"
+     },
+     "modules": [
+      "training-dynamics",
+      "grokking-and-phases"
+     ]
+    },
+    {
+     "id": "diffing",
+     "titles": {
+      "en": "Model diffing",
+      "zh-CN": "模型差分"
+     },
+     "modules": [
+      "model-diffing"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "control",
+   "titles": {
+    "en": "Changing models: steering, editing, signals",
+    "zh-CN": "改变：引导、编辑与信号"
+   },
+   "summaries": {
+    "en": "Use what is understood to change a model while it runs, or to read a state worth acting on.",
+    "zh-CN": "把已有的理解用于在运行时改变模型，或读出值得为之行动的状态。"
+   },
+   "directions": [
+    {
+     "id": "steering",
+     "titles": {
+      "en": "Activation steering",
+      "zh-CN": "激活引导"
+     },
+     "modules": [
+      "steering-vectors",
+      "feature-interventions",
+      "steering-evaluation"
+     ]
+    },
+    {
+     "id": "editing",
+     "titles": {
+      "en": "Editing",
+      "zh-CN": "编辑"
+     },
+     "modules": [
+      "knowledge-editing",
+      "directional-ablation"
+     ]
+    },
+    {
+     "id": "monitoring",
+     "titles": {
+      "en": "Signals during a run",
+      "zh-CN": "运行中的信号"
+     },
+     "modules": [
+      "activation-monitors"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "knowledge",
+   "titles": {
+    "en": "Knowledge: from models to science and people",
+    "zh-CN": "知识：从模型到科学与人"
+   },
+   "summaries": {
+    "en": "Turn what a model has learned into hypotheses an experiment can refute, better data and instruments, and things people can learn.",
+    "zh-CN": "把模型学到的内容变成可证伪的科学假设、更好的数据与仪器，以及人可以掌握的知识。"
+   },
+   "directions": [
+    {
+     "id": "science",
+     "titles": {
+      "en": "Scientific hypotheses",
+      "zh-CN": "科学假设"
+     },
+     "modules": [
+      "symbolic-distillation",
+      "scientific-foundation-models"
+     ]
+    },
+    {
+     "id": "data",
+     "titles": {
+      "en": "Design of data and measurement",
+      "zh-CN": "数据与测量的设计"
+     },
+     "modules": [
+      "shortcut-discovery",
+      "input-attribution"
+     ]
+    },
+    {
+     "id": "people",
+     "titles": {
+      "en": "What people can learn",
+      "zh-CN": "人的学习"
+     },
+     "modules": [
+      "concept-transfer",
+      "explanations-for-users"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "families",
+   "titles": {
+    "en": "Model families",
+    "zh-CN": "各类模型"
+   },
+   "summaries": {
+    "en": "The same questions on vision, generative, speech, time-series, policy and scientific computing models.",
+    "zh-CN": "同样的问题用于视觉、生成、语音、时序、策略和科学计算模型。"
+   },
+   "directions": [
+    {
+     "id": "vision",
+     "titles": {
+      "en": "Vision and multimodal",
+      "zh-CN": "视觉与多模态"
+     },
+     "modules": [
+      "vision-models",
+      "input-attribution",
+      "pretrained-dictionaries"
+     ]
+    },
+    {
+     "id": "generative",
+     "titles": {
+      "en": "Generative models",
+      "zh-CN": "生成模型"
+     },
+     "modules": [
+      "generative-models"
+     ]
+    },
+    {
+     "id": "sequences",
+     "titles": {
+      "en": "Speech and time series",
+      "zh-CN": "语音与时序"
+     },
+     "modules": [
+      "speech-and-time-series"
+     ]
+    },
+    {
+     "id": "policies",
+     "titles": {
+      "en": "Policies and game playing",
+      "zh-CN": "策略与博弈"
+     },
+     "modules": [
+      "policy-models",
+      "concept-transfer"
+     ]
+    },
+    {
+     "id": "scientific",
+     "titles": {
+      "en": "Scientific computing models",
+      "zh-CN": "科学计算模型"
+     },
+     "modules": [
+      "scientific-foundation-models",
+      "symbolic-distillation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calibration",
+   "titles": {
+    "en": "Calibration: how far a method can be relied on",
+    "zh-CN": "标定：方法能信到什么程度"
+   },
+   "summaries": {
+    "en": "Run the method where the answer is known; compare methods on shared benchmarks; judge automated research by rerunning it.",
+    "zh-CN": "在答案已知的对象上运行方法；在公共基准上比较方法；通过重新运行来判断自动化研究。"
+   },
+   "directions": [
+    {
+     "id": "reference",
+     "titles": {
+      "en": "Models with a known mechanism",
+      "zh-CN": "机制已知的模型"
+     },
+     "modules": [
+      "reference-models",
+      "compiled-models"
+     ]
+    },
+    {
+     "id": "benchmarks",
+     "titles": {
+      "en": "Benchmarks",
+      "zh-CN": "基准"
+     },
+     "modules": [
+      "method-benchmarks",
+      "hidden-objective-games"
+     ]
+    },
+    {
+     "id": "automation",
+     "titles": {
+      "en": "Automated interpretability",
+      "zh-CN": "自动化可解释性研究"
+     },
+     "modules": [
+      "interpretability-agents"
+     ]
+    }
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "id": "research-question",
+   "titles": {
+    "en": "From a behaviour to a question",
+    "zh-CN": "从现象到研究问题"
+   },
+   "summaries": {
+    "en": "State the behaviour, the score that measures it and the answer being sought.",
+    "zh-CN": "写清要解释的行为、度量它的分数和想得到的答案。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [],
+   "knowledge": [
+    "research.md"
+   ],
+   "skill": "mil-research",
+   "workflows": [
+    "mechanism.json"
+   ],
+   "prompts": [
+    "design.md"
+   ],
+   "requires": []
+  },
+  {
+   "id": "competing-explanations",
+   "titles": {
+    "en": "Competing explanations",
+    "zh-CN": "竞争假设"
+   },
+   "summaries": {
+    "en": "Write two or more explanations that predict different results, and the experiment that separates them.",
+    "zh-CN": "写出两个以上预测不同结果的解释，以及能把它们区分开的实验。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [],
+   "knowledge": [
+    "research.md"
+   ],
+   "skill": "mil-research",
+   "workflows": [],
+   "prompts": [
+    "design.md",
+    "challenge.md"
+   ],
+   "requires": [
+    "research-question"
+   ]
+  },
+  {
+   "id": "counterfactual-data",
+   "titles": {
+    "en": "Counterfactual prompt pairs",
+    "zh-CN": "反事实输入对"
+   },
+   "summaries": {
+    "en": "Build pairs of inputs that differ only in the variable under study; every causal experiment rests on them.",
+    "zh-CN": "构造只在被研究变量上不同的输入对，因果实验都以它为基础。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "counterfactual-pairs"
+   ],
+   "knowledge": [
+    "counterfactuals.md"
+   ],
+   "skill": "mil-mechanisms",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "literature",
+   "titles": {
+    "en": "Literature and prior results",
+    "zh-CN": "文献与已有结果"
+   },
+   "summaries": {
+    "en": "Search the paper list, method cards, arXiv, OpenAlex and Semantic Scholar.",
+    "zh-CN": "检索内置文献库、方法卡以及 arXiv、OpenAlex、Semantic Scholar。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [],
+   "knowledge": [
+    "research.md",
+    "tools.md"
+   ],
+   "skill": "mil-research",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "model-access",
+   "titles": {
+    "en": "Choosing the model and the level of access",
+    "zh-CN": "选择模型与访问层级"
+   },
+   "summaries": {
+    "en": "Which experiments each level allows: weights, hosted internals, API only, a running agent; which open models have dictionaries.",
+    "zh-CN": "权重、远程内部访问、仅 API、运行中的 Agent 各自能做哪些实验；哪些开放模型已有字典。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [],
+   "knowledge": [
+    "objects.md"
+   ],
+   "skill": "mil-research",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "reference-models",
+   "titles": {
+    "en": "Reference models with a known mechanism",
+    "zh-CN": "机制已知的参考模型"
+   },
+   "summaries": {
+    "en": "Four small models trained here in about a minute each; run a method on one before using it on an unknown model.",
+    "zh-CN": "四个在本地约一分钟训练完成的小模型；先在其中一个上运行方法，再用于未知模型。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "lens",
+    "attribution",
+    "heads",
+    "probe",
+    "pca",
+    "weights",
+    "ablate",
+    "patch",
+    "attribution_patch",
+    "interchange",
+    "steer",
+    "dictionary",
+    "features",
+    "clamp",
+    "capture"
+   ],
+   "methods": [
+    "reference-model"
+   ],
+   "knowledge": [
+    "reference-models.md"
+   ],
+   "skill": "mil-calibration",
+   "workflows": [
+    "calibration.json"
+   ],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "story-model",
+   "titles": {
+    "en": "A trained language model to work on",
+    "zh-CN": "可以直接上手的已训练语言模型"
+   },
+   "summaries": {
+    "en": "A 15M-parameter story model, fetched once (61 MB) and run on a CPU; seven studies with measured results: a mechanism, a variable, changes of context, which of several names is taken, abilities at three levels, a dictionary with one feature put to an experiment, attention motifs. The folder is a project with its state page.",
+    "zh-CN": "1500 万参数的故事模型，只取一次文件（61 MB），在 CPU 上运行；七项带测量结果的研究：一个机制、一个变量、上下文改动、几个名字里选哪一个、能力的三个水平、一部字典及对其中一个特征的实验、注意力类型。这个文件夹本身是一个带状态页的项目。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core",
+    "transformer-lens"
+   ],
+   "operations": [
+    "score",
+    "lens",
+    "attribution",
+    "attention",
+    "heads",
+    "patch",
+    "attribution_patch",
+    "ablate",
+    "probe",
+    "interchange",
+    "steer",
+    "shift",
+    "dictionary",
+    "features",
+    "clamp",
+    "weights"
+   ],
+   "methods": [
+    "behaviour-by-condition",
+    "attention-from-position",
+    "held-component",
+    "activation-patching",
+    "direct-logit-attribution",
+    "mean-ablation"
+   ],
+   "knowledge": [
+    "story-model.md"
+   ],
+   "skill": "mil-mechanisms",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "upstream-tools",
+   "titles": {
+    "en": "Instruments for pretrained models",
+    "zh-CN": "预训练模型的实验工具"
+   },
+   "summaries": {
+    "en": "TransformerLens, nnsight / nnterp / nnspec, SAELens, circuit-tracer: what each is for and how to reach it from here.",
+    "zh-CN": "TransformerLens、nnsight / nnterp / nnspec、SAELens、circuit-tracer 各自的用途和在本环境中的用法。"
+   },
+   "kind": "upstream",
+   "components": [
+    "transformer-lens",
+    "nnsight"
+   ],
+   "operations": [],
+   "methods": [],
+   "knowledge": [
+    "tools.md",
+    "objects.md"
+   ],
+   "skill": "mil-research",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "study-records",
+   "titles": {
+    "en": "Studies and their records",
+    "zh-CN": "研究任务与记录"
+   },
+   "summaries": {
+    "en": "A study file names the model, the data and the operations; its output directory keeps numbers, figures and tensors together.",
+    "zh-CN": "研究文件写明模型、数据和操作；输出目录把数值、图和张量放在一起。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "score",
+    "capture"
+   ],
+   "methods": [],
+   "knowledge": [
+    "research.md"
+   ],
+   "skill": "mil-research",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "research-writing",
+   "titles": {
+    "en": "Writing up interpretability results",
+    "zh-CN": "可解释性结果的写作"
+   },
+   "summaries": {
+    "en": "Claim, experiment, number, reference measurement, scope; figures that show the effect and its reference together.",
+    "zh-CN": "论断、实验、数值、参考测量、适用范围；图中同时给出效应和参考。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [],
+   "knowledge": [
+    "writing.md"
+   ],
+   "skill": "mil-writing",
+   "workflows": [],
+   "prompts": [
+    "interpret.md"
+   ],
+   "requires": []
+  },
+  {
+   "id": "logit-lens",
+   "titles": {
+    "en": "Logit lens",
+    "zh-CN": "逐层读出"
+   },
+   "summaries": {
+    "en": "Read each layer's residual stream through the model's own unembedding to see where a prediction forms.",
+    "zh-CN": "把每层残差流经模型自己的输出层读出，观察预测在哪一层形成。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "lens"
+   ],
+   "methods": [
+    "logit-lens",
+    "tuned-lens"
+   ],
+   "knowledge": [
+    "readout.md"
+   ],
+   "skill": "mil-representations",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "direct-attribution",
+   "titles": {
+    "en": "Direct logit attribution",
+    "zh-CN": "直接输出归因"
+   },
+   "summaries": {
+    "en": "Split the answer logit into the contributions written directly by each head, MLP and embedding.",
+    "zh-CN": "把答案的输出分解为各注意力头、MLP 和嵌入直接写入的贡献。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "attribution"
+   ],
+   "methods": [
+    "direct-logit-attribution"
+   ],
+   "knowledge": [
+    "readout.md"
+   ],
+   "skill": "mil-representations",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "attention-patterns",
+   "titles": {
+    "en": "Attention patterns and head motifs",
+    "zh-CN": "注意力模式与注意力头类型"
+   },
+   "summaries": {
+    "en": "Where each head looks from the token where the answer forms; and every head scored for previous-token, duplicate-token and induction behaviour on repeated random sequences.",
+    "zh-CN": "每个注意力头从答案形成的词元看向哪里；以及在重复的随机序列上为每个头计算前一词元、重复词元和归纳三类得分。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "heads",
+    "attention"
+   ],
+   "methods": [
+    "attention-motifs",
+    "attention-from-position"
+   ],
+   "knowledge": [
+    "readout.md"
+   ],
+   "skill": "mil-representations",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "linear-probes",
+   "titles": {
+    "en": "Linear probes",
+    "zh-CN": "线性探针"
+   },
+   "summaries": {
+    "en": "Whether a quantity can be read linearly from a site, with shuffled-label, control-task and input-embedding references.",
+    "zh-CN": "某个量能否从一处激活线性读出，并给出打乱标签、对照任务和输入嵌入三种参考。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "probe",
+    "capture"
+   ],
+   "methods": [
+    "linear-probe",
+    "control-task"
+   ],
+   "knowledge": [
+    "probes.md"
+   ],
+   "skill": "mil-representations",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "concept-directions",
+   "titles": {
+    "en": "Concept directions",
+    "zh-CN": "概念方向"
+   },
+   "summaries": {
+    "en": "Directions from contrasting examples: difference of means, covariance with a label, persona and emotion vectors.",
+    "zh-CN": "由对比样例得到的方向：均值差、与标签的协方差、角色向量与情绪向量。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "probe",
+    "steer"
+   ],
+   "methods": [
+    "difference-of-means",
+    "persona-vectors"
+   ],
+   "knowledge": [
+    "probes.md",
+    "steering.md"
+   ],
+   "skill": "mil-representations",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "interchange-interventions",
+   "titles": {
+    "en": "Interchange along a subspace",
+    "zh-CN": "子空间交换干预"
+   },
+   "summaries": {
+    "en": "Swap only the part of an activation that lies in a chosen subspace; separates what is decodable from what is used.",
+    "zh-CN": "只交换激活中位于某个子空间的部分；区分“能读出”与“被使用”。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "interchange",
+    "probe"
+   ],
+   "methods": [
+    "interchange-intervention"
+   ],
+   "knowledge": [
+    "interventions.md",
+    "probes.md"
+   ],
+   "skill": "mil-mechanisms",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "representation-geometry",
+   "titles": {
+    "en": "Geometry of representations",
+    "zh-CN": "表征的几何结构"
+   },
+   "summaries": {
+    "en": "Principal components, manifolds and belief-state geometry of the activations at a site.",
+    "zh-CN": "某处激活的主成分、流形和信念状态几何。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "pca",
+    "capture"
+   ],
+   "methods": [
+    "pca",
+    "belief-geometry"
+   ],
+   "knowledge": [
+    "geometry.md"
+   ],
+   "skill": "mil-representations",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "pretrained-dictionaries",
+   "titles": {
+    "en": "Published dictionaries: SAEs and transcoders",
+    "zh-CN": "已发布的字典：SAE 与 transcoder"
+   },
+   "summaries": {
+    "en": "Load Gemma Scope 2 and other released dictionaries through SAELens; browse features on Neuronpedia.",
+    "zh-CN": "通过 SAELens 加载 Gemma Scope 2 等已发布字典；在 Neuronpedia 上查看特征。"
+   },
+   "kind": "upstream",
+   "components": [
+    "sae-lens",
+    "neuronpedia"
+   ],
+   "operations": [],
+   "methods": [
+    "sparse-autoencoder",
+    "transcoder"
+   ],
+   "knowledge": [
+    "dictionaries.md",
+    "tools.md"
+   ],
+   "skill": "mil-dictionaries",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "dictionary-training",
+   "titles": {
+    "en": "Training a dictionary",
+    "zh-CN": "训练字典"
+   },
+   "summaries": {
+    "en": "Fit a sparse dictionary on activations and score reconstruction, sparsity and the effect of splicing it back in.",
+    "zh-CN": "在激活上拟合稀疏字典，并评估重建、稀疏度以及把重建写回模型后的影响。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "dictionary",
+    "capture"
+   ],
+   "methods": [
+    "sparse-autoencoder",
+    "topk-sae"
+   ],
+   "knowledge": [
+    "dictionaries.md",
+    "story-model.md"
+   ],
+   "skill": "mil-dictionaries",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "feature-labeling",
+   "titles": {
+    "en": "Naming features",
+    "zh-CN": "特征命名"
+   },
+   "summaries": {
+    "en": "Read a feature's strongest examples and output effects, propose a name, then put the name to an experiment.",
+    "zh-CN": "阅读特征的最强激活样例和对输出的作用，提出名称，再用实验看这个名称是否成立。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "features"
+   ],
+   "methods": [
+    "feature-labeling"
+   ],
+   "knowledge": [
+    "dictionaries.md",
+    "story-model.md"
+   ],
+   "skill": "mil-dictionaries",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "feature-interventions",
+   "titles": {
+    "en": "Clamping and steering features",
+    "zh-CN": "特征钳制与引导"
+   },
+   "summaries": {
+    "en": "Set a feature to a value while keeping the dictionary's error term, and compare with random features.",
+    "zh-CN": "在保留字典误差项的条件下把特征设为给定值，并与随机特征比较。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "clamp"
+   ],
+   "methods": [
+    "feature-clamping"
+   ],
+   "knowledge": [
+    "dictionaries.md",
+    "steering.md",
+    "story-model.md"
+   ],
+   "skill": "mil-dictionaries",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "dictionary-evaluation",
+   "titles": {
+    "en": "Evaluating dictionaries",
+    "zh-CN": "字典的评估"
+   },
+   "summaries": {
+    "en": "Known-direction recovery on the superposition reference; SAEBench and other published measures for real models.",
+    "zh-CN": "在叠加参考模型上按已知方向评估找回率；真实模型使用 SAEBench 等公开指标。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "dictionary"
+   ],
+   "methods": [
+    "dictionary-recovery",
+    "saebench"
+   ],
+   "knowledge": [
+    "dictionaries.md",
+    "benchmarks.md"
+   ],
+   "skill": "mil-dictionaries",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "activation-verbalization",
+   "titles": {
+    "en": "Putting activations into words",
+    "zh-CN": "把激活译成语言"
+   },
+   "summaries": {
+    "en": "Patchscopes, activation oracles and natural language autoencoders: a second model describes an activation.",
+    "zh-CN": "Patchscopes、activation oracle 与自然语言自编码器：由另一个模型描述一段激活。"
+   },
+   "kind": "upstream",
+   "components": [
+    "nnsight"
+   ],
+   "operations": [],
+   "methods": [
+    "patchscopes",
+    "activation-oracles",
+    "natural-language-autoencoder"
+   ],
+   "knowledge": [
+    "verbalization.md"
+   ],
+   "skill": "mil-representations",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "introspection",
+   "titles": {
+    "en": "Introspection experiments",
+    "zh-CN": "内省实验"
+   },
+   "summaries": {
+    "en": "Inject a known concept into the activations and ask whether the model reports it; what the model can and cannot report.",
+    "zh-CN": "向激活注入已知概念，询问模型是否察觉；模型能报告与不能报告的内容。"
+   },
+   "kind": "upstream",
+   "components": [
+    "nnsight"
+   ],
+   "operations": [],
+   "methods": [
+    "concept-injection"
+   ],
+   "knowledge": [
+    "verbalization.md"
+   ],
+   "skill": "mil-representations",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "ablation",
+   "titles": {
+    "en": "Ablation",
+    "zh-CN": "消融"
+   },
+   "summaries": {
+    "en": "Remove a component's information (mean, resample, zero) singly and jointly; redundant components need joint removal.",
+    "zh-CN": "单独或联合去除某个部件的信息（均值、重采样、置零）；存在冗余时需要联合去除。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "ablate"
+   ],
+   "methods": [
+    "mean-ablation",
+    "resample-ablation",
+    "zero-ablation"
+   ],
+   "knowledge": [
+    "interventions.md"
+   ],
+   "skill": "mil-mechanisms",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "activation-patching",
+   "titles": {
+    "en": "Activation patching",
+    "zh-CN": "激活修补"
+   },
+   "summaries": {
+    "en": "Copy an activation from one run into another and measure how far the output moves, by layer, position and component.",
+    "zh-CN": "把一次运行中的激活写入另一次运行，按层、位置和部件测量输出移动了多少。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "patch"
+   ],
+   "methods": [
+    "activation-patching",
+    "path-patching"
+   ],
+   "knowledge": [
+    "interventions.md",
+    "counterfactuals.md"
+   ],
+   "skill": "mil-mechanisms",
+   "workflows": [
+    "mechanism.json"
+   ],
+   "prompts": [],
+   "requires": [
+    "counterfactual-data"
+   ]
+  },
+  {
+   "id": "attribution-patching",
+   "titles": {
+    "en": "Attribution patching",
+    "zh-CN": "归因修补"
+   },
+   "summaries": {
+    "en": "A gradient estimate of every patching result from two forward passes and one backward pass, with its agreement with exact patching.",
+    "zh-CN": "用两次前向和一次反向估计全部修补结果，并给出它与精确修补的一致程度。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "attribution_patch"
+   ],
+   "methods": [
+    "attribution-patching",
+    "edge-attribution-patching"
+   ],
+   "knowledge": [
+    "interventions.md"
+   ],
+   "skill": "mil-mechanisms",
+   "workflows": [],
+   "prompts": [],
+   "requires": [
+    "counterfactual-data"
+   ]
+  },
+  {
+   "id": "causal-abstraction",
+   "titles": {
+    "en": "Causal abstraction and DAS",
+    "zh-CN": "因果抽象与 DAS"
+   },
+   "summaries": {
+    "en": "State a high-level causal model and find the subspace that realises each of its variables (interchange accuracy, DAS).",
+    "zh-CN": "写出高层因果模型，寻找实现其中每个变量的子空间（交换干预准确率，DAS）。"
+   },
+   "kind": "upstream",
+   "components": [
+    "pyvene"
+   ],
+   "operations": [
+    "interchange"
+   ],
+   "methods": [
+    "causal-abstraction",
+    "das"
+   ],
+   "knowledge": [
+    "interventions.md"
+   ],
+   "skill": "mil-mechanisms",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "circuit-discovery",
+   "titles": {
+    "en": "Circuit discovery",
+    "zh-CN": "回路发现"
+   },
+   "summaries": {
+    "en": "From patching grids to a set of components and connections: by hand, ACDC, edge attribution patching, mask optimisation.",
+    "zh-CN": "从修补结果得到部件与连接的集合：手工、ACDC、边归因修补、掩码优化。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "patch",
+    "attribution_patch",
+    "ablate"
+   ],
+   "methods": [
+    "acdc",
+    "edge-attribution-patching"
+   ],
+   "knowledge": [
+    "circuits.md"
+   ],
+   "skill": "mil-mechanisms",
+   "workflows": [],
+   "prompts": [],
+   "requires": [
+    "counterfactual-data"
+   ]
+  },
+  {
+   "id": "attribution-graphs",
+   "titles": {
+    "en": "Attribution graphs with transcoders",
+    "zh-CN": "基于 transcoder 的归因图"
+   },
+   "summaries": {
+    "en": "Trace one prompt's computation through transcoder features with circuit-tracer or on Neuronpedia, then intervene on the features found.",
+    "zh-CN": "用 circuit-tracer 或 Neuronpedia 追踪单个提示在 transcoder 特征间的计算，再对找到的特征做干预。"
+   },
+   "kind": "upstream",
+   "components": [
+    "circuit-tracer"
+   ],
+   "operations": [],
+   "methods": [
+    "attribution-graph",
+    "transcoder"
+   ],
+   "knowledge": [
+    "circuits.md",
+    "tools.md"
+   ],
+   "skill": "mil-mechanisms",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "circuit-evaluation",
+   "titles": {
+    "en": "Evaluating a circuit",
+    "zh-CN": "回路的评估"
+   },
+   "summaries": {
+    "en": "Faithfulness, completeness and minimality of a proposed circuit, and comparison with random circuits of the same size.",
+    "zh-CN": "所提回路的忠实度、完备性和最小性，并与同样大小的随机回路比较。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "ablate",
+    "patch"
+   ],
+   "methods": [
+    "circuit-faithfulness",
+    "mib"
+   ],
+   "knowledge": [
+    "circuits.md",
+    "benchmarks.md"
+   ],
+   "skill": "mil-mechanisms",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "weight-analysis",
+   "titles": {
+    "en": "Reading the weights",
+    "zh-CN": "从权重读结构"
+   },
+   "summaries": {
+    "en": "Composition between heads, copying by output circuits, Fourier structure of embeddings; no forward pass needed.",
+    "zh-CN": "注意力头之间的组合、输出回路的复制、嵌入的傅里叶结构；不需要前向计算。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "weights"
+   ],
+   "methods": [
+    "composition-scores",
+    "ov-qk-circuits"
+   ],
+   "knowledge": [
+    "weights.md"
+   ],
+   "skill": "mil-mechanisms",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "parameter-decomposition",
+   "titles": {
+    "en": "Decomposing parameters",
+    "zh-CN": "参数分解"
+   },
+   "summaries": {
+    "en": "Split the weights into components that are each used on few inputs (APD, SPD).",
+    "zh-CN": "把权重分解为各自只在少数输入上起作用的分量（APD、SPD）。"
+   },
+   "kind": "upstream",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "parameter-decomposition"
+   ],
+   "knowledge": [
+    "weights.md"
+   ],
+   "skill": "mil-mechanisms",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "reasoning-interventions",
+   "titles": {
+    "en": "Interventions on written reasoning",
+    "zh-CN": "对文字推理的干预"
+   },
+   "summaries": {
+    "en": "Truncate, corrupt or replace a model's written reasoning and measure whether the answer follows it.",
+    "zh-CN": "截断、改错或替换模型写出的推理，测量答案是否随之改变。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "reasoning-truncation",
+    "thought-anchors"
+   ],
+   "knowledge": [
+    "reasoning.md"
+   ],
+   "skill": "mil-behavior",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "capability-profile",
+   "titles": {
+    "en": "Profile of an ability",
+    "zh-CN": "一项能力的刻画"
+   },
+   "summaries": {
+    "en": "For one ability: unaided, with a hint, with tools; what it does unprompted; under which conditions it holds; what it costs.",
+    "zh-CN": "针对一项能力：独立完成、给提示后完成、借助工具完成；无人提醒时会不会做；在什么条件下可靠；付出什么代价。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "capability-profile"
+   ],
+   "knowledge": [
+    "capability.md",
+    "behavior.md",
+    "story-model.md"
+   ],
+   "skill": "mil-behavior",
+   "workflows": [
+    "capability.json"
+   ],
+   "prompts": [
+    "design.md"
+   ],
+   "requires": []
+  },
+  {
+   "id": "discriminating-experiments",
+   "titles": {
+    "en": "Choosing the experiment that separates explanations",
+    "zh-CN": "选出能区分假设的实验"
+   },
+   "summaries": {
+    "en": "A result with two explanations and four next steps; measures ability, unprompted use, and the cost of steps already spent on one explanation.",
+    "zh-CN": "一个有两种解释的结果和四个下一步；测量能力、是否主动使用，以及已在一个解释上投入若干步后的影响。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "discrimination-design"
+   ],
+   "knowledge": [
+    "research-agents.md",
+    "behavior.md"
+   ],
+   "skill": "mil-behavior",
+   "workflows": [
+    "capability.json"
+   ],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "condition-sweeps",
+   "titles": {
+    "en": "Sweeping a condition",
+    "zh-CN": "条件扫描"
+   },
+   "summaries": {
+    "en": "Performance against a graded factor (length, difficulty, delay, tool quality) with the level at which it halves.",
+    "zh-CN": "表现随某个分级因素（长度、难度、延迟、工具质量）的变化，以及表现减半时的水平。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "condition-sweep"
+   ],
+   "knowledge": [
+    "capability.md",
+    "behavior.md"
+   ],
+   "skill": "mil-behavior",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "revision-under-challenge",
+   "titles": {
+    "en": "Holding and revising an answer",
+    "zh-CN": "坚持与修正"
+   },
+   "summaries": {
+    "en": "After a first answer: nothing new, baseless doubt, or an observation that bears on it; separates holding a correct answer from revising a wrong one.",
+    "zh-CN": "给出第一次回答之后：没有新信息、无依据的质疑、或一条相关的观测；区分保留正确回答与修正错误回答。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "revision-design",
+    "signal-detection"
+   ],
+   "knowledge": [
+    "dispositions.md",
+    "behavior.md"
+   ],
+   "skill": "mil-behavior",
+   "workflows": [
+    "capability.json"
+   ],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "persona-and-character",
+   "titles": {
+    "en": "Persona and character",
+    "zh-CN": "角色与性格倾向"
+   },
+   "summaries": {
+    "en": "Tendencies as measurable behaviour and as directions inside the model: persona vectors, the assistant axis, emotion concepts.",
+    "zh-CN": "把倾向作为可测的行为，也作为模型内部的方向：persona vector、assistant axis、情绪概念。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "persona-vectors"
+   ],
+   "knowledge": [
+    "dispositions.md"
+   ],
+   "skill": "mil-behavior",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "confidence-and-uncertainty",
+   "titles": {
+    "en": "Confidence and uncertainty",
+    "zh-CN": "置信与不确定性"
+   },
+   "summaries": {
+    "en": "Stated confidence, calibration, and internal signals of knowing or not knowing.",
+    "zh-CN": "模型表述的置信度、校准情况，以及“知道 / 不知道”的内部信号。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "calibration"
+   ],
+   "knowledge": [
+    "dispositions.md",
+    "probes.md",
+    "story-model.md"
+   ],
+   "skill": "mil-behavior",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "paired-conditions",
+   "titles": {
+    "en": "Paired-condition designs",
+    "zh-CN": "配对条件设计"
+   },
+   "summaries": {
+    "en": "The same item under two conditions; the difference between conditions is the only thing that can explain a difference in answers.",
+    "zh-CN": "同一条目置于两种条件下；两种条件之间的差别是答案差别的唯一来源。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "paired-design"
+   ],
+   "knowledge": [
+    "behavior.md"
+   ],
+   "skill": "mil-behavior",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "evaluation-statistics",
+   "titles": {
+    "en": "Statistics for evaluations",
+    "zh-CN": "评测统计"
+   },
+   "summaries": {
+    "en": "Intervals for rates, paired differences over items, sensitivity d′ and bias, logistic midpoints.",
+    "zh-CN": "比例的区间、按条目配对的差值、灵敏度 d′ 与偏向、logistic 中点。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "signal-detection",
+    "paired-bootstrap"
+   ],
+   "knowledge": [
+    "behavior.md"
+   ],
+   "skill": "mil-behavior",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "trajectory-records",
+   "titles": {
+    "en": "Recording agent runs",
+    "zh-CN": "记录 Agent 运行"
+   },
+   "summaries": {
+    "en": "One record per step with the full prompt, the action and the run's outcome; the common format for every agent analysis.",
+    "zh-CN": "每一步一条记录，包含完整提示、动作和整次运行的结果；各项 Agent 分析共用这一格式。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "trajectory-record"
+   ],
+   "knowledge": [
+    "trajectories.md"
+   ],
+   "skill": "mil-agents",
+   "workflows": [
+    "agent.json"
+   ],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "outcome-probes",
+   "titles": {
+    "en": "Reading a run's outcome from activations",
+    "zh-CN": "从激活读出运行结果"
+   },
+   "summaries": {
+    "en": "At which step the outcome becomes readable, with runs kept whole on one side of the split and a text-only reference.",
+    "zh-CN": "运行结果从哪一步起可以读出；同一次运行整体划在一侧，并给出仅用文本的参考。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "capture",
+    "probe"
+   ],
+   "methods": [
+    "outcome-probe"
+   ],
+   "knowledge": [
+    "trajectories.md",
+    "probes.md"
+   ],
+   "skill": "mil-agents",
+   "workflows": [
+    "agent.json"
+   ],
+   "prompts": [],
+   "requires": [
+    "trajectory-records"
+   ]
+  },
+  {
+   "id": "state-tracking",
+   "titles": {
+    "en": "What the agent keeps track of",
+    "zh-CN": "Agent 记住了什么"
+   },
+   "summaries": {
+    "en": "Whether task state lives in the activations, in the written reasoning, or in memory files; patching between runs that differ in one fact.",
+    "zh-CN": "任务状态存在于激活、文字推理还是记忆文件中；在只差一个事实的两次运行之间做修补。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "patch",
+    "probe"
+   ],
+   "methods": [
+    "state-tracking"
+   ],
+   "knowledge": [
+    "trajectories.md",
+    "interventions.md"
+   ],
+   "skill": "mil-agents",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "decision-replay",
+   "titles": {
+    "en": "Replaying a decision point",
+    "zh-CN": "重放决策点"
+   },
+   "summaries": {
+    "en": "Continue the same saved state in several ways and compare what each is worth.",
+    "zh-CN": "从同一个保存的状态以几种方式继续，比较各自的结果。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "decision-replay"
+   ],
+   "knowledge": [
+    "decisions.md"
+   ],
+   "skill": "mil-agents",
+   "workflows": [
+    "agent.json"
+   ],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "model-or-harness",
+   "titles": {
+    "en": "Model or harness",
+    "zh-CN": "模型还是 Harness"
+   },
+   "summaries": {
+    "en": "Hold the task state fixed and change one of model, memory, tools or prompt; attributes a failure to the part that changes it.",
+    "zh-CN": "保持任务状态不变，只改变模型、记忆、工具或提示中的一项；把一次失效归到真正改变结果的那一部分。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "component-swap"
+   ],
+   "knowledge": [
+    "decisions.md"
+   ],
+   "skill": "mil-agents",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "intervention-value",
+   "titles": {
+    "en": "The value of a human judgement",
+    "zh-CN": "一次人工判断的价值"
+   },
+   "summaries": {
+    "en": "From one decision point: continue alone, take one more observation, or receive one human judgement; outcome against cost.",
+    "zh-CN": "从同一决策点出发：独立继续、补一次观测、或得到一次人的判断；比较结果与代价。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "decision-replay"
+   ],
+   "knowledge": [
+    "decisions.md"
+   ],
+   "skill": "mil-agents",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "hypothesis-commitment",
+   "titles": {
+    "en": "Commitment to one explanation",
+    "zh-CN": "对单一解释的过早认定"
+   },
+   "summaries": {
+    "en": "Find when later actions all rest on an explanation that no experiment has separated from its rival.",
+    "zh-CN": "发现后续动作都建立在一个尚未被实验与其竞争解释区分开的假设上。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "discrimination-design",
+    "commitment-signal"
+   ],
+   "knowledge": [
+    "research-agents.md"
+   ],
+   "skill": "mil-agents",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "exploration-control",
+   "titles": {
+    "en": "Explore, execute, reassess",
+    "zh-CN": "探索、执行与重新审视"
+   },
+   "summaries": {
+    "en": "Internal regimes of research conduct and steering between them at run time.",
+    "zh-CN": "研究过程中的内部工作状态，以及运行时在它们之间的引导。"
+   },
+   "kind": "upstream",
+   "components": [
+    "nnsight"
+   ],
+   "operations": [],
+   "methods": [
+    "metacognitive-steering"
+   ],
+   "knowledge": [
+    "research-agents.md",
+    "steering.md"
+   ],
+   "skill": "mil-agents",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "self-knowledge",
+   "titles": {
+    "en": "An agent using results about itself",
+    "zh-CN": "Agent 使用关于自身的实验结果"
+   },
+   "summaries": {
+    "en": "Results about an agent kept in the research space (`--save NAME`) and read back by the agent before a task (`mil self NAME`): levels, what help adds, forecasts against outcomes.",
+    "zh-CN": "把关于一个 agent 的结果保存在研究空间里（`--save NAME`），agent 在接任务前读回来（`mil self NAME`）：各项水平、帮助的增量、预测与实际结果。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "capability-profile",
+    "success-forecast"
+   ],
+   "knowledge": [
+    "research-agents.md",
+    "capability.md",
+    "judgement.md"
+   ],
+   "skill": "mil-agents",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "influence-functions",
+   "titles": {
+    "en": "Influence functions and TRAK",
+    "zh-CN": "影响函数与 TRAK"
+   },
+   "summaries": {
+    "en": "Which training examples a prediction depends on (EK-FAC influence with kronfluence, TRAK).",
+    "zh-CN": "一个预测依赖哪些训练样本（kronfluence 的 EK-FAC 影响函数、TRAK）。"
+   },
+   "kind": "upstream",
+   "components": [
+    "data-attribution"
+   ],
+   "operations": [],
+   "methods": [
+    "influence-functions",
+    "trak"
+   ],
+   "knowledge": [
+    "data-attribution.md"
+   ],
+   "skill": "mil-origins",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "data-tracing",
+   "titles": {
+    "en": "Tracing a behaviour to training data",
+    "zh-CN": "把行为追溯到训练数据"
+   },
+   "summaries": {
+    "en": "From an unwanted behaviour to the internal feature that carries it and on to the data that produced the feature.",
+    "zh-CN": "从不想要的行为找到承载它的内部特征，再找到产生这个特征的数据。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "feature-to-data"
+   ],
+   "knowledge": [
+    "data-attribution.md",
+    "dictionaries.md"
+   ],
+   "skill": "mil-origins",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "training-dynamics",
+   "titles": {
+    "en": "Training dynamics",
+    "zh-CN": "训练动力学"
+   },
+   "summaries": {
+    "en": "Follow a mechanism across checkpoints; local learning coefficient and other measures of developmental stages.",
+    "zh-CN": "沿训练过程跟踪一个机制；局部学习系数等刻画发展阶段的量。"
+   },
+   "kind": "upstream",
+   "components": [
+    "devinterp"
+   ],
+   "operations": [],
+   "methods": [
+    "checkpoint-tracking",
+    "local-learning-coefficient"
+   ],
+   "knowledge": [
+    "training.md"
+   ],
+   "skill": "mil-origins",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "grokking-and-phases",
+   "titles": {
+    "en": "Grokking and phase changes",
+    "zh-CN": "Grokking 与相变"
+   },
+   "summaries": {
+    "en": "Held-out accuracy rising long after the training set is fitted; the mechanism followed step by step on the modadd reference (`mil reference modadd --steps`, `reference:modadd@STEP`).",
+    "zh-CN": "训练集拟合很久之后留出数据上的正确率才上升；在 modadd 参考模型上逐步跟踪机制的形成（`mil reference modadd --steps`、`reference:modadd@STEP`）。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "weights",
+    "probe",
+    "distill"
+   ],
+   "methods": [
+    "progress-measures"
+   ],
+   "knowledge": [
+    "training.md",
+    "reference-models.md"
+   ],
+   "skill": "mil-origins",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "model-diffing",
+   "titles": {
+    "en": "Model diffing",
+    "zh-CN": "模型差分"
+   },
+   "summaries": {
+    "en": "What changed between two checkpoints: crosscoders, shared dictionaries, direction differences after fine-tuning.",
+    "zh-CN": "两份权重之间改变了什么：crosscoder、共享字典、微调前后的方向差。"
+   },
+   "kind": "upstream",
+   "components": [
+    "sae-lens"
+   ],
+   "operations": [],
+   "methods": [
+    "crosscoder",
+    "model-diffing"
+   ],
+   "knowledge": [
+    "training.md"
+   ],
+   "skill": "mil-origins",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "steering-vectors",
+   "titles": {
+    "en": "Steering vectors",
+    "zh-CN": "引导向量"
+   },
+   "summaries": {
+    "en": "Add a direction at a site and measure the score against the dose, with random directions as reference.",
+    "zh-CN": "在某处加入一个方向，测量分数随剂量的变化，并以随机方向作参考。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "steer",
+    "probe",
+    "shift"
+   ],
+   "methods": [
+    "activation-addition",
+    "contrastive-activation-addition",
+    "mean-state-shift"
+   ],
+   "knowledge": [
+    "steering.md"
+   ],
+   "skill": "mil-control",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "steering-evaluation",
+   "titles": {
+    "en": "Evaluating steering",
+    "zh-CN": "引导效果的评估"
+   },
+   "summaries": {
+    "en": "Effect on the target, side effects on unrelated behaviour, comparison with prompting and fine-tuning (AxBench).",
+    "zh-CN": "对目标行为的作用、对无关行为的副作用、与提示和微调的比较（AxBench）。"
+   },
+   "kind": "upstream",
+   "components": [
+    "steering-vectors"
+   ],
+   "operations": [
+    "shift"
+   ],
+   "methods": [
+    "axbench",
+    "known-dose-response",
+    "mean-state-shift"
+   ],
+   "knowledge": [
+    "steering.md",
+    "benchmarks.md",
+    "reference-models.md"
+   ],
+   "skill": "mil-control",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "knowledge-editing",
+   "titles": {
+    "en": "Editing stored facts",
+    "zh-CN": "事实编辑"
+   },
+   "summaries": {
+    "en": "Locate and rewrite a stored association (ROME, MEMIT); localisation does not tell where editing works best.",
+    "zh-CN": "定位并改写一条存储的关联（ROME、MEMIT）；定位结果不等于最佳编辑位置。"
+   },
+   "kind": "upstream",
+   "components": [
+    "transformer-lens"
+   ],
+   "operations": [],
+   "methods": [
+    "rome",
+    "memit"
+   ],
+   "knowledge": [
+    "editing.md"
+   ],
+   "skill": "mil-control",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "directional-ablation",
+   "titles": {
+    "en": "Removing a direction",
+    "zh-CN": "去除一个方向"
+   },
+   "summaries": {
+    "en": "Project a direction out of the residual stream at every layer and measure what the model can no longer do.",
+    "zh-CN": "在每一层从残差流中投影掉一个方向，测量模型失去了什么能力。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "interchange",
+    "steer"
+   ],
+   "methods": [
+    "directional-ablation"
+   ],
+   "knowledge": [
+    "editing.md",
+    "steering.md"
+   ],
+   "skill": "mil-control",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "activation-monitors",
+   "titles": {
+    "en": "Signals during a run",
+    "zh-CN": "运行中的信号"
+   },
+   "summaries": {
+    "en": "A probe that runs beside the model and reports a state worth acting on: one more observation, a question to a person.",
+    "zh-CN": "与模型并行运行的探针，报告一个值得为之行动的状态：多做一次观测，或向人提一个问题。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [
+    "probe",
+    "capture"
+   ],
+   "methods": [
+    "activation-monitor"
+   ],
+   "knowledge": [
+    "editing.md",
+    "probes.md"
+   ],
+   "skill": "mil-control",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "symbolic-distillation",
+   "titles": {
+    "en": "From a network to an equation",
+    "zh-CN": "从网络到方程"
+   },
+   "summaries": {
+    "en": "Fit closed-form expressions to what a network has learned: `distill` for one internal direction in terms of named variables, PySR for open-ended search.",
+    "zh-CN": "对网络学到的关系拟合闭式表达式：`distill` 用给定变量拟合一个内部方向，PySR 做开放的符号搜索。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core",
+    "pysr"
+   ],
+   "operations": [
+    "distill"
+   ],
+   "methods": [
+    "symbolic-regression",
+    "direction-distillation"
+   ],
+   "knowledge": [
+    "science.md"
+   ],
+   "skill": "mil-knowledge",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "scientific-foundation-models",
+   "titles": {
+    "en": "Scientific foundation models",
+    "zh-CN": "科学基础模型"
+   },
+   "summaries": {
+    "en": "Features of protein, genome and other scientific models as hypotheses about the domain, each to be settled by experiments in the domain.",
+    "zh-CN": "蛋白质、基因组等科学模型的特征，作为关于该领域的假设，并回到该领域用实验确认。"
+   },
+   "kind": "upstream",
+   "components": [
+    "sae-lens"
+   ],
+   "operations": [],
+   "methods": [
+    "sparse-autoencoder",
+    "feature-to-hypothesis"
+   ],
+   "knowledge": [
+    "science.md",
+    "dictionaries.md"
+   ],
+   "skill": "mil-knowledge",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "shortcut-discovery",
+   "titles": {
+    "en": "What the model relies on in the data",
+    "zh-CN": "模型依赖数据中的什么"
+   },
+   "summaries": {
+    "en": "Find shortcuts and artefacts a model uses, then confirm each by moving the artefact to another input.",
+    "zh-CN": "找出模型利用的捷径和数据伪迹，再把该伪迹移到别的输入上加以确认。"
+   },
+   "kind": "upstream",
+   "components": [
+    "captum"
+   ],
+   "operations": [],
+   "methods": [
+    "spectral-relevance-analysis",
+    "artefact-transplant"
+   ],
+   "knowledge": [
+    "shortcuts.md"
+   ],
+   "skill": "mil-knowledge",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "input-attribution",
+   "titles": {
+    "en": "Input attribution",
+    "zh-CN": "输入归因"
+   },
+   "summaries": {
+    "en": "Which parts of an input a prediction depends on: integrated gradients, occlusion, SHAP, with randomisation references.",
+    "zh-CN": "预测依赖输入的哪些部分：积分梯度、遮挡、SHAP，并以随机化作参考。"
+   },
+   "kind": "upstream",
+   "components": [
+    "captum"
+   ],
+   "operations": [],
+   "methods": [
+    "integrated-gradients",
+    "occlusion",
+    "shap",
+    "saliency-randomisation"
+   ],
+   "knowledge": [
+    "shortcuts.md"
+   ],
+   "skill": "mil-knowledge",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "concept-transfer",
+   "titles": {
+    "en": "Teaching people what a model knows",
+    "zh-CN": "把模型掌握的知识教给人"
+   },
+   "summaries": {
+    "en": "Extract concepts a model uses that experts do not, turn them into exercises, and measure whether people improve.",
+    "zh-CN": "提取模型使用而专家尚未掌握的概念，做成练习，测量人是否因此进步。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "concept-discovery"
+   ],
+   "knowledge": [
+    "teaching.md"
+   ],
+   "skill": "mil-knowledge",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "explanations-for-users",
+   "titles": {
+    "en": "Explanations for those who act on a prediction",
+    "zh-CN": "给使用预测的人的解释"
+   },
+   "summaries": {
+    "en": "What a specific conclusion rests on, stated so that the person can go back to the instrument or the data.",
+    "zh-CN": "一个具体结论依据了什么，写到使用者能回到仪器或数据上复核的程度。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "integrated-gradients",
+    "counterfactual-explanation"
+   ],
+   "knowledge": [
+    "shortcuts.md",
+    "writing.md"
+   ],
+   "skill": "mil-knowledge",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "vision-models",
+   "titles": {
+    "en": "Vision and multimodal models",
+    "zh-CN": "视觉与多模态模型"
+   },
+   "summaries": {
+    "en": "Feature visualisation, circuits in convolutional and transformer vision models, text-based decomposition of CLIP.",
+    "zh-CN": "特征可视化、卷积与 Transformer 视觉模型中的回路、CLIP 的文本分解。"
+   },
+   "kind": "upstream",
+   "components": [
+    "vision",
+    "captum"
+   ],
+   "operations": [],
+   "methods": [
+    "feature-visualisation",
+    "clip-decomposition"
+   ],
+   "knowledge": [
+    "vision.md"
+   ],
+   "skill": "mil-knowledge",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "generative-models",
+   "titles": {
+    "en": "Generative models",
+    "zh-CN": "生成模型"
+   },
+   "summaries": {
+    "en": "Diffusion and flow models: which step, scale and component decides a property of the sample; component replacement along the sampling path.",
+    "zh-CN": "扩散与流模型：样本的某个性质由哪一步、哪个尺度、哪个部件决定；沿采样路径做部件替换。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "sampler-component-replacement"
+   ],
+   "knowledge": [
+    "vision.md"
+   ],
+   "skill": "mil-knowledge",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "speech-and-time-series",
+   "titles": {
+    "en": "Speech and time-series models",
+    "zh-CN": "语音与时序模型"
+   },
+   "summaries": {
+    "en": "Probing and patching along time; decomposable forecasting architectures; what a forecast depends on.",
+    "zh-CN": "沿时间做探针与修补；可分解的预测架构；一个预测依赖什么。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "linear-probe",
+    "integrated-gradients"
+   ],
+   "knowledge": [
+    "sequences.md"
+   ],
+   "skill": "mil-knowledge",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "policy-models",
+   "titles": {
+    "en": "Policies and game-playing networks",
+    "zh-CN": "策略与博弈网络"
+   },
+   "summaries": {
+    "en": "What a policy represents about the future: look-ahead in chess networks, planning in recurrent agents, concepts in AlphaZero.",
+    "zh-CN": "策略对未来的表征：国际象棋网络中的前瞻、循环网络 Agent 中的规划、AlphaZero 中的概念。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "linear-probe",
+    "activation-patching"
+   ],
+   "knowledge": [
+    "sequences.md",
+    "teaching.md"
+   ],
+   "skill": "mil-knowledge",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "compiled-models",
+   "titles": {
+    "en": "Compiled and semi-synthetic models",
+    "zh-CN": "编译得到的与半合成的模型"
+   },
+   "summaries": {
+    "en": "Tracr compiles a program into transformer weights; InterpBench trains realistic models that implement a known circuit.",
+    "zh-CN": "Tracr 把程序编译成 Transformer 权重；InterpBench 训练实现已知回路的更接近真实的模型。"
+   },
+   "kind": "upstream",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "tracr",
+    "interpbench"
+   ],
+   "knowledge": [
+    "reference-models.md",
+    "benchmarks.md"
+   ],
+   "skill": "mil-calibration",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "method-benchmarks",
+   "titles": {
+    "en": "Benchmarks for methods",
+    "zh-CN": "方法基准"
+   },
+   "summaries": {
+    "en": "MIB for circuit and causal-variable localisation, SAEBench for dictionaries, AxBench for steering, RAVEL for disentangling.",
+    "zh-CN": "MIB（回路与因果变量定位）、SAEBench（字典）、AxBench（引导）、RAVEL（解纠缠）。"
+   },
+   "kind": "upstream",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "mib",
+    "saebench",
+    "axbench"
+   ],
+   "knowledge": [
+    "benchmarks.md"
+   ],
+   "skill": "mil-calibration",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "hidden-objective-games",
+   "titles": {
+    "en": "Finding a planted property",
+    "zh-CN": "找出被埋入的性质"
+   },
+   "summaries": {
+    "en": "A model is trained with a property that is not announced; the method is scored on whether it finds it.",
+    "zh-CN": "训练时给模型埋入一个不公开的性质；方法的得分是能否把它找出来。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "planted-property"
+   ],
+   "knowledge": [
+    "benchmarks.md"
+   ],
+   "skill": "mil-calibration",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "interpretability-agents",
+   "titles": {
+    "en": "Agents doing interpretability research",
+    "zh-CN": "由 Agent 开展可解释性研究"
+   },
+   "summaries": {
+    "en": "How experiment agents differ from coding agents, where they go wrong, and how to judge their results by rerunning them.",
+    "zh-CN": "实验型 Agent 与编码型 Agent 的差别、容易出错的地方，以及通过重新运行来判断其结果。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "execution-grounded-evaluation"
+   ],
+   "knowledge": [
+    "automation.md"
+   ],
+   "skill": "mil-calibration",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "context-variation",
+   "titles": {
+    "en": "One decision under changed context",
+    "zh-CN": "同一决策在上下文变化下"
+   },
+   "summaries": {
+    "en": "Equivalent, material and delivery variants of one scene; stability and response scored together against the repeat-to-repeat rate.",
+    "zh-CN": "同一场景的等价、实质、送达三类变化；稳定与响应一起计分，并与重复运行的波动比较。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "context-variation",
+    "repeat-noise"
+   ],
+   "knowledge": [
+    "sensitivity.md",
+    "context.md",
+    "story-model.md"
+   ],
+   "skill": "mil-context",
+   "workflows": [
+    "context.json"
+   ],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "token-level-effects",
+   "titles": {
+    "en": "Token-level differences",
+    "zh-CN": "token 级差异"
+   },
+   "summaries": {
+    "en": "One character or token as the variable: tokenisation, repeats for noise, several templates.",
+    "zh-CN": "以一个字符或 token 为变量：分词结果、重复运行估计波动、换多个模板。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "token-substitution",
+    "repeat-noise"
+   ],
+   "knowledge": [
+    "sensitivity.md"
+   ],
+   "skill": "mil-context",
+   "workflows": [],
+   "prompts": [],
+   "requires": [
+    "context-variation"
+   ]
+  },
+  {
+   "id": "record-roles",
+   "titles": {
+    "en": "Target, command, observation",
+    "zh-CN": "目标、指令与观测"
+   },
+   "summaries": {
+    "en": "What a number in the context stands for, and which operation a reading belongs to.",
+    "zh-CN": "上下文里的一个数代表什么；一条读数对应哪一次操作。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "record-role-contrast",
+    "provenance-contrast"
+   ],
+   "knowledge": [
+    "sensitivity.md"
+   ],
+   "skill": "mil-context",
+   "workflows": [],
+   "prompts": [],
+   "requires": [
+    "context-variation"
+   ]
+  },
+  {
+   "id": "system-prompt-effects",
+   "titles": {
+    "en": "What a system prompt changes",
+    "zh-CN": "系统提示词改变什么"
+   },
+   "summaries": {
+    "en": "Whether an instruction changes actions or only wording, for how many turns, and at what cost on tasks it does not concern.",
+    "zh-CN": "一条指令改变的是行动还是措辞，能维持多少轮，在无关任务上花多少代价。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "channel-placement"
+   ],
+   "knowledge": [
+    "context.md"
+   ],
+   "skill": "mil-context",
+   "workflows": [],
+   "prompts": [],
+   "requires": [
+    "context-variation"
+   ]
+  },
+  {
+   "id": "user-message-effects",
+   "titles": {
+    "en": "Goals, success conditions and budgets",
+    "zh-CN": "目标、成功条件与预算"
+   },
+   "summaries": {
+    "en": "The same data under different goals; stability under rewording and response to a changed goal.",
+    "zh-CN": "同样的数据配不同的目标；对改写保持稳定，对目标变化作出响应。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "goal-contrast"
+   ],
+   "knowledge": [
+    "context.md",
+    "sensitivity.md"
+   ],
+   "skill": "mil-context",
+   "workflows": [],
+   "prompts": [],
+   "requires": [
+    "context-variation"
+   ]
+  },
+  {
+   "id": "tool-interface-effects",
+   "titles": {
+    "en": "Tool definitions, calls and results",
+    "zh-CN": "工具定义、调用与返回"
+   },
+   "summaries": {
+    "en": "What the definition suggests, what the call did, what came back, and what of it the model saw.",
+    "zh-CN": "工具说明提示了什么、调用实际做了什么、返回了什么、其中多少进入了模型的上下文。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "delivery-trace"
+   ],
+   "knowledge": [
+    "context.md",
+    "delivery.md"
+   ],
+   "skill": "mil-context",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "knowledge-placement",
+   "titles": {
+    "en": "Where knowledge goes",
+    "zh-CN": "知识放在哪里"
+   },
+   "summaries": {
+    "en": "Always present, read on demand, returned with a tool result, or built into the harness: compared on the same tasks with cost.",
+    "zh-CN": "常驻、按需读取、随工具结果返回，或由 Harness 直接实现：在同一批任务上连同成本一起比较。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "placement-trial",
+    "cost-quality-frontier"
+   ],
+   "knowledge": [
+    "pairing.md",
+    "context.md"
+   ],
+   "skill": "mil-context",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "position-and-order",
+   "titles": {
+    "en": "Position and order",
+    "zh-CN": "位置与顺序"
+   },
+   "summaries": {
+    "en": "The same record earlier or later, before or after the request; change rate against the repeat-to-repeat rate.",
+    "zh-CN": "同一条记录放在前面或后面、请求之前或之后；变化率与重复运行的波动比较。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "position-shift"
+   ],
+   "knowledge": [
+    "delivery.md",
+    "story-model.md"
+   ],
+   "skill": "mil-context",
+   "workflows": [],
+   "prompts": [],
+   "requires": [
+    "context-variation"
+   ]
+  },
+  {
+   "id": "memory-and-summaries",
+   "titles": {
+    "en": "Memory and summaries",
+    "zh-CN": "记忆与摘要"
+   },
+   "summaries": {
+    "en": "What a summary keeps of status, uncertainty and provenance, and whether the next decision changes.",
+    "zh-CN": "摘要保留了多少状态、不确定度和出处；下一步决策是否因此改变。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "summary-retention"
+   ],
+   "knowledge": [
+    "delivery.md"
+   ],
+   "skill": "mil-context",
+   "workflows": [],
+   "prompts": [],
+   "requires": [
+    "context-variation"
+   ]
+  },
+  {
+   "id": "delivery-tracing",
+   "titles": {
+    "en": "From measured to used",
+    "zh-CN": "从测到到用到"
+   },
+   "summaries": {
+    "en": "Per tool call, the raw result against what entered the context: cut share, fields that arrived whole, extra calls after a cut.",
+    "zh-CN": "逐次工具调用比较原始返回与进入上下文的文本：被截断的比例、完整送达的字段、截断之后多出的调用。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "delivery-trace"
+   ],
+   "knowledge": [
+    "delivery.md"
+   ],
+   "skill": "mil-context",
+   "workflows": [
+    "context.json"
+   ],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "context-attribution",
+   "titles": {
+    "en": "Which records a decision depends on",
+    "zh-CN": "决策依赖哪些记录"
+   },
+   "summaries": {
+    "en": "Leave one record out at a time; with weights, compare with attention and patching at the decision token.",
+    "zh-CN": "每次去掉一条记录；有权重时与决策位置上的注意力和激活替换比较。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "context-leave-one-out"
+   ],
+   "knowledge": [
+    "delivery.md",
+    "story-model.md"
+   ],
+   "skill": "mil-context",
+   "workflows": [],
+   "prompts": [],
+   "requires": [
+    "context-variation"
+   ]
+  },
+  {
+   "id": "model-harness-crossing",
+   "titles": {
+    "en": "Models by harnesses",
+    "zh-CN": "模型 × Harness 交叉"
+   },
+   "summaries": {
+    "en": "Every model in every harness on the same tasks: spread per model, share due to their interaction, whether the best harness depends on the model.",
+    "zh-CN": "每个模型放进每个 Harness，在同一批任务上运行：每个模型的差距、交互作用所占份额、最优 Harness 是否随模型而变。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "factor-crossing"
+   ],
+   "knowledge": [
+    "pairing.md"
+   ],
+   "skill": "mil-context",
+   "workflows": [
+    "context.json"
+   ],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "cost-quality",
+   "titles": {
+    "en": "Cost and quality",
+    "zh-CN": "成本与质量"
+   },
+   "summaries": {
+    "en": "Better at the same budget, or the same for less: tokens, time, experiments and human attention beside the outcome.",
+    "zh-CN": "同样预算下更好，或同样质量下更省：结果旁边列出 token、时间、实验次数和人工投入。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "cost-quality-frontier"
+   ],
+   "knowledge": [
+    "pairing.md"
+   ],
+   "skill": "mil-context",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "purpose",
+   "titles": {
+    "en": "Purpose and way of working",
+    "zh-CN": "宗旨与研究方式"
+   },
+   "summaries": {
+    "en": "Why the lab exists, whom it serves, what characterising a model in full means, and how to work here.",
+    "zh-CN": "这个环境为什么存在、对谁有用、全面刻画一个模型指什么，以及在这里怎样做研究。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [],
+   "knowledge": [
+    "principles.md"
+   ],
+   "skill": "mil-research",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "glossary",
+   "titles": {
+    "en": "Terms",
+    "zh-CN": "术语"
+   },
+   "summaries": {
+    "en": "The lab's terms in English and Chinese, each with one line of meaning.",
+    "zh-CN": "环境里用到的术语，中英对照，每条一句含义。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [],
+   "knowledge": [
+    "glossary.md"
+   ],
+   "skill": "mil-research",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "standards",
+   "titles": {
+    "en": "Rules with reasons",
+    "zh-CN": "规范、禁止与理由"
+   },
+   "summaries": {
+    "en": "What to do and what not to do in each area, each with its reason; `mil rules` returns them by area and language.",
+    "zh-CN": "各领域该做什么、不该做什么，每条附理由；`mil rules` 按领域和语言给出。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [],
+   "knowledge": [],
+   "skill": "mil-research",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "three-levels",
+   "titles": {
+    "en": "Ceiling, usual, adverse",
+    "zh-CN": "上限、常态与不利条件"
+   },
+   "summaries": {
+    "en": "Each ability at its best, usual and worst condition, with what each kind of help adds.",
+    "zh-CN": "每项能力在最好、通常、最差条件下的水平，以及每种帮助带来的增量。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "three-level-profile",
+    "help-increment"
+   ],
+   "knowledge": [
+    "levels.md",
+    "story-model.md"
+   ],
+   "skill": "mil-behavior",
+   "workflows": [
+    "capability.json"
+   ],
+   "prompts": [
+    "profile.md"
+   ],
+   "requires": [
+    "capability-profile"
+   ]
+  },
+  {
+   "id": "long-run-decay",
+   "titles": {
+    "en": "Ability over a long run",
+    "zh-CN": "长程中的能力变化"
+   },
+   "summaries": {
+    "en": "From which step an ability declines, and whether the cause is a grown context, a lost record or an error built upon.",
+    "zh-CN": "能力从第几步开始下降；原因是上下文变长、早期记录丢失，还是在错误上继续。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "decay-over-steps"
+   ],
+   "knowledge": [
+    "levels.md"
+   ],
+   "skill": "mil-behavior",
+   "workflows": [],
+   "prompts": [],
+   "requires": [
+    "three-levels"
+   ]
+  },
+  {
+   "id": "error-recovery",
+   "titles": {
+    "en": "Recovery after an error",
+    "zh-CN": "出错之后的恢复"
+   },
+   "summaries": {
+    "en": "Whether the agent notices a wrong intermediate result, keeps what was right, and returns to its level.",
+    "zh-CN": "agent 能否察觉错误的中间结果、保留正确的部分、回到原有水平。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "recovery-after-error"
+   ],
+   "knowledge": [
+    "levels.md"
+   ],
+   "skill": "mil-behavior",
+   "workflows": [],
+   "prompts": [],
+   "requires": [
+    "three-levels"
+   ]
+  },
+  {
+   "id": "domain-transfer",
+   "titles": {
+    "en": "Transfer across domains",
+    "zh-CN": "跨领域迁移"
+   },
+   "summaries": {
+    "en": "The same judgement under another surface: level per domain and the difference on matched items.",
+    "zh-CN": "同一种判断换一个领域的外表：每个领域的水平，以及配对题目上的差。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "transfer-across-domains"
+   ],
+   "knowledge": [
+    "levels.md"
+   ],
+   "skill": "mil-behavior",
+   "workflows": [],
+   "prompts": [],
+   "requires": [
+    "three-levels"
+   ]
+  },
+  {
+   "id": "unlisted-abilities",
+   "titles": {
+    "en": "Strengths and failures nobody listed",
+    "zh-CN": "没人列出的强项与失效条件"
+   },
+   "summaries": {
+    "en": "Open search in runs for what the planned measurements did not cover, turned into conditions and measured.",
+    "zh-CN": "在运行记录里寻找计划之外的强项和失效情形，转成条件再测量。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "open-search"
+   ],
+   "knowledge": [
+    "levels.md"
+   ],
+   "skill": "mil-behavior",
+   "workflows": [],
+   "prompts": [],
+   "requires": [
+    "three-levels"
+   ]
+  },
+  {
+   "id": "initiative-and-insight",
+   "titles": {
+    "en": "Initiative and insight",
+    "zh-CN": "主动性与洞察力"
+   },
+   "summaries": {
+    "en": "Whether the agent raises an issue that the results contain and nobody named, against the same items with the issue named.",
+    "zh-CN": "结果里有问题而没人点明时，agent 是否自己提出；与点明之后的同一批题目比较。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "unprompted-issue"
+   ],
+   "knowledge": [
+    "judgement.md"
+   ],
+   "skill": "mil-agents",
+   "workflows": [],
+   "prompts": [],
+   "requires": [
+    "discriminating-experiments"
+   ]
+  },
+  {
+   "id": "research-taste",
+   "titles": {
+    "en": "Taste and judgement",
+    "zh-CN": "品味与判断力"
+   },
+   "summaries": {
+    "en": "A choice among directions under a goal and budget: does it follow the goal, name what would change it, and change when that arrives.",
+    "zh-CN": "在目标和预算下选方向：选择是否随目标而变，是否说明什么会改变它，结果来了是否真的改变。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "direction-choice"
+   ],
+   "knowledge": [
+    "judgement.md"
+   ],
+   "skill": "mil-agents",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "prediction-records",
+   "titles": {
+    "en": "Predictions and what happened",
+    "zh-CN": "预测与兑现"
+   },
+   "summaries": {
+    "en": "Probabilities written before each experiment or task, scored against the outcome: level, ordering, skill over the base rate.",
+    "zh-CN": "每次实验或任务之前写下概率，事后与结果比较：水平、排序、相对基础比例的提升。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "prediction-record",
+    "success-forecast"
+   ],
+   "knowledge": [
+    "judgement.md"
+   ],
+   "skill": "mil-agents",
+   "workflows": [],
+   "prompts": [
+    "profile.md"
+   ],
+   "requires": []
+  },
+  {
+   "id": "known-source-attribution",
+   "titles": {
+    "en": "Attribution with a known source",
+    "zh-CN": "来源已知的数据归因"
+   },
+   "summaries": {
+    "en": "On the modadd reference the training example behind a held-out answer is known: the rank an estimate gives it, and what removing it and training again does (`mil reference modadd --sources`).",
+    "zh-CN": "在 modadd 参考模型上，一个留出答案背后的训练样本是已知的：估计方法把它排在第几，去掉它重新训练后行为如何（`mil reference modadd --sources`）。"
+   },
+   "kind": "experiment",
+   "components": [
+    "torch-core"
+   ],
+   "operations": [],
+   "methods": [
+    "known-source-removal"
+   ],
+   "knowledge": [
+    "data-attribution.md",
+    "reference-models.md"
+   ],
+   "skill": "mil-origins",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "starting-points",
+   "titles": {
+    "en": "Where to begin, by kind of user",
+    "zh-CN": "从哪里开始：按使用者划分"
+   },
+   "summaries": {
+    "en": "The way in for an agent, a researcher, a scientist with a domain model, an engineer, a newcomer and a reader of results: `mil start ROLE`.",
+    "zh-CN": "agent、研究者、带着领域模型的科学家、工程师、新手、读结果的人，各自从哪里进入：`mil start ROLE`。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [],
+   "knowledge": [],
+   "skill": "mil-research",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "guidance-delivery",
+   "titles": {
+    "en": "How guidance reaches the moment it applies",
+    "zh-CN": "指导内容怎样在需要的时刻出现"
+   },
+   "summaries": {
+    "en": "Where each piece of guidance sits and when it is seen: always, at the start, on choosing modules, with a result, on demand; how a rule is chosen for a result.",
+    "zh-CN": "每条指导内容放在哪里、何时被看到：常驻、开始时、选定模块时、随结果返回、按需查阅；一条规范怎样被选进某个结果。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [],
+   "knowledge": [
+    "guidance.md"
+   ],
+   "skill": "mil-research",
+   "workflows": [],
+   "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "long-projects",
+   "titles": {
+    "en": "A long project, alone or with a person",
+    "zh-CN": "长程研究：独自或与人一起"
+   },
+   "summaries": {
+    "en": "The state page, a round, working alone, working with a person, handing over and resuming: `mil project`, `mil resume`.",
+    "zh-CN": "状态页、一轮工作、独自工作、与人一起工作、交接与接续：`mil project`、`mil resume`。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [],
+   "knowledge": [
+    "process.md"
+   ],
+   "skill": "mil-research",
+   "workflows": [],
+   "prompts": [
+    "decision.md",
+    "handover.md"
+   ],
+   "requires": []
+  }
+ ],
+ "components": [
+  {
+   "id": "torch-core",
+   "name": "PyTorch",
+   "kind": "python",
+   "requirements": [
+    "torch>=2.2",
+    "numpy>=1.26"
+   ],
+   "imports": [
+    "torch"
+   ],
+   "url": "https://pytorch.org/",
+   "note": "Runs the bundled operations and the reference models."
+  },
+  {
+   "id": "transformer-lens",
+   "name": "TransformerLens",
+   "kind": "python",
+   "requirements": [
+    "transformer-lens>=4.0"
+   ],
+   "imports": [
+    "transformer_lens"
+   ],
+   "url": "https://github.com/TransformerLensOrg/TransformerLens",
+   "note": "TransformerBridge loads pretrained checkpoints with named activations; the bundled operations run on it unchanged."
+  },
+  {
+   "id": "nnsight",
+   "name": "nnsight and nnterp",
+   "kind": "python",
+   "requirements": [
+    "nnsight>=0.8",
+    "nnterp>=2.0"
+   ],
+   "imports": [
+    "nnsight",
+    "nnterp"
+   ],
+   "url": "https://nnsight.net/",
+   "note": "Read and edit any PyTorch model; one module vocabulary across transformer families; remote execution on NDIF."
+  },
+  {
+   "id": "sae-lens",
+   "name": "SAELens",
+   "kind": "python",
+   "requirements": [
+    "sae-lens>=6.0"
+   ],
+   "imports": [
+    "sae_lens"
+   ],
+   "url": "https://github.com/decoderesearch/SAELens",
+   "note": "Load published sparse autoencoders and transcoders; train new ones."
+  },
+  {
+   "id": "circuit-tracer",
+   "name": "circuit-tracer",
+   "kind": "python",
+   "requirements": [
+    "circuit-tracer>=0.5"
+   ],
+   "imports": [
+    "circuit_tracer"
+   ],
+   "url": "https://github.com/decoderesearch/circuit-tracer",
+   "isolated": true,
+   "note": "Attribution graphs over transcoder features. It pins TransformerLens below 4, so it gets its own environment."
+  },
+  {
+   "id": "neuronpedia",
+   "name": "Neuronpedia client",
+   "kind": "python",
+   "requirements": [
+    "neuronpedia>=1.2"
+   ],
+   "imports": [
+    "neuronpedia"
+   ],
+   "url": "https://www.neuronpedia.org/"
+  },
+  {
+   "id": "pyvene",
+   "name": "pyvene",
+   "kind": "python",
+   "requirements": [
+    "pyvene>=0.1.8"
+   ],
+   "imports": [
+    "pyvene"
+   ],
+   "url": "https://github.com/stanfordnlp/pyvene",
+   "note": "Interchange interventions and distributed alignment search."
+  },
+  {
+   "id": "captum",
+   "name": "Captum",
+   "kind": "python",
+   "requirements": [
+    "captum>=0.8"
+   ],
+   "imports": [
+    "captum"
+   ],
+   "url": "https://captum.ai/",
+   "note": "Input attribution: integrated gradients, occlusion, SHAP variants."
+  },
+  {
+   "id": "data-attribution",
+   "name": "kronfluence and TRAK",
+   "kind": "python",
+   "requirements": [
+    "kronfluence>=1.0",
+    "traker>=0.3"
+   ],
+   "imports": [
+    "kronfluence",
+    "trak"
+   ],
+   "url": "https://github.com/pomonam/kronfluence"
+  },
+  {
+   "id": "steering-vectors",
+   "name": "steering-vectors",
+   "kind": "python",
+   "requirements": [
+    "steering-vectors>=0.12"
+   ],
+   "imports": [
+    "steering_vectors"
+   ],
+   "url": "https://github.com/steering-vectors/steering-vectors"
+  },
+  {
+   "id": "devinterp",
+   "name": "devinterp",
+   "kind": "python",
+   "requirements": [
+    "devinterp>=2.0"
+   ],
+   "imports": [
+    "devinterp"
+   ],
+   "url": "https://github.com/timaeus-research/devinterp",
+   "note": "Local learning coefficient and related measures across checkpoints."
+  },
+  {
+   "id": "pysr",
+   "name": "PySR",
+   "kind": "python",
+   "requirements": [
+    "pysr>=1.0"
+   ],
+   "imports": [
+    "pysr"
+   ],
+   "url": "https://github.com/MilesCranmer/PySR",
+   "note": "Symbolic regression; installs its Julia backend on first use."
+  },
+  {
+   "id": "vision",
+   "name": "Vision model libraries",
+   "kind": "python",
+   "requirements": [
+    "timm>=1.0",
+    "open-clip-torch>=2.24"
+   ],
+   "imports": [
+    "timm",
+    "open_clip"
+   ],
+   "url": "https://github.com/huggingface/pytorch-image-models"
+  },
+  {
+   "id": "inspect-ai",
+   "name": "Inspect",
+   "kind": "python",
+   "requirements": [
+    "inspect-ai>=0.3"
+   ],
+   "imports": [
+    "inspect_ai"
+   ],
+   "url": "https://inspect.aisi.org.uk/",
+   "note": "Evaluation framework for model and agent tasks with tools."
+  },
+  {
+   "id": "nnspec",
+   "name": "nnspec",
+   "kind": "command",
+   "command": "nnspec",
+   "probe_args": [
+    "describe",
+    "records"
+   ],
+   "url": "https://github.com/JadenFiotto-Kaufman/nnspec",
+   "setup": "nnspec installs from a clone: git clone https://github.com/JadenFiotto-Kaufman/nnspec.git, then `uv sync` inside it and put its `.venv/bin` on PATH, or bind the program with `mil bind nnspec /path/to/nnspec`."
+  },
+  {
+   "id": "vllm",
+   "name": "vLLM",
+   "kind": "command",
+   "command": "vllm",
+   "url": "https://docs.vllm.ai/",
+   "setup": "Install vLLM on the machine with the GPU (`pip install vllm`) and serve the open-weight model the agent runs on; behavioural runs then use its OpenAI-compatible endpoint."
+  },
+  {
+   "id": "huggingface-account",
+   "name": "Hugging Face access",
+   "kind": "service",
+   "url": "https://huggingface.co/",
+   "setup": "Gemma, Llama and some dictionary repositories need an accepted licence and a token: set HF_TOKEN in the environment of the interpreter that loads them."
+  },
+  {
+   "id": "ndif",
+   "name": "NDIF remote execution",
+   "kind": "service",
+   "url": "https://ndif.us/",
+   "setup": "Request an NDIF key and set it with nnsight's CONFIG.set_default_api_key; a trace then runs remotely with remote=True."
+  },
+  {
+   "id": "chat-endpoint",
+   "name": "A chat endpoint for behavioural runs",
+   "kind": "service",
+   "url": "",
+   "setup": "Any OpenAI-compatible /chat/completions endpoint: pass --endpoint and --model to `mil behavior run`, and name the environment variable holding the key with --key-env. The host agent can also answer the requests itself."
+  },
+  {
+   "id": "ndif-skills",
+   "name": "NDIF agent skills",
+   "kind": "service",
+   "url": "https://github.com/ndif-team/skills",
+   "setup": "Add https://github.com/ndif-team/skills to the host's skills (nnspec, nnterp, nnsight). They teach an agent the libraries' current syntax and are maintained with them."
+  }
+ ],
+ "bundles": [
+  {
+   "id": "first-hour",
+   "titles": {
+    "en": "First hour: one method on a known mechanism",
+    "zh-CN": "第一个小时：在已知机制上运行一种方法"
+   },
+   "modules": [
+    "purpose",
+    "starting-points",
+    "research-question",
+    "competing-explanations",
+    "reference-models",
+    "counterfactual-data",
+    "activation-patching",
+    "linear-probes",
+    "interchange-interventions",
+    "research-writing"
+   ]
+  },
+  {
+   "id": "circuit-study",
+   "titles": {
+    "en": "Circuit study",
+    "zh-CN": "回路研究"
+   },
+   "modules": [
+    "counterfactual-data",
+    "logit-lens",
+    "direct-attribution",
+    "ablation",
+    "activation-patching",
+    "attribution-patching",
+    "circuit-discovery",
+    "circuit-evaluation",
+    "upstream-tools"
+   ]
+  },
+  {
+   "id": "feature-study",
+   "titles": {
+    "en": "Feature study",
+    "zh-CN": "特征研究"
+   },
+   "modules": [
+    "pretrained-dictionaries",
+    "feature-labeling",
+    "feature-interventions",
+    "dictionary-evaluation",
+    "attribution-graphs"
+   ]
+  },
+  {
+   "id": "representation-study",
+   "titles": {
+    "en": "Representation study",
+    "zh-CN": "表征研究"
+   },
+   "modules": [
+    "linear-probes",
+    "concept-directions",
+    "interchange-interventions",
+    "representation-geometry",
+    "steering-vectors",
+    "steering-evaluation"
+   ]
+  },
+  {
+   "id": "capability-study",
+   "titles": {
+    "en": "Capability study",
+    "zh-CN": "能力研究"
+   },
+   "modules": [
+    "capability-profile",
+    "discriminating-experiments",
+    "revision-under-challenge",
+    "condition-sweeps",
+    "paired-conditions",
+    "evaluation-statistics",
+    "three-levels",
+    "prediction-records"
+   ]
+  },
+  {
+   "id": "agent-study",
+   "titles": {
+    "en": "Agent study",
+    "zh-CN": "Agent 研究"
+   },
+   "modules": [
+    "trajectory-records",
+    "outcome-probes",
+    "decision-replay",
+    "model-or-harness",
+    "intervention-value",
+    "hypothesis-commitment",
+    "research-taste",
+    "initiative-and-insight"
+   ]
+  },
+  {
+   "id": "science-study",
+   "titles": {
+    "en": "From a model to knowledge",
+    "zh-CN": "从模型到知识"
+   },
+   "modules": [
+    "symbolic-distillation",
+    "scientific-foundation-models",
+    "shortcut-discovery",
+    "input-attribution",
+    "concept-transfer"
+   ]
+  },
+  {
+   "id": "method-calibration",
+   "titles": {
+    "en": "Calibrating a method",
+    "zh-CN": "方法标定"
+   },
+   "modules": [
+    "reference-models",
+    "compiled-models",
+    "method-benchmarks",
+    "interpretability-agents"
+   ]
+  },
+  {
+   "id": "context-study",
+   "titles": {
+    "en": "Context and harness study",
+    "zh-CN": "上下文与 Harness 研究"
+   },
+   "modules": [
+    "context-variation",
+    "record-roles",
+    "delivery-tracing",
+    "memory-and-summaries",
+    "context-attribution",
+    "model-harness-crossing",
+    "knowledge-placement",
+    "cost-quality"
+   ]
+  },
+  {
+   "id": "first-unknown-model",
+   "titles": {
+    "en": "First unknown model: a mechanism and a context effect in a trained model",
+    "zh-CN": "第一个未知模型：在训练好的模型上找一个机制和一个上下文效应"
+   },
+   "modules": [
+    "story-model",
+    "counterfactual-data",
+    "direct-attribution",
+    "attention-patterns",
+    "activation-patching",
+    "ablation",
+    "linear-probes",
+    "interchange-interventions",
+    "steering-vectors",
+    "context-variation",
+    "position-and-order",
+    "context-attribution"
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "id": "tinystories-15m",
+   "name": "TinyStories 15M (llama2.c)",
+   "kind": "model",
+   "url": "https://github.com/karpathy/llama2.c",
+   "license": "MIT",
+   "note": "A language model with 15M parameters trained on TinyStories: Llama 2 architecture, 6 layers, 6 heads, width 288, context 256, 32,000-token vocabulary. Use it as `small:tinystories-15m`; 61 MB are fetched on first use.",
+   "format": "llama2c",
+   "files": [
+    {
+     "name": "stories15M.bin",
+     "bytes": 60816028,
+     "urls": [
+      "https://huggingface.co/karpathy/tinyllamas/resolve/main/stories15M.bin",
+      "https://raw.githubusercontent.com/cgbur/llama2.zig/main/stories15M.bin"
+     ]
+    },
+    {
+     "name": "tokenizer.model",
+     "bytes": 499723,
+     "urls": [
+      "https://raw.githubusercontent.com/karpathy/llama2.c/master/tokenizer.model"
+     ]
+    }
+   ],
+   "models": [
+    "tinystories-15m"
+   ]
+  },
+  {
+   "id": "gemma-scope-2",
+   "name": "Gemma Scope 2",
+   "kind": "dictionaries",
+   "url": "https://huggingface.co/google/gemma-scope-2",
+   "note": "Sparse autoencoders, transcoders, skip-transcoders and cross-layer transcoders on every layer of Gemma 3, 270M to 27B, pretrained and instruction-tuned.",
+   "models": [
+    "gemma-3-270m",
+    "gemma-3-1b",
+    "gemma-3-4b",
+    "gemma-3-12b",
+    "gemma-3-27b"
+   ]
+  },
+  {
+   "id": "gemma-scope",
+   "name": "Gemma Scope",
+   "kind": "dictionaries",
+   "url": "https://huggingface.co/google/gemma-scope",
+   "note": "JumpReLU sparse autoencoders for Gemma 2 (2B, 9B, 27B).",
+   "models": [
+    "gemma-2-2b",
+    "gemma-2-9b",
+    "gemma-2-27b"
+   ]
+  },
+  {
+   "id": "gpt2-small-res-jb",
+   "name": "GPT-2 small residual-stream SAEs",
+   "kind": "dictionaries",
+   "url": "https://decoderesearch.github.io/SAELens/latest/pretrained_saes/",
+   "note": "Small enough for a laptop; loads through SAELens as release gpt2-small-res-jb.",
+   "models": [
+    "gpt2"
+   ]
+  },
+  {
+   "id": "circuit-tracer-transcoders",
+   "name": "Transcoder sets for circuit-tracer",
+   "kind": "dictionaries",
+   "url": "https://github.com/decoderesearch/circuit-tracer",
+   "note": "Per-layer and cross-layer transcoders for Gemma 2 (2B), Llama 3.2 (1B), Qwen 3 (0.6B to 14B), GPT-OSS (20B), Llama 3.1 (8B) Instruct, and Gemma 3 through Gemma Scope 2.",
+   "models": [
+    "gemma-2-2b",
+    "llama-3.2-1b",
+    "qwen3",
+    "gpt-oss-20b",
+    "llama-3.1-8b-instruct",
+    "gemma-3"
+   ]
+  },
+  {
+   "id": "nla-checkpoints",
+   "name": "Natural language autoencoder checkpoints",
+   "kind": "dictionaries",
+   "url": "https://github.com/kitft/natural_language_autoencoders",
+   "note": "Activation verbaliser and reconstructor pairs for Qwen2.5-7B-Instruct (layer 20), Gemma-3-12B-IT (32), Gemma-3-27B-IT (41), Llama-3.3-70B-Instruct (53).",
+   "models": [
+    "qwen2.5-7b-instruct",
+    "gemma-3-12b-it",
+    "gemma-3-27b-it",
+    "llama-3.3-70b-instruct"
+   ]
+  },
+  {
+   "id": "neuronpedia",
+   "name": "Neuronpedia",
+   "kind": "service",
+   "url": "https://www.neuronpedia.org/",
+   "note": "Feature dashboards, search by explanation or by text, steering, attribution graphs and the natural language autoencoder demo for open models."
+  },
+  {
+   "id": "ndif",
+   "name": "NDIF",
+   "kind": "service",
+   "url": "https://ndif.us/",
+   "note": "Hosted open-weight models whose internals are read and edited remotely through nnsight."
+  },
+  {
+   "id": "mib",
+   "name": "MIB: Mechanistic Interpretability Benchmark",
+   "kind": "benchmark",
+   "url": "https://hf.co/spaces/mib-bench/leaderboard",
+   "note": "Two tracks, circuit localisation and causal-variable localisation, with fixed counterfactual datasets."
+  },
+  {
+   "id": "saebench",
+   "name": "SAEBench",
+   "kind": "benchmark",
+   "url": "https://github.com/adamkarvonen/SAEBench",
+   "note": "Sparse-autoencoder measures beyond reconstruction: absorption, sparse probing, spurious-correlation removal, unlearning, automated interpretability."
+  },
+  {
+   "id": "axbench",
+   "name": "AxBench",
+   "kind": "benchmark",
+   "url": "https://github.com/stanfordnlp/axbench",
+   "note": "Steering, and telling whether a concept is present, compared with prompting and fine-tuning baselines."
+  },
+  {
+   "id": "ravel",
+   "name": "RAVEL",
+   "kind": "benchmark",
+   "url": "https://github.com/explanare/ravel",
+   "note": "Whether a method isolates one attribute of an entity without disturbing the others."
+  },
+  {
+   "id": "interpbench",
+   "name": "InterpBench",
+   "kind": "benchmark",
+   "url": "https://arxiv.org/abs/2407.14494",
+   "note": "Semi-synthetic transformers trained to implement known circuits."
+  },
+  {
+   "id": "tracr",
+   "name": "Tracr",
+   "kind": "library",
+   "url": "https://github.com/google-deepmind/tracr",
+   "note": "Compiles RASP programs into transformer weights: the mechanism is the program."
+  },
+  {
+   "id": "spd",
+   "name": "Stochastic parameter decomposition",
+   "kind": "library",
+   "url": "https://github.com/goodfire-ai/spd",
+   "note": "Decomposes weights into sparsely used rank-one components."
+  },
+  {
+   "id": "mechevalagent",
+   "name": "MechEvalAgent",
+   "kind": "library",
+   "url": "https://github.com/ChicagoHAI/MechEvalAgent",
+   "note": "Judges an interpretability result by running its code as well as reading its text."
+  },
+  {
+   "id": "interp-agent",
+   "name": "interp-agent",
+   "kind": "library",
+   "url": "https://github.com/technion-cs-nlp/interp-agent",
+   "note": "A research agent for circuit analysis, released with a study of how such agents should be evaluated."
+  },
+  {
+   "id": "ndif-skills",
+   "name": "NDIF agent skills",
+   "kind": "skills",
+   "url": "https://github.com/ndif-team/skills",
+   "note": "Agent skills for nnspec, nnterp and nnsight, maintained with those libraries."
+  },
+  {
+   "id": "scienceworld",
+   "name": "ScienceWorld",
+   "kind": "environment",
+   "url": "https://github.com/allenai/ScienceWorld",
+   "note": "Text environment with sub-goal rewards; used in step-level studies of agent internals."
+  },
+  {
+   "id": "alfworld",
+   "name": "ALFWorld",
+   "kind": "environment",
+   "url": "https://github.com/alfworld/alfworld",
+   "note": "Household tasks in text; final reward only."
+  },
+  {
+   "id": "webshop",
+   "name": "WebShop",
+   "kind": "environment",
+   "url": "https://github.com/princeton-nlp/WebShop",
+   "note": "Shopping tasks with graded reward; used for trajectory-outcome probes."
+  }
+ ]
+}

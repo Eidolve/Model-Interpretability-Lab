@@ -1,0 +1,166 @@
+{
+  "title": "Which of two remaining names the story model chooses",
+  "question": "After `A, B and C went to the park. S gave the ball to` two names are left. Which one does L5H1 take, and does that depend on the word `and`?",
+  "model": "small:tinystories-15m",
+  "data": {
+    "file": "../data/three-people-rows.jsonl"
+  },
+  "tasks": [
+    {
+      "id": "behaviour",
+      "operation": "score",
+      "by": [
+        [
+          "joined",
+          "giver"
+        ]
+      ],
+      "note": "The score is the earlier of the two remaining names against the later one. The names stand at positions 1, 3 and 5."
+    },
+    {
+      "id": "looks-and-first",
+      "operation": "attention",
+      "heads": [
+        "L5H1",
+        "L4H4"
+      ],
+      "data": {
+        "where": {
+          "joined": "and",
+          "giver": "first"
+        }
+      }
+    },
+    {
+      "id": "looks-and-second",
+      "operation": "attention",
+      "heads": [
+        "L5H1",
+        "L4H4"
+      ],
+      "data": {
+        "where": {
+          "joined": "and",
+          "giver": "second"
+        }
+      }
+    },
+    {
+      "id": "looks-and-third",
+      "operation": "attention",
+      "heads": [
+        "L5H1",
+        "L4H4"
+      ],
+      "data": {
+        "where": {
+          "joined": "and",
+          "giver": "third"
+        }
+      }
+    },
+    {
+      "id": "looks-comma-first",
+      "operation": "attention",
+      "heads": [
+        "L5H1",
+        "L4H4"
+      ],
+      "data": {
+        "where": {
+          "joined": "comma",
+          "giver": "first"
+        }
+      }
+    },
+    {
+      "id": "looks-comma-second",
+      "operation": "attention",
+      "heads": [
+        "L5H1",
+        "L4H4"
+      ],
+      "data": {
+        "where": {
+          "joined": "comma",
+          "giver": "second"
+        }
+      }
+    },
+    {
+      "id": "looks-comma-third",
+      "operation": "attention",
+      "heads": [
+        "L5H1",
+        "L4H4"
+      ],
+      "data": {
+        "where": {
+          "joined": "comma",
+          "giver": "third"
+        }
+      }
+    },
+    {
+      "id": "route",
+      "operation": "patch",
+      "sites": [
+        "resid_pre",
+        "head"
+      ],
+      "data": {
+        "where": {
+          "joined": "and",
+          "giver": "second"
+        }
+      },
+      "note": "The counterfactual has a comma in place of `and` (position 4); the second person gave, so the remaining names stand at positions 1 and 5."
+    },
+    {
+      "id": "at-third-name",
+      "operation": "attention",
+      "query": 5,
+      "data": {
+        "where": {
+          "joined": "and",
+          "giver": "second"
+        }
+      },
+      "note": "Looking from the third name (position 5).",
+      "heads": [
+        "L0H2"
+      ]
+    },
+    {
+      "id": "at-giver-and",
+      "operation": "attention",
+      "heads": [
+        "L1H3",
+        "L1H2"
+      ],
+      "query": 11,
+      "data": {
+        "where": {
+          "joined": "and",
+          "giver": "second"
+        }
+      },
+      "note": "Looking from the giver's second mention (position 11); the giver's first mention is position 3."
+    },
+    {
+      "id": "at-giver-comma",
+      "operation": "attention",
+      "heads": [
+        "L1H3",
+        "L1H2"
+      ],
+      "query": 11,
+      "data": {
+        "where": {
+          "joined": "comma",
+          "giver": "second"
+        }
+      }
+    }
+  ]
+}

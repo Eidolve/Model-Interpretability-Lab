@@ -1,0 +1,20 @@
+{
+  "title": "A dictionary of a trained story model's activations, and its features put to an experiment",
+  "question": "What does a sparse dictionary fitted after layer 2 hold, and do the features that separate a girl's name from a boy's carry the choice between she and he?",
+  "model": "small:tinystories-15m",
+  "data": {"file": "../data/corpus-rows.jsonl"},
+  "tasks": [
+    {"id": "text", "operation": "score",
+     "note": "400 stories the model wrote itself (make_corpus.py). The score is the mean log-probability of each story's own tokens."},
+    {"id": "code", "operation": "dictionary", "at": "blocks.2.hook_resid_post", "dict_size": 1024, "k": 16, "steps": 3000},
+    {"id": "frequent", "operation": "features", "at": "blocks.2.hook_resid_post", "sae": {"task": "code"}, "top": 12, "examples": 4},
+    {"id": "pronoun", "operation": "score", "by": "woman", "data": {"file": "../data/pronoun-rows.jsonl"},
+     "note": "`Anna had a ball. Anna was happy because` -> she; the counterfactual has a boy's name, and the reverse."},
+    {"id": "who", "operation": "features", "at": "blocks.2.hook_resid_post", "sae": {"task": "code"}, "label": "woman", "top": 6, "examples": 4,
+     "data": {"file": "../data/pronoun-rows.jsonl"}},
+    {"id": "one", "operation": "clamp", "at": "blocks.2.hook_resid_post", "sae": {"task": "code"}, "feature": {"task": "who", "rank": 0},
+     "values": "counterfactual", "data": {"file": "../data/pronoun-rows.jsonl"}},
+    {"id": "six", "operation": "clamp", "at": "blocks.2.hook_resid_post", "sae": {"task": "code"}, "feature": {"task": "who", "count": 6},
+     "values": "counterfactual", "data": {"file": "../data/pronoun-rows.jsonl"}}
+  ]
+}

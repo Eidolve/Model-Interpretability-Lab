@@ -1,0 +1,18 @@
+{
+  "title": "How a small model adds modulo 53",
+  "question": "Which frequencies carry the computation, by which route do the operands reach the output position, and is the direction a probe reads the one the model uses?",
+  "model": "reference:modadd",
+  "data": {"n": 1024},
+  "tasks": [
+    {"id": "spectrum", "operation": "weights", "cyclic": 53},
+    {"id": "direct", "operation": "attribution"},
+    {"id": "route", "operation": "patch", "sites": ["resid_pre", "attn_out", "mlp_out", "head"],
+     "note": "The counterfactual changes the first operand (position 0); the answer is read at `=` (position 2)."},
+    {"id": "sum", "operation": "probe", "label": "sum_wave", "sites": ["blocks.0.hook_resid_post"],
+     "note": "The label is cos and sin of the sum at the key frequencies."},
+    {"id": "written", "operation": "interchange", "at": "blocks.0.hook_resid_post", "directions": {"task": "sum", "kind": "covariance"},
+     "note": "Directions along which the activations move with the label."},
+    {"id": "decoder", "operation": "interchange", "at": "blocks.0.hook_resid_post", "directions": {"task": "sum", "kind": "probe"},
+     "note": "Directions of the fitted regression probe."}
+  ]
+}

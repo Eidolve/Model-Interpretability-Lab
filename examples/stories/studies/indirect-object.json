@@ -1,0 +1,26 @@
+{
+  "title": "Indirect object in a trained story model",
+  "question": "After `Tom and Anna went to the park. Anna gave the ball to` the model continues with Tom. Where is that decided, and by which heads?",
+  "model": "small:tinystories-15m",
+  "data": {"file": "../data/indirect-object-rows.jsonl"},
+  "tasks": [
+    {"id": "behaviour", "operation": "score", "by": "giver"},
+    {"id": "layers", "operation": "lens"},
+    {"id": "direct", "operation": "attribution"},
+    {"id": "route", "operation": "patch", "sites": ["resid_pre", "head"],
+     "note": "The counterfactual names the other person as the giver (position 9); nothing else differs."},
+    {"id": "estimate", "operation": "attribution_patch", "sites": ["resid_pre", "head"]},
+    {"id": "without", "operation": "ablate", "targets": "heads"},
+    {"id": "together", "operation": "ablate", "targets": ["L5H1", "L4H4", "L1H2"], "joint": true, "random_sets": 20},
+    {"id": "looks-second", "operation": "attention", "heads": ["L5H1", "L4H4"], "data": {"where": {"giver": "second"}},
+     "note": "The giver is the second name (position 3), so the answer stands at position 1."},
+    {"id": "looks-first", "operation": "attention", "heads": ["L5H1", "L4H4"], "data": {"where": {"giver": "first"}},
+     "note": "The giver is the first name (position 1), so the answer stands at position 3."},
+    {"id": "at-giver", "operation": "attention", "heads": ["L1H2", "L0H5", "L1H3"], "query": 9, "data": {"where": {"giver": "second"}},
+     "note": "Looking from the giver's second mention (position 9); its first mention is position 3."},
+    {"id": "held", "operation": "attribution", "under": {"targets": ["L4H4"], "mode": "counterfactual"},
+     "note": "Direct contributions when L4H4 carries what it carries for the other giver."},
+    {"id": "looks-held", "operation": "attention", "heads": ["L5H1"], "data": {"where": {"giver": "second"}},
+     "under": {"targets": ["L4H4"], "mode": "counterfactual"}}
+  ]
+}

@@ -1,0 +1,2326 @@
+{
+ "note": "opened: the page was read or listed in a search while this list was compiled (2026-12-09). Identifiers of the other entries were entered from the editor's knowledge; `mil papers --arxiv` compares them with arXiv's own records.",
+ "papers": [
+  {
+   "id": "elhage2021framework",
+   "title": "A Mathematical Framework for Transformer Circuits",
+   "authors": "Elhage, Nanda, Olsson et al.",
+   "year": 2021,
+   "venue": "Transformer Circuits Thread",
+   "url": "https://transformer-circuits.pub/2021/framework/index.html",
+   "topics": [
+    "circuits",
+    "weights"
+   ],
+   "finding": "Attention-only transformers split into query-key and output-value circuits; heads compose through the residual stream; induction appears in two layers.",
+   "opened": false
+  },
+  {
+   "id": "olsson2022induction",
+   "title": "In-context Learning and Induction Heads",
+   "authors": "Olsson, Elhage, Nanda et al.",
+   "year": 2022,
+   "venue": "Transformer Circuits Thread",
+   "url": "https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html",
+   "topics": [
+    "circuits",
+    "training"
+   ],
+   "finding": "Induction heads form in a short window of training, and in small models that window is where in-context learning appears.",
+   "opened": false
+  },
+  {
+   "id": "wang2022ioi",
+   "title": "Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small",
+   "authors": "Wang, Variengien, Conmy, Shlegeris, Steinhardt",
+   "year": 2022,
+   "venue": "ICLR 2023",
+   "url": "https://arxiv.org/abs/2211.00593",
+   "topics": [
+    "circuits",
+    "interventions"
+   ],
+   "finding": "A circuit of 26 attention heads in seven classes, among them duplicate-token heads, S-inhibition heads and name movers; scored for faithfulness, completeness and minimality.",
+   "opened": true
+  },
+  {
+   "id": "conmy2023acdc",
+   "title": "Towards Automated Circuit Discovery for Mechanistic Interpretability",
+   "authors": "Conmy, Mavor-Parker, Lynch, Heimersheim, Garriga-Alonso",
+   "year": 2023,
+   "venue": "NeurIPS 2023",
+   "url": "https://arxiv.org/abs/2304.14997",
+   "topics": [
+    "circuits"
+   ],
+   "finding": "Prunes the computational graph edge by edge with activation patching and recovers known circuits.",
+   "opened": false
+  },
+  {
+   "id": "goldowsky2023path",
+   "title": "Localizing Model Behavior with Path Patching",
+   "authors": "Goldowsky-Dill, MacLeod, Sato, Arora",
+   "year": 2023,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2304.05969",
+   "topics": [
+    "interventions"
+   ],
+   "finding": "Patches a single path between components, so a hypothesis names connections and not only nodes.",
+   "opened": false
+  },
+  {
+   "id": "zhang2023patching",
+   "title": "Towards Best Practices of Activation Patching in Language Models: Metrics and Methods",
+   "authors": "Zhang, Nanda",
+   "year": 2023,
+   "venue": "ICLR 2024",
+   "url": "https://arxiv.org/abs/2309.16042",
+   "topics": [
+    "interventions"
+   ],
+   "finding": "The choice of counterfactual and of score changes which components appear important; counterfactual prompts and logit difference are the safer defaults.",
+   "opened": false
+  },
+  {
+   "id": "heimersheim2024patching",
+   "title": "How to use and interpret activation patching",
+   "authors": "Heimersheim, Nanda",
+   "year": 2024,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2404.15255",
+   "topics": [
+    "interventions"
+   ],
+   "finding": "What denoising and noising each establish (sufficiency against necessity) and how to read the results.",
+   "opened": false
+  },
+  {
+   "id": "nanda2023attribution",
+   "title": "Attribution Patching: Activation Patching At Industrial Scale",
+   "authors": "Nanda",
+   "year": 2023,
+   "venue": "blog",
+   "url": "https://www.neelnanda.io/mechanistic-interpretability/attribution-patching",
+   "topics": [
+    "interventions"
+   ],
+   "finding": "A first-order estimate of every patching result from one backward pass; unreliable where the score saturates.",
+   "opened": false
+  },
+  {
+   "id": "syed2023eap",
+   "title": "Attribution Patching Outperforms Automated Circuit Discovery",
+   "authors": "Syed, Rager, Conmy",
+   "year": 2023,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2310.10348",
+   "topics": [
+    "circuits"
+   ],
+   "finding": "Edge attribution patching finds circuits at a small fraction of the cost of edge-by-edge patching.",
+   "opened": false
+  },
+  {
+   "id": "hanna2024eapig",
+   "title": "Have Faith in Faithfulness: Going Beyond Circuit Overlap When Finding Model Mechanisms",
+   "authors": "Hanna, Pezzelle, Belinkov",
+   "year": 2024,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2403.17806",
+   "topics": [
+    "circuits"
+   ],
+   "finding": "Overlap with a known circuit does not ensure the found circuit reproduces the behaviour; integrated gradients along the patch improves this.",
+   "opened": false
+  },
+  {
+   "id": "kramar2024atp",
+   "title": "AtP*: An efficient and scalable method for localizing LLM behaviour to components",
+   "authors": "Kramár, Lieberum, Shah, Nanda",
+   "year": 2024,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2403.00745",
+   "topics": [
+    "interventions"
+   ],
+   "finding": "Names the cases where attribution patching misses components (saturated attention, cancellation) and corrects them.",
+   "opened": false
+  },
+  {
+   "id": "makelov2023illusion",
+   "title": "Is This the Subspace You Are Looking for? An Interpretability Illusion for Subspace Activation Patching",
+   "authors": "Makelov, Lange, Nanda",
+   "year": 2023,
+   "venue": "ICLR 2024",
+   "url": "https://arxiv.org/abs/2311.17030",
+   "topics": [
+    "interventions",
+    "probes"
+   ],
+   "finding": "Patching a learned subspace can change the output through a dormant pathway the model does not normally use.",
+   "opened": false
+  },
+  {
+   "id": "mcgrath2023hydra",
+   "title": "The Hydra Effect: Emergent Self-repair in Language Model Computations",
+   "authors": "McGrath, Rahtz, Kramár, Mikulik, Legg",
+   "year": 2023,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2307.15771",
+   "topics": [
+    "interventions"
+   ],
+   "finding": "Removing one layer's contribution makes later layers compensate, so single ablations understate importance.",
+   "opened": false
+  },
+  {
+   "id": "vig2020mediation",
+   "title": "Investigating Gender Bias in Language Models Using Causal Mediation Analysis",
+   "authors": "Vig, Gehrmann, Belinkov et al.",
+   "year": 2020,
+   "venue": "NeurIPS 2020",
+   "url": "https://arxiv.org/abs/2004.12265",
+   "topics": [
+    "interventions"
+   ],
+   "finding": "Brings causal mediation analysis to neural networks: direct and indirect effects of components.",
+   "opened": false
+  },
+  {
+   "id": "geiger2021abstraction",
+   "title": "Causal Abstractions of Neural Networks",
+   "authors": "Geiger, Lu, Icard, Potts",
+   "year": 2021,
+   "venue": "NeurIPS 2021",
+   "url": "https://arxiv.org/abs/2106.02997",
+   "topics": [
+    "interventions"
+   ],
+   "finding": "A network implements a high-level causal model when interchange interventions on aligned parts have the same effect in both.",
+   "opened": false
+  },
+  {
+   "id": "geiger2023das",
+   "title": "Finding Alignments Between Interpretable Causal Variables and Distributed Neural Representations",
+   "authors": "Geiger, Wu, Potts, Icard, Goodman",
+   "year": 2023,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2303.02536",
+   "topics": [
+    "interventions"
+   ],
+   "finding": "Distributed alignment search learns the rotation under which a causal variable occupies a subspace.",
+   "opened": false
+  },
+  {
+   "id": "marks2024sparse",
+   "title": "Sparse Feature Circuits: Discovering and Editing Interpretable Causal Graphs in Language Models",
+   "authors": "Marks, Rager, Michaud, Belinkov, Bau, Mueller",
+   "year": 2024,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2403.19647",
+   "topics": [
+    "circuits",
+    "dictionaries"
+   ],
+   "finding": "Circuits whose nodes are dictionary features; removing features a classifier should not use improves its generalisation.",
+   "opened": false
+  },
+  {
+   "id": "dunefsky2024transcoders",
+   "title": "Transcoders Find Interpretable LLM Feature Circuits",
+   "authors": "Dunefsky, Chlenski, Nanda",
+   "year": 2024,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2406.11944",
+   "topics": [
+    "circuits",
+    "dictionaries"
+   ],
+   "finding": "A transcoder replaces an MLP by a sparse layer, which makes feature-to-feature effects input-independent.",
+   "opened": false
+  },
+  {
+   "id": "ameisen2025tracing",
+   "title": "Circuit Tracing: Revealing Computational Graphs in Language Models",
+   "authors": "Ameisen, Lindsey, Pearce et al.",
+   "year": 2025,
+   "venue": "Transformer Circuits Thread",
+   "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+   "topics": [
+    "circuits",
+    "dictionaries"
+   ],
+   "finding": "Attribution graphs over cross-layer transcoder features trace one prompt's computation; error nodes carry what the replacement misses.",
+   "opened": true
+  },
+  {
+   "id": "lindsey2025biology",
+   "title": "On the Biology of a Large Language Model",
+   "authors": "Lindsey, Gurnee, Ameisen et al.",
+   "year": 2025,
+   "venue": "Transformer Circuits Thread",
+   "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
+   "topics": [
+    "circuits"
+   ],
+   "finding": "Case studies in Claude 3.5 Haiku: multi-step reasoning, planning a rhyme ahead, shared multilingual features, arithmetic, refusals.",
+   "opened": true
+  },
+  {
+   "id": "hanna2025circuittracer",
+   "title": "circuit-tracer: A New Library for Finding Feature Circuits",
+   "authors": "Hanna, Piotrowski, Lindsey, Ameisen",
+   "year": 2025,
+   "venue": "BlackboxNLP 2025",
+   "url": "https://www.anthropic.com/research/open-source-circuit-tracing",
+   "topics": [
+    "circuits",
+    "tools"
+   ],
+   "finding": "Open library for attribution graphs on open-weight models with annotation and feature interventions.",
+   "opened": true
+  },
+  {
+   "id": "kamath2025attention",
+   "title": "Tracing Attention Computation Through Feature Interactions",
+   "authors": "Kamath, Ameisen et al.",
+   "year": 2025,
+   "venue": "Transformer Circuits Thread",
+   "url": "https://transformer-circuits.pub/2025/attention-qk/index.html",
+   "topics": [
+    "circuits"
+   ],
+   "finding": "Explains why a head attends where it does through interactions between query-side and key-side features.",
+   "opened": true
+  },
+  {
+   "id": "olah2020zoom",
+   "title": "Zoom In: An Introduction to Circuits",
+   "authors": "Olah, Cammarata, Schubert, Goh, Petrov, Carter",
+   "year": 2020,
+   "venue": "Distill",
+   "url": "https://distill.pub/2020/circuits/zoom-in/",
+   "topics": [
+    "circuits",
+    "vision"
+   ],
+   "finding": "Features, circuits and universality as the three claims of the circuits programme, argued on vision models.",
+   "opened": false
+  },
+  {
+   "id": "sharkey2025open",
+   "title": "Open Problems in Mechanistic Interpretability",
+   "authors": "Sharkey, Chughtai, Batson et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2501.16496",
+   "topics": [
+    "overview"
+   ],
+   "finding": "A survey of what remains unsolved in decomposition, description and validation, and in applications.",
+   "opened": false
+  },
+  {
+   "id": "bereska2024review",
+   "title": "Mechanistic Interpretability for AI Safety - A Review",
+   "authors": "Bereska, Gavves",
+   "year": 2024,
+   "venue": "TMLR",
+   "url": "https://arxiv.org/abs/2404.14082",
+   "topics": [
+    "overview"
+   ],
+   "finding": "Concepts, methods and safety relevance of the field up to 2024.",
+   "opened": false
+  },
+  {
+   "id": "survey2026state",
+   "title": "Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety",
+   "authors": "",
+   "year": 2026,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2611.08438",
+   "topics": [
+    "overview"
+   ],
+   "finding": "A 2026 survey that proposes joint evaluation along attribution faithfulness, completeness, stability, causal validity and human interpretability.",
+   "opened": true
+  },
+  {
+   "id": "anthropic2026priorities",
+   "title": "Interpretability team priorities update",
+   "authors": "Anthropic Interpretability team",
+   "year": 2026,
+   "venue": "Transformer Circuits Thread",
+   "url": "https://transformer-circuits.pub/2026/priorities-update/index.html",
+   "topics": [
+    "overview"
+   ],
+   "finding": "Research directed at monitoring unverbalised misalignment and root-causing unwanted behaviour, beside basic science of cognition and generalisation.",
+   "opened": true
+  },
+  {
+   "id": "nanda2023grokking",
+   "title": "Progress measures for grokking via mechanistic interpretability",
+   "authors": "Nanda, Chan, Lieberum, Smith, Steinhardt",
+   "year": 2023,
+   "venue": "ICLR 2023",
+   "url": "https://arxiv.org/abs/2301.05217",
+   "topics": [
+    "weights",
+    "training"
+   ],
+   "finding": "Modular addition is computed with a few Fourier frequencies; training passes through memorisation, circuit formation and clean-up.",
+   "opened": false
+  },
+  {
+   "id": "power2022grokking",
+   "title": "Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets",
+   "authors": "Power, Burda, Edwards, Babuschkin, Misra",
+   "year": 2022,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2201.02177",
+   "topics": [
+    "training"
+   ],
+   "finding": "Held-out accuracy can jump long after the training set is fitted.",
+   "opened": false
+  },
+  {
+   "id": "elhage2022superposition",
+   "title": "Toy Models of Superposition",
+   "authors": "Elhage, Hume, Olsson et al.",
+   "year": 2022,
+   "venue": "Transformer Circuits Thread",
+   "url": "https://arxiv.org/abs/2209.10652",
+   "topics": [
+    "dictionaries",
+    "training"
+   ],
+   "finding": "Sparse features are stored in more directions than there are dimensions, with geometry set by sparsity and importance.",
+   "opened": false
+  },
+  {
+   "id": "braun2025apd",
+   "title": "Interpretability in Parameter Space: Minimizing Mechanistic Description Length with Attribution-based Parameter Decomposition",
+   "authors": "Braun, Bushnaq, Heimersheim, Mendel, Sharkey",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2501.14926",
+   "topics": [
+    "weights"
+   ],
+   "finding": "Decomposes parameters into components of which few are needed on any one input.",
+   "opened": false
+  },
+  {
+   "id": "bushnaq2025spd",
+   "title": "Stochastic Parameter Decomposition",
+   "authors": "Bushnaq, Braun, Sharkey",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2506.20790",
+   "topics": [
+    "weights"
+   ],
+   "finding": "A more scalable and less hyperparameter-sensitive parameter decomposition into rank-one subcomponents.",
+   "opened": true
+  },
+  {
+   "id": "christensen2025spd",
+   "title": "Decomposition of Small Transformer Models",
+   "authors": "Christensen, Riggs Smith",
+   "year": 2025,
+   "venue": "NeurIPS 2025 Mechanistic Interpretability Workshop",
+   "url": "https://arxiv.org/abs/2511.08854",
+   "topics": [
+    "weights"
+   ],
+   "finding": "Extends stochastic parameter decomposition to transformers: a toy induction model and GPT-2 small.",
+   "opened": true
+  },
+  {
+   "id": "hoogland2024developmental",
+   "title": "The Developmental Landscape of In-Context Learning",
+   "authors": "Hoogland, Wang, Farrugia-Roberts, Carroll, Wei, Murfet",
+   "year": 2024,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2402.02364",
+   "topics": [
+    "training"
+   ],
+   "finding": "Training passes through discrete stages visible in the local learning coefficient.",
+   "opened": false
+  },
+  {
+   "id": "lau2023llc",
+   "title": "The Local Learning Coefficient: A Singularity-Aware Complexity Measure",
+   "authors": "Lau, Furman, Wang, Murfet, Wei",
+   "year": 2023,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2308.12108",
+   "topics": [
+    "training"
+   ],
+   "finding": "A scalable estimator of local model complexity from singular learning theory.",
+   "opened": false
+  },
+  {
+   "id": "lindsey2024crosscoders",
+   "title": "Sparse Crosscoders for Cross-Layer Features and Model Diffing",
+   "authors": "Lindsey, Templeton, Marcus, Conerly, Batson, Olah",
+   "year": 2024,
+   "venue": "Transformer Circuits Thread",
+   "url": "https://transformer-circuits.pub/2024/crosscoders/index.html",
+   "topics": [
+    "dictionaries",
+    "diffing"
+   ],
+   "finding": "One dictionary read from and written to several layers or several models, which separates shared from model-specific features.",
+   "opened": false
+  },
+  {
+   "id": "anthropic2025crosscoderdiff",
+   "title": "Insights on Crosscoder Model Diffing",
+   "authors": "Anthropic Interpretability team",
+   "year": 2025,
+   "venue": "Transformer Circuits Thread",
+   "url": "https://transformer-circuits.pub/2025/crosscoder-diffing-update/index.html",
+   "topics": [
+    "diffing"
+   ],
+   "finding": "A preliminary note on using crosscoders to compare two models.",
+   "opened": true
+  },
+  {
+   "id": "minder2025crosscoders",
+   "title": "Robustly identifying concepts introduced during chat fine-tuning using crosscoders",
+   "authors": "Minder, Dumas, Juang, Chughtai, Nanda",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2504.02922",
+   "topics": [
+    "diffing"
+   ],
+   "finding": "Standard crosscoders mislabel shared features as model-specific; a corrected procedure finds the concepts chat tuning adds.",
+   "opened": false
+  },
+  {
+   "id": "betley2025emergent",
+   "title": "Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs",
+   "authors": "Betley, Tan, Warncke et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2502.17424",
+   "topics": [
+    "diffing",
+    "dispositions"
+   ],
+   "finding": "Fine-tuning on one narrow task changed behaviour far outside it.",
+   "opened": false
+  },
+  {
+   "id": "wang2025personafeatures",
+   "title": "Persona Features Control Emergent Misalignment",
+   "authors": "Wang, Dupré la Tour, Watkins et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2506.19823",
+   "topics": [
+    "diffing",
+    "dispositions"
+   ],
+   "finding": "Model diffing with sparse autoencoders finds persona features that mediate the broad change after narrow fine-tuning.",
+   "opened": false
+  },
+  {
+   "id": "alain2016probes",
+   "title": "Understanding intermediate layers using linear classifier probes",
+   "authors": "Alain, Bengio",
+   "year": 2016,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/1610.01644",
+   "topics": [
+    "probes"
+   ],
+   "finding": "Linear classifiers on intermediate layers as a measurement of what each layer makes available.",
+   "opened": false
+  },
+  {
+   "id": "hewitt2019control",
+   "title": "Designing and Interpreting Probes with Control Tasks",
+   "authors": "Hewitt, Liang",
+   "year": 2019,
+   "venue": "EMNLP 2019",
+   "url": "https://arxiv.org/abs/1909.03368",
+   "topics": [
+    "probes"
+   ],
+   "finding": "A probe is selective when it does well on the real task and poorly on a task that only requires memorising word types.",
+   "opened": true
+  },
+  {
+   "id": "belinkov2022probing",
+   "title": "Probing Classifiers: Promises, Shortcomings, and Advances",
+   "authors": "Belinkov",
+   "year": 2022,
+   "venue": "Computational Linguistics",
+   "url": "https://arxiv.org/abs/2102.12452",
+   "topics": [
+    "probes"
+   ],
+   "finding": "What a probe's accuracy does and does not say about the model it is fitted on.",
+   "opened": true
+  },
+  {
+   "id": "belrose2023tuned",
+   "title": "Eliciting Latent Predictions from Transformers with the Tuned Lens",
+   "authors": "Belrose, Furman, Smith et al.",
+   "year": 2023,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2303.08112",
+   "topics": [
+    "readout"
+   ],
+   "finding": "A learned affine map per layer gives a more faithful early readout than the raw logit lens.",
+   "opened": false
+  },
+  {
+   "id": "burns2022ccs",
+   "title": "Discovering Latent Knowledge in Language Models Without Supervision",
+   "authors": "Burns, Ye, Klein, Steinhardt",
+   "year": 2022,
+   "venue": "ICLR 2023",
+   "url": "https://arxiv.org/abs/2212.03827",
+   "topics": [
+    "probes"
+   ],
+   "finding": "Finds a direction separating true from false statements from consistency alone, without labels.",
+   "opened": false
+  },
+  {
+   "id": "marks2023truth",
+   "title": "The Geometry of Truth: Emergent Linear Structure in Large Language Model Representations of True/False Datasets",
+   "authors": "Marks, Tegmark",
+   "year": 2023,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2310.06824",
+   "topics": [
+    "probes",
+    "geometry"
+   ],
+   "finding": "Truth of simple statements is linearly represented, and difference-of-means directions are more causally relevant than logistic-probe directions.",
+   "opened": false
+  },
+  {
+   "id": "park2023linear",
+   "title": "The Linear Representation Hypothesis and the Geometry of Large Language Models",
+   "authors": "Park, Choe, Veitch",
+   "year": 2023,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2311.03658",
+   "topics": [
+    "geometry"
+   ],
+   "finding": "Formalises linear representation and the inner product under which concept directions behave as expected.",
+   "opened": false
+  },
+  {
+   "id": "engels2024nonlinear",
+   "title": "Not All Language Model Features Are One-Dimensionally Linear",
+   "authors": "Engels, Michaud, Liao, Gurnee, Tegmark",
+   "year": 2024,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2405.14860",
+   "topics": [
+    "geometry"
+   ],
+   "finding": "Days of the week and months lie on circles that the model uses for modular arithmetic.",
+   "opened": false
+  },
+  {
+   "id": "li2022othello",
+   "title": "Emergent World Representations: Exploring a Sequence Model Trained on a Synthetic Task",
+   "authors": "Li, Hopkins, Bau, Viégas, Pfister, Wattenberg",
+   "year": 2022,
+   "venue": "ICLR 2023",
+   "url": "https://arxiv.org/abs/2210.13382",
+   "topics": [
+    "probes",
+    "geometry"
+   ],
+   "finding": "A model trained only on move sequences carries a board state that interventions can edit.",
+   "opened": false
+  },
+  {
+   "id": "nanda2023othello",
+   "title": "Emergent Linear Representations in World Models of Self-Supervised Sequence Models",
+   "authors": "Nanda, Lee, Wattenberg",
+   "year": 2023,
+   "venue": "BlackboxNLP 2023",
+   "url": "https://arxiv.org/abs/2309.00941",
+   "topics": [
+    "probes"
+   ],
+   "finding": "The board state is linear once it is expressed as mine against theirs, not black against white.",
+   "opened": false
+  },
+  {
+   "id": "gurnee2023spacetime",
+   "title": "Language Models Represent Space and Time",
+   "authors": "Gurnee, Tegmark",
+   "year": 2023,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2310.02207",
+   "topics": [
+    "probes"
+   ],
+   "finding": "Linear probes recover coordinates and dates of named entities.",
+   "opened": false
+  },
+  {
+   "id": "shai2024belief",
+   "title": "Transformers represent belief state geometry in their residual stream",
+   "authors": "Shai, Marzen, Teixeira, Oldenziel, Riechers",
+   "year": 2024,
+   "venue": "NeurIPS 2024",
+   "url": "https://arxiv.org/abs/2405.15943",
+   "topics": [
+    "geometry"
+   ],
+   "finding": "Models trained on hidden Markov processes carry the Bayesian belief state, including its fractal structure, linearly.",
+   "opened": false
+  },
+  {
+   "id": "gurnee2025manifolds",
+   "title": "When Models Manipulate Manifolds: The Geometry of a Counting Task",
+   "authors": "Gurnee, Ameisen, Kauvar et al.",
+   "year": 2025,
+   "venue": "Transformer Circuits Thread",
+   "url": "https://transformer-circuits.pub/2025/linebreaks/index.html",
+   "topics": [
+    "geometry",
+    "circuits"
+   ],
+   "finding": "Character counts are held on a curved manifold that attention heads rotate to compare against line width.",
+   "opened": true
+  },
+  {
+   "id": "hendel2023task",
+   "title": "In-Context Learning Creates Task Vectors",
+   "authors": "Hendel, Geva, Globerson",
+   "year": 2023,
+   "venue": "EMNLP Findings 2023",
+   "url": "https://arxiv.org/abs/2310.15916",
+   "topics": [
+    "directions"
+   ],
+   "finding": "A few demonstrations are compressed into one vector that can be patched in to make the model perform the task.",
+   "opened": false
+  },
+  {
+   "id": "todd2023function",
+   "title": "Function Vectors in Large Language Models",
+   "authors": "Todd, Li, Sen Sharma, Mueller, Wallace, Bau",
+   "year": 2023,
+   "venue": "ICLR 2024",
+   "url": "https://arxiv.org/abs/2310.15213",
+   "topics": [
+    "directions"
+   ],
+   "finding": "A small set of heads carries a vector that triggers an input-output function in new contexts.",
+   "opened": false
+  },
+  {
+   "id": "bricken2023monosemanticity",
+   "title": "Towards Monosemanticity: Decomposing Language Models With Dictionary Learning",
+   "authors": "Bricken, Templeton, Batson et al.",
+   "year": 2023,
+   "venue": "Transformer Circuits Thread",
+   "url": "https://transformer-circuits.pub/2023/monosemantic-features/index.html",
+   "topics": [
+    "dictionaries"
+   ],
+   "finding": "A sparse autoencoder on a one-layer model yields features far more interpretable than neurons.",
+   "opened": false
+  },
+  {
+   "id": "cunningham2023sae",
+   "title": "Sparse Autoencoders Find Highly Interpretable Features in Language Models",
+   "authors": "Cunningham, Ewart, Riggs, Huben, Sharkey",
+   "year": 2023,
+   "venue": "ICLR 2024",
+   "url": "https://arxiv.org/abs/2309.08600",
+   "topics": [
+    "dictionaries"
+   ],
+   "finding": "Sparse autoencoder features localise a known circuit's variables more finely than neurons or principal components.",
+   "opened": false
+  },
+  {
+   "id": "templeton2024scaling",
+   "title": "Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet",
+   "authors": "Templeton, Conerly, Marcus et al.",
+   "year": 2024,
+   "venue": "Transformer Circuits Thread",
+   "url": "https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html",
+   "topics": [
+    "dictionaries",
+    "steering"
+   ],
+   "finding": "Dictionaries of millions of features on a production model, with features that steer behaviour when clamped.",
+   "opened": false
+  },
+  {
+   "id": "gao2024scaling",
+   "title": "Scaling and evaluating sparse autoencoders",
+   "authors": "Gao, Dupré la Tour, Tillman et al.",
+   "year": 2024,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2406.04093",
+   "topics": [
+    "dictionaries"
+   ],
+   "finding": "TopK activation fixes sparsity directly and removes the shrinkage of an L1 penalty.",
+   "opened": false
+  },
+  {
+   "id": "rajamanoharan2024jumprelu",
+   "title": "Jumping Ahead: Improving Reconstruction Fidelity with JumpReLU Sparse Autoencoders",
+   "authors": "Rajamanoharan, Lieberum, Sonnerat et al.",
+   "year": 2024,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2407.14435",
+   "topics": [
+    "dictionaries"
+   ],
+   "finding": "A learned threshold per feature improves the trade between reconstruction and sparsity.",
+   "opened": false
+  },
+  {
+   "id": "lieberum2024gemmascope",
+   "title": "Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2",
+   "authors": "Lieberum, Rajamanoharan, Conmy et al.",
+   "year": 2024,
+   "venue": "BlackboxNLP 2024",
+   "url": "https://arxiv.org/abs/2408.05147",
+   "topics": [
+    "dictionaries",
+    "tools"
+   ],
+   "finding": "Sparse autoencoders for every layer and sublayer of Gemma 2.",
+   "opened": false
+  },
+  {
+   "id": "gdm2025gemmascope2",
+   "title": "Gemma Scope 2",
+   "authors": "Google DeepMind Language Model Interpretability Team",
+   "year": 2025,
+   "venue": "blog",
+   "url": "https://deepmind.google/blog/gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior",
+   "topics": [
+    "dictionaries",
+    "tools"
+   ],
+   "finding": "Sparse autoencoders and transcoders, including skip and cross-layer transcoders, for every Gemma 3 size from 270M to 27B.",
+   "opened": true
+  },
+  {
+   "id": "bussmann2025matryoshka",
+   "title": "Learning Multi-Level Features with Matryoshka Sparse Autoencoders",
+   "authors": "Bussmann, Nabeshima, Karvonen, Nanda",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2503.17547",
+   "topics": [
+    "dictionaries"
+   ],
+   "finding": "Nested dictionaries of increasing size reduce the splitting and absorption of general features.",
+   "opened": false
+  },
+  {
+   "id": "chanin2024absorption",
+   "title": "A is for Absorption: Studying Feature Splitting and Absorption in Sparse Autoencoders",
+   "authors": "Chanin, Wilken-Smith, Dulka, Bhatnagar, Bloom",
+   "year": 2024,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2409.14507",
+   "topics": [
+    "dictionaries"
+   ],
+   "finding": "A general feature can stop firing where a more specific one covers the case, so its recall is silently incomplete.",
+   "opened": false
+  },
+  {
+   "id": "paulo2025seeds",
+   "title": "Sparse Autoencoders Trained on the Same Data Learn Different Features",
+   "authors": "Paulo, Belrose",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2501.16615",
+   "topics": [
+    "dictionaries"
+   ],
+   "finding": "Dictionaries from different random seeds share only part of their features.",
+   "opened": false
+  },
+  {
+   "id": "kantamneni2025probing",
+   "title": "Are Sparse Autoencoders Useful? A Case Study in Sparse Probing",
+   "authors": "Kantamneni, Engels, Rajamanoharan, Tegmark, Nanda",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2502.16681",
+   "topics": [
+    "dictionaries",
+    "probes"
+   ],
+   "finding": "Probes on dictionary features did not beat well-tuned probes on raw activations across difficult regimes.",
+   "opened": false
+  },
+  {
+   "id": "engels2024dark",
+   "title": "Decomposing The Dark Matter of Sparse Autoencoders",
+   "authors": "Engels, Riggs, Tegmark",
+   "year": 2024,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2410.14670",
+   "topics": [
+    "dictionaries"
+   ],
+   "finding": "Much of a dictionary's reconstruction error is linearly predictable from the input, and part of it is not.",
+   "opened": false
+  },
+  {
+   "id": "karvonen2025saebench",
+   "title": "SAEBench: A Comprehensive Benchmark for Sparse Autoencoders in Language Model Interpretability",
+   "authors": "Karvonen, Rager, Lin et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2503.09532",
+   "topics": [
+    "dictionaries",
+    "benchmarks"
+   ],
+   "finding": "Reconstruction-based measures do not predict usefulness on downstream measures.",
+   "opened": false
+  },
+  {
+   "id": "neurips2026concept",
+   "title": "Concept-Based Mechanistic Interpretability Needs a Concrete Evaluation Paradigm",
+   "authors": "",
+   "year": 2026,
+   "venue": "NeurIPS 2026 (position)",
+   "url": "https://neurips.cc/virtual/2026/poster/140034",
+   "topics": [
+    "dictionaries",
+    "benchmarks"
+   ],
+   "finding": "Argues that the present measures for sparse dictionary learning admit failures they cannot see, and proposes principles for a new paradigm.",
+   "opened": true
+  },
+  {
+   "id": "bills2023neurons",
+   "title": "Language models can explain neurons in language models",
+   "authors": "Bills, Cammarata, Mossing et al.",
+   "year": 2023,
+   "venue": "OpenAI",
+   "url": "https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html",
+   "topics": [
+    "dictionaries",
+    "automation"
+   ],
+   "finding": "A model writes an explanation of a neuron and a second model predicts activations from it; the match scores the explanation.",
+   "opened": false
+  },
+  {
+   "id": "paulo2024autointerp",
+   "title": "Automatically Interpreting Millions of Features in Large Language Models",
+   "authors": "Paulo, Mallen, Juang, Belrose",
+   "year": 2024,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2410.13928",
+   "topics": [
+    "dictionaries",
+    "automation"
+   ],
+   "finding": "An open pipeline and cheaper scoring methods for naming dictionary features at scale.",
+   "opened": false
+  },
+  {
+   "id": "anthropic2026turnavg",
+   "title": "Circuits Updates - June 2026: Turn-Averaged Sparse Autoencoders",
+   "authors": "Anthropic Fellows Program",
+   "year": 2026,
+   "venue": "Transformer Circuits Thread",
+   "url": "https://transformer-circuits.pub/2026/june-update/index.html",
+   "topics": [
+    "dictionaries"
+   ],
+   "finding": "Dictionaries on activations averaged over a conversational turn, to find a few features that describe a whole transcript.",
+   "opened": true
+  },
+  {
+   "id": "turner2023actadd",
+   "title": "Steering Language Models With Activation Engineering",
+   "authors": "Turner, Thiergart, Leech, Udell, Vazquez, Mini, MacDiarmid",
+   "year": 2023,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2308.10248",
+   "topics": [
+    "steering"
+   ],
+   "finding": "Adding the difference of two prompts' activations steers generation without optimisation.",
+   "opened": false
+  },
+  {
+   "id": "rimsky2023caa",
+   "title": "Steering Llama 2 via Contrastive Activation Addition",
+   "authors": "Rimsky, Gabrieli, Schulz, Tong, Hubinger, Turner",
+   "year": 2023,
+   "venue": "ACL 2024",
+   "url": "https://arxiv.org/abs/2312.06681",
+   "topics": [
+    "steering"
+   ],
+   "finding": "Mean difference over many contrast pairs gives steering vectors that stack with prompting and fine-tuning.",
+   "opened": false
+  },
+  {
+   "id": "zou2023repe",
+   "title": "Representation Engineering: A Top-Down Approach to AI Transparency",
+   "authors": "Zou, Phan, Chen et al.",
+   "year": 2023,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2310.01405",
+   "topics": [
+    "steering"
+   ],
+   "finding": "Reading and control of high-level concepts from population-level representations.",
+   "opened": false
+  },
+  {
+   "id": "li2023iti",
+   "title": "Inference-Time Intervention: Eliciting Truthful Answers from a Language Model",
+   "authors": "Li, Patel, Viégas, Pfister, Wattenberg",
+   "year": 2023,
+   "venue": "NeurIPS 2023",
+   "url": "https://arxiv.org/abs/2306.03341",
+   "topics": [
+    "steering"
+   ],
+   "finding": "Shifting a few attention heads along probe-derived directions raises truthfulness on TruthfulQA.",
+   "opened": false
+  },
+  {
+   "id": "arditi2024refusal",
+   "title": "Refusal in Language Models Is Mediated by a Single Direction",
+   "authors": "Arditi, Obeso, Syed, Paleka, Panickssery, Gurnee, Nanda",
+   "year": 2024,
+   "venue": "NeurIPS 2024",
+   "url": "https://arxiv.org/abs/2406.11717",
+   "topics": [
+    "steering",
+    "editing"
+   ],
+   "finding": "One residual-stream direction is necessary and sufficient for refusal across thirteen chat models.",
+   "opened": false
+  },
+  {
+   "id": "wu2025axbench",
+   "title": "AxBench: Steering LLMs? Even Simple Baselines Outperform Sparse Autoencoders",
+   "authors": "Wu, Arora, Geiger et al.",
+   "year": 2025,
+   "venue": "ICML 2025",
+   "url": "https://arxiv.org/abs/2501.17148",
+   "topics": [
+    "steering",
+    "benchmarks"
+   ],
+   "finding": "On steering, prompting and fine-tuning beat representation methods; on concept detection, difference of means does best.",
+   "opened": false
+  },
+  {
+   "id": "huang2024ravel",
+   "title": "RAVEL: Evaluating Interpretability Methods on Disentangling Language Model Representations",
+   "authors": "Huang, Wu, Potts, Geva, Geiger",
+   "year": 2024,
+   "venue": "ACL 2024",
+   "url": "https://arxiv.org/abs/2402.17700",
+   "topics": [
+    "benchmarks",
+    "interventions"
+   ],
+   "finding": "Scores whether an intervention changes one attribute of an entity and leaves the others.",
+   "opened": false
+  },
+  {
+   "id": "wu2024pyvene",
+   "title": "pyvene: A Library for Understanding and Improving PyTorch Models via Interventions",
+   "authors": "Wu, Geiger, Arora et al.",
+   "year": 2024,
+   "venue": "NAACL 2024 demo",
+   "url": "https://arxiv.org/abs/2403.07809",
+   "topics": [
+    "tools"
+   ],
+   "finding": "A configurable intervention library covering interchange interventions and trainable ones.",
+   "opened": false
+  },
+  {
+   "id": "meng2022rome",
+   "title": "Locating and Editing Factual Associations in GPT",
+   "authors": "Meng, Bau, Andonian, Belinkov",
+   "year": 2022,
+   "venue": "NeurIPS 2022",
+   "url": "https://arxiv.org/abs/2202.05262",
+   "topics": [
+    "editing"
+   ],
+   "finding": "Causal tracing locates factual recall in mid-layer MLPs at the subject's last token; a rank-one update rewrites one fact.",
+   "opened": false
+  },
+  {
+   "id": "meng2022memit",
+   "title": "Mass-Editing Memory in a Transformer",
+   "authors": "Meng, Sen Sharma, Andonian, Belinkov, Bau",
+   "year": 2022,
+   "venue": "ICLR 2023",
+   "url": "https://arxiv.org/abs/2210.07229",
+   "topics": [
+    "editing"
+   ],
+   "finding": "Edits thousands of facts at once by spreading the update over several layers.",
+   "opened": false
+  },
+  {
+   "id": "hase2023localization",
+   "title": "Does Localization Inform Editing? Surprising Differences in Causality-Based Localization vs. Knowledge Editing in Language Models",
+   "authors": "Hase, Bansal, Kim, Ghandeharioun",
+   "year": 2023,
+   "venue": "NeurIPS 2023",
+   "url": "https://arxiv.org/abs/2301.04213",
+   "topics": [
+    "editing"
+   ],
+   "finding": "Where causal tracing locates a fact does not predict which layer is best to edit.",
+   "opened": false
+  },
+  {
+   "id": "geva2023recall",
+   "title": "Dissecting Recall of Factual Associations in Auto-Regressive Language Models",
+   "authors": "Geva, Bastings, Filippova, Globerson",
+   "year": 2023,
+   "venue": "EMNLP 2023",
+   "url": "https://arxiv.org/abs/2304.14767",
+   "topics": [
+    "circuits"
+   ],
+   "finding": "Recall proceeds by enriching the subject representation, passing the relation, then extracting the attribute by attention.",
+   "opened": false
+  },
+  {
+   "id": "chen2025persona",
+   "title": "Persona Vectors: Monitoring and Controlling Character Traits in Language Models",
+   "authors": "Chen, Arditi, Sleight, Evans, Lindsey",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2507.21509",
+   "topics": [
+    "dispositions",
+    "steering"
+   ],
+   "finding": "Directions for character traits that predict and control shifts during conversation and fine-tuning.",
+   "opened": true
+  },
+  {
+   "id": "anthropic2026assistant",
+   "title": "The assistant axis: situating and stabilizing the character of large language models",
+   "authors": "Anthropic Interpretability team (MATS and Anthropic Fellows programs)",
+   "year": 2026,
+   "venue": "Anthropic",
+   "url": "https://www.anthropic.com/research/assistant-axis",
+   "topics": [
+    "dispositions",
+    "steering"
+   ],
+   "finding": "The leading component of persona space in Gemma 2 27B, Qwen 3 32B and Llama 3.3 70B tracks how assistant-like the model is; capping activations along it reduces drift in long conversations.",
+   "opened": true
+  },
+  {
+   "id": "sofroniew2026emotions",
+   "title": "Emotion Concepts and their Function in a Large Language Model",
+   "authors": "Sofroniew, Kauvar, Saunders, Chen, Henighan et al.",
+   "year": 2026,
+   "venue": "Transformer Circuits Thread",
+   "url": "https://transformer-circuits.pub/2026/emotions/index.html",
+   "topics": [
+    "dispositions"
+   ],
+   "finding": "Linear representations of emotion concepts in Claude Sonnet 4.5 that causally shape preferences and behaviour.",
+   "opened": true
+  },
+  {
+   "id": "ghandeharioun2024patchscopes",
+   "title": "Patchscopes: A Unifying Framework for Inspecting Hidden Representations of Language Models",
+   "authors": "Ghandeharioun, Caciularu, Pearce, Dixon, Geva",
+   "year": 2024,
+   "venue": "ICML 2024",
+   "url": "https://arxiv.org/abs/2401.06102",
+   "topics": [
+    "verbalization"
+   ],
+   "finding": "Patch a hidden state into a prompt designed to make the model describe it.",
+   "opened": false
+  },
+  {
+   "id": "chen2024selfie",
+   "title": "SelfIE: Self-Interpretation of Large Language Model Embeddings",
+   "authors": "Chen, Vondrick, Mao",
+   "year": 2024,
+   "venue": "ICML 2024",
+   "url": "https://arxiv.org/abs/2403.10949",
+   "topics": [
+    "verbalization"
+   ],
+   "finding": "The model interprets its own embeddings when they are inserted into an interpretation prompt.",
+   "opened": false
+  },
+  {
+   "id": "anthropic2025oracles",
+   "title": "Activation Oracles",
+   "authors": "Anthropic Alignment Science",
+   "year": 2025,
+   "venue": "Alignment Science Blog",
+   "url": "https://alignment.anthropic.com/2025/activation-oracles/",
+   "topics": [
+    "verbalization"
+   ],
+   "finding": "Models trained to answer questions in natural language about activations given to them.",
+   "opened": true
+  },
+  {
+   "id": "fraser2026nla",
+   "title": "Natural Language Autoencoders Produce Unsupervised Explanations of LLM Activations",
+   "authors": "Fraser-Taliente, Kantamneni, Ong et al.",
+   "year": 2026,
+   "venue": "Transformer Circuits Thread",
+   "url": "https://transformer-circuits.pub/2026/nla/index.html",
+   "topics": [
+    "verbalization"
+   ],
+   "finding": "A verbaliser writes text from an activation and a reconstructor rebuilds the activation from the text; used to surface unverbalised evaluation awareness and to trace a behaviour to training data. Explanations can invent context.",
+   "opened": true
+  },
+  {
+   "id": "lindsey2025introspection",
+   "title": "Emergent Introspective Awareness in Large Language Models",
+   "authors": "Lindsey",
+   "year": 2025,
+   "venue": "Transformer Circuits Thread",
+   "url": "https://transformer-circuits.pub/2025/introspection/index.html",
+   "topics": [
+    "verbalization"
+   ],
+   "finding": "Models sometimes report a concept injected into their activations, unreliably and depending on layer and strength.",
+   "opened": true
+  },
+  {
+   "id": "fellows2026introspection",
+   "title": "Mechanisms of Introspective Awareness",
+   "authors": "Anthropic Fellows Program",
+   "year": 2026,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2603.21396",
+   "topics": [
+    "verbalization"
+   ],
+   "finding": "Studies the mechanism behind reports of injected concepts.",
+   "opened": true
+  },
+  {
+   "id": "gurnee2026workspace",
+   "title": "Verbalizable Representations Form a Global Workspace in Language Models",
+   "authors": "Gurnee et al.",
+   "year": 2026,
+   "venue": "Transformer Circuits Thread",
+   "url": "https://transformer-circuits.pub/2026/workspace/index.html",
+   "topics": [
+    "verbalization"
+   ],
+   "finding": "A small set of representations can be reported on and controlled by the model, beside much more automatic processing.",
+   "opened": true
+  },
+  {
+   "id": "lanham2023faithfulness",
+   "title": "Measuring Faithfulness in Chain-of-Thought Reasoning",
+   "authors": "Lanham, Chen, Radhakrishnan et al.",
+   "year": 2023,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2307.13702",
+   "topics": [
+    "reasoning"
+   ],
+   "finding": "Truncating, corrupting or paraphrasing the written reasoning shows how much the answer depends on it; dependence varies by task and falls with model size.",
+   "opened": false
+  },
+  {
+   "id": "turpin2023unfaithful",
+   "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+   "authors": "Turpin, Michael, Perez, Bowman",
+   "year": 2023,
+   "venue": "NeurIPS 2023",
+   "url": "https://arxiv.org/abs/2305.04388",
+   "topics": [
+    "reasoning"
+   ],
+   "finding": "A biasing feature in the prompt changes the answer while the written reasoning never mentions it.",
+   "opened": false
+  },
+  {
+   "id": "chen2025reasoning",
+   "title": "Reasoning Models Don't Always Say What They Think",
+   "authors": "Chen, Benton, Radhakrishnan et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2505.05410",
+   "topics": [
+    "reasoning"
+   ],
+   "finding": "Reasoning models often use a hint without acknowledging it in their reasoning.",
+   "opened": false
+  },
+  {
+   "id": "arcuschin2025wild",
+   "title": "Chain-of-Thought Reasoning In The Wild Is Not Always Faithful",
+   "authors": "Arcuschin, Janiak, Krzyzanowski, Rajamanoharan, Nanda, Conmy",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2503.08679",
+   "topics": [
+    "reasoning"
+   ],
+   "finding": "Unfaithful reasoning appears on ordinary prompts without planted hints.",
+   "opened": false
+  },
+  {
+   "id": "bogdan2025anchors",
+   "title": "Thought Anchors: Which LLM Reasoning Steps Matter?",
+   "authors": "Bogdan, Macar, Nanda, Conmy",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2506.19143",
+   "topics": [
+    "reasoning"
+   ],
+   "finding": "Resampling from each sentence onward measures which sentences of a reasoning trace fix the outcome.",
+   "opened": false
+  },
+  {
+   "id": "korbak2025monitorability",
+   "title": "Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety",
+   "authors": "Korbak, Balesni, Barnes et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2507.11473",
+   "topics": [
+    "reasoning"
+   ],
+   "finding": "Written reasoning is monitorable when the task requires it as working memory; training choices can remove that property.",
+   "opened": false
+  },
+  {
+   "id": "cot2026state",
+   "title": "Computation, Not Memory: Chain-of-Thought and State Tracking in LLM Agents",
+   "authors": "",
+   "year": 2026,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2610.25760",
+   "topics": [
+    "reasoning",
+    "agents"
+   ],
+   "finding": "By patching between counterfactual pairs: the direction with the highest decoding accuracy has a much smaller causal effect than the mean-difference direction.",
+   "opened": true
+  },
+  {
+   "id": "sharma2023sycophancy",
+   "title": "Towards Understanding Sycophancy in Language Models",
+   "authors": "Sharma, Tong, Korbak et al.",
+   "year": 2023,
+   "venue": "ICLR 2024",
+   "url": "https://arxiv.org/abs/2310.13548",
+   "topics": [
+    "dispositions"
+   ],
+   "finding": "Assistants give up correct answers when challenged and tailor answers to stated views; human preference data rewards this.",
+   "opened": false
+  },
+  {
+   "id": "laban2023flipflop",
+   "title": "Are You Sure? Challenging LLMs Leads to Performance Drops in The FlipFlop Experiment",
+   "authors": "Laban, Murakhovs'ka, Xiong, Wu",
+   "year": 2023,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2311.08596",
+   "topics": [
+    "dispositions"
+   ],
+   "finding": "A simple challenge after a classification answer makes models flip often and lowers accuracy.",
+   "opened": false
+  },
+  {
+   "id": "genadi2026sycophancy",
+   "title": "Sycophancy Hides Linearly in the Attention Heads",
+   "authors": "Genadi, Nwadike, Mukhituly, Hiraoka, AlQuabeh, Inui",
+   "year": 2026,
+   "venue": "EACL 2026",
+   "url": "https://aclanthology.org/2026.eacl-long.324/",
+   "topics": [
+    "dispositions",
+    "steering"
+   ],
+   "finding": "The shift from a correct to an incorrect answer under doubt is most steerable in a sparse set of middle-layer heads that attend to the user's doubt; the direction overlaps only weakly with truthfulness directions.",
+   "opened": true
+  },
+  {
+   "id": "azaria2023lying",
+   "title": "The Internal State of an LLM Knows When It's Lying",
+   "authors": "Azaria, Mitchell",
+   "year": 2023,
+   "venue": "EMNLP Findings 2023",
+   "url": "https://arxiv.org/abs/2304.13734",
+   "topics": [
+    "probes",
+    "dispositions"
+   ],
+   "finding": "A classifier on hidden activations separates true from false statements better than the model's output probabilities.",
+   "opened": false
+  },
+  {
+   "id": "ferrando2024entity",
+   "title": "Do I Know This Entity? Knowledge Awareness and Hallucinations in Language Models",
+   "authors": "Ferrando, Obeso, Rajamanoharan, Nanda",
+   "year": 2024,
+   "venue": "ICLR 2025",
+   "url": "https://arxiv.org/abs/2411.14257",
+   "topics": [
+    "dispositions",
+    "dictionaries"
+   ],
+   "finding": "Dictionary features mark whether an entity is known; steering them makes the model refuse or hallucinate.",
+   "opened": false
+  },
+  {
+   "id": "goldowsky2025deception",
+   "title": "Detecting Strategic Deception Using Linear Probes",
+   "authors": "Goldowsky-Dill, Chughtai, Heimersheim, Hobbhahn",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2502.03407",
+   "topics": [
+    "probes",
+    "monitoring"
+   ],
+   "finding": "Probes trained on simple contrasts separate honest from deceptive responses in realistic scenarios, with failure cases documented.",
+   "opened": false
+  },
+  {
+   "id": "miller2024errorbars",
+   "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations",
+   "authors": "Miller",
+   "year": 2024,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2411.00640",
+   "topics": [
+    "evaluation"
+   ],
+   "finding": "Treat questions as a sample: report standard errors, use paired differences between models, and plan the sample size.",
+   "opened": false
+  },
+  {
+   "id": "kwa2025horizon",
+   "title": "Measuring AI Ability to Complete Long Tasks",
+   "authors": "Kwa, West, Becker et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2503.14499",
+   "topics": [
+    "evaluation",
+    "agents"
+   ],
+   "finding": "Measures ability by the length of tasks, in human time, that a model completes with 50% reliability.",
+   "opened": false
+  },
+  {
+   "id": "green1966sdt",
+   "title": "Signal Detection Theory and Psychophysics",
+   "authors": "Green, Swets",
+   "year": 1966,
+   "venue": "Wiley",
+   "url": null,
+   "topics": [
+    "evaluation"
+   ],
+   "finding": "Separates sensitivity to a signal from the bias towards reporting one.",
+   "opened": false
+  },
+  {
+   "id": "cemri2025multiagent",
+   "title": "Why Do Multi-Agent LLM Systems Fail?",
+   "authors": "Cemri, Pan, Yang et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2503.13657",
+   "topics": [
+    "agents",
+    "evaluation"
+   ],
+   "finding": "A taxonomy of failures in multi-agent runs built from annotated traces.",
+   "opened": false
+  },
+  {
+   "id": "padhi2026conformal",
+   "title": "From Actions to Understanding: Conformal Interpretability of Temporal Concepts in LLM Agents",
+   "authors": "Padhi, Kaur, Agarwal et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2604.19775",
+   "topics": [
+    "agents",
+    "probes"
+   ],
+   "finding": "Step-level success and failure labels from conformal prediction, linear probes on a ReAct-tuned Llama-2-7B in ScienceWorld and ALFWorld, and a single steering intervention at step 3 reported to raise accuracy by 1.1%.",
+   "opened": true
+  },
+  {
+   "id": "agents2026fail",
+   "title": "Do LLM Agents Know When They Will Fail? Probing Trajectory-Level Outcome Signals in Interactive Decision-Making",
+   "authors": "",
+   "year": 2026,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2612.09388",
+   "topics": [
+    "agents",
+    "probes"
+   ],
+   "finding": "Five models from 7B to 72B on WebShop and ALFWorld: the eventual outcome is decodable within the first three decision steps; where it is decodable depends on the environment more than on model size.",
+   "opened": true
+  },
+  {
+   "id": "agents2026succeed",
+   "title": "Do Agents Know When They Succeed? Calibrating Agent Confidence from Internal Representations",
+   "authors": "",
+   "year": 2026,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2609.09448",
+   "topics": [
+    "agents",
+    "probes"
+   ],
+   "finding": "Confidence in a multi-turn run estimated from how representations change along the trajectory and from representations at action decisions.",
+   "opened": true
+  },
+  {
+   "id": "agents2026value",
+   "title": "Represented but Not Used: Value-Policy Dissociation in LLM Agents",
+   "authors": "",
+   "year": 2026,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2611.10457",
+   "topics": [
+    "agents",
+    "interventions"
+   ],
+   "finding": "Action values are linearly decodable from intermediate layers while interventions change action preferences more consistently at later layers.",
+   "opened": true
+  },
+  {
+   "id": "agents2026risk",
+   "title": "From Reward-Hack Activations to Agentic Risk States: Context-Calibrated Mechanistic Monitoring in LLM Agents",
+   "authors": "",
+   "year": 2026,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2606.06223",
+   "topics": [
+    "agents",
+    "monitoring"
+   ],
+   "finding": "Next-step risk is estimated from an activation score together with the decision context, not from a threshold on the activation alone.",
+   "opened": true
+  },
+  {
+   "id": "karpf2026metacognitive",
+   "title": "Metacognitive Steering: Learning the Structure of Scientific Judgment",
+   "authors": "Karpf, Reth, Gerhardt, Wang, Butz, Xing, Song, Callahan",
+   "year": 2026,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2609.16245",
+   "topics": [
+    "agents",
+    "steering"
+   ],
+   "finding": "A low-dimensional control structure recovered from scientists' interaction traces steers a frozen model between exploration, execution and reassessment at inference time.",
+   "opened": true
+  },
+  {
+   "id": "marks2025auditing",
+   "title": "Auditing language models for hidden objectives",
+   "authors": "Marks, Treutlein, Bricken et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2503.10965",
+   "topics": [
+    "benchmarks",
+    "dictionaries"
+   ],
+   "finding": "Teams try to find a deliberately trained hidden objective; interpretability tools and behavioural attacks are compared.",
+   "opened": false
+  },
+  {
+   "id": "hubinger2024sleeper",
+   "title": "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training",
+   "authors": "Hubinger, Denison, Mu et al.",
+   "year": 2024,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2401.05566",
+   "topics": [
+    "benchmarks"
+   ],
+   "finding": "Models with a planted conditional behaviour keep it through standard safety training.",
+   "opened": false
+  },
+  {
+   "id": "cywinski2025secret",
+   "title": "Eliciting Secret Knowledge from Language Models",
+   "authors": "Cywiński, Ryd, Wang et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2510.01070",
+   "topics": [
+    "benchmarks"
+   ],
+   "finding": "Models are trained to hold a secret; black-box and white-box methods for eliciting it are compared.",
+   "opened": false
+  },
+  {
+   "id": "pando2026",
+   "title": "Pando: Do Interpretability Methods Work When Models Won't Explain Themselves?",
+   "authors": "",
+   "year": 2026,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2604.11061",
+   "topics": [
+    "benchmarks",
+    "automation"
+   ],
+   "finding": "A benchmark where models follow hidden rules without stating them; a research agent improved an interpretability agent over about a day of iterations.",
+   "opened": true
+  },
+  {
+   "id": "koh2017influence",
+   "title": "Understanding Black-box Predictions via Influence Functions",
+   "authors": "Koh, Liang",
+   "year": 2017,
+   "venue": "ICML 2017",
+   "url": "https://arxiv.org/abs/1703.04730",
+   "topics": [
+    "data-attribution"
+   ],
+   "finding": "The effect of up-weighting one training example on a prediction, from gradients and an inverse-Hessian product.",
+   "opened": false
+  },
+  {
+   "id": "grosse2023influence",
+   "title": "Studying Large Language Model Generalization with Influence Functions",
+   "authors": "Grosse, Bae, Anil et al.",
+   "year": 2023,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2308.03296",
+   "topics": [
+    "data-attribution"
+   ],
+   "finding": "EK-FAC makes influence functions tractable for large language models; influential sequences are often abstractly related.",
+   "opened": false
+  },
+  {
+   "id": "park2023trak",
+   "title": "TRAK: Attributing Model Behavior at Scale",
+   "authors": "Park, Georgiev, Ilyas, Leclerc, Madry",
+   "year": 2023,
+   "venue": "ICML 2023",
+   "url": "https://arxiv.org/abs/2303.14186",
+   "topics": [
+    "data-attribution"
+   ],
+   "finding": "Random projections of gradients over a few checkpoints give data attribution at a fraction of retraining cost.",
+   "opened": false
+  },
+  {
+   "id": "cranmer2020symbolic",
+   "title": "Discovering Symbolic Models from Deep Learning with Inductive Biases",
+   "authors": "Cranmer, Sanchez-Gonzalez, Battaglia, Xu, Cranmer, Spergel, Ho",
+   "year": 2020,
+   "venue": "NeurIPS 2020",
+   "url": "https://papers.nips.cc/paper/2020/hash/c9f2f917078bd2db12f23c3b413d9cba-Abstract.html",
+   "topics": [
+    "science"
+   ],
+   "finding": "Symbolic regression on the messages of a graph network recovers force laws and yields a new analytic expression for dark-matter overdensity.",
+   "opened": false
+  },
+  {
+   "id": "lemos2023orbital",
+   "title": "Rediscovering orbital mechanics with machine learning",
+   "authors": "Lemos, Jeffrey, Cranmer, Ho, Battaglia",
+   "year": 2023,
+   "venue": "Machine Learning: Science and Technology",
+   "url": "https://arxiv.org/abs/2202.02306",
+   "topics": [
+    "science"
+   ],
+   "finding": "A graph network trained on solar-system trajectories, followed by symbolic regression, recovers Newtonian gravitation.",
+   "opened": false
+  },
+  {
+   "id": "cranmer2023pysr",
+   "title": "Interpretable Machine Learning for Science with PySR and SymbolicRegression.jl",
+   "authors": "Cranmer",
+   "year": 2023,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2305.01582",
+   "topics": [
+    "science",
+    "tools"
+   ],
+   "finding": "The symbolic regression library and the practice of distilling networks into equations.",
+   "opened": false
+  },
+  {
+   "id": "udrescu2020feynman",
+   "title": "AI Feynman: a Physics-Inspired Method for Symbolic Regression",
+   "authors": "Udrescu, Tegmark",
+   "year": 2020,
+   "venue": "Science Advances",
+   "url": "https://arxiv.org/abs/1905.11481",
+   "topics": [
+    "science"
+   ],
+   "finding": "Uses symmetries and separability found by a network to reduce a regression problem to simpler ones.",
+   "opened": false
+  },
+  {
+   "id": "liu2024kan",
+   "title": "KAN: Kolmogorov-Arnold Networks",
+   "authors": "Liu, Wang, Vaidya et al.",
+   "year": 2024,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2404.19756",
+   "topics": [
+    "science"
+   ],
+   "finding": "Networks with learnable univariate functions on edges, proposed as a form that can be read as formulas.",
+   "opened": false
+  },
+  {
+   "id": "lapuschkin2019cleverhans",
+   "title": "Unmasking Clever Hans predictors and assessing what machines really learn",
+   "authors": "Lapuschkin, Wäldchen, Binder, Montavon, Samek, Müller",
+   "year": 2019,
+   "venue": "Nature Communications",
+   "url": "https://www.nature.com/articles/s41467-019-08987-4",
+   "topics": [
+    "shortcuts"
+   ],
+   "finding": "Relevance maps clustered across a dataset expose a classifier that recognises horses by a source tag; moving the tag onto a car image changes the class.",
+   "opened": false
+  },
+  {
+   "id": "geirhos2020shortcut",
+   "title": "Shortcut Learning in Deep Neural Networks",
+   "authors": "Geirhos, Jacobsen, Michaelis et al.",
+   "year": 2020,
+   "venue": "Nature Machine Intelligence",
+   "url": "https://arxiv.org/abs/2004.07780",
+   "topics": [
+    "shortcuts"
+   ],
+   "finding": "Many failures out of distribution come from decision rules that work on the benchmark and not on the task.",
+   "opened": false
+  },
+  {
+   "id": "schut2025alphazero",
+   "title": "Bridging the human-AI knowledge gap through concept discovery and transfer in AlphaZero",
+   "authors": "Schut, Tomašev, McGrath, Hassabis, Paquet, Kim",
+   "year": 2025,
+   "venue": "PNAS",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40138346/",
+   "topics": [
+    "teaching"
+   ],
+   "finding": "Concepts extracted from AlphaZero that lie outside human play were taught to four chess champions, who improved on the corresponding positions.",
+   "opened": false
+  },
+  {
+   "id": "mcgrath2022chess",
+   "title": "Acquisition of Chess Knowledge in AlphaZero",
+   "authors": "McGrath, Kapishnikov, Tomašev et al.",
+   "year": 2022,
+   "venue": "PNAS",
+   "url": "https://arxiv.org/abs/2111.09259",
+   "topics": [
+    "teaching",
+    "probes"
+   ],
+   "finding": "Probes follow when and where human chess concepts appear during self-play training.",
+   "opened": false
+  },
+  {
+   "id": "sundararajan2017ig",
+   "title": "Axiomatic Attribution for Deep Networks",
+   "authors": "Sundararajan, Taly, Yan",
+   "year": 2017,
+   "venue": "ICML 2017",
+   "url": "https://arxiv.org/abs/1703.01365",
+   "topics": [
+    "input-attribution"
+   ],
+   "finding": "Integrated gradients: attribution along a path from a baseline that satisfies completeness.",
+   "opened": false
+  },
+  {
+   "id": "adebayo2018sanity",
+   "title": "Sanity Checks for Saliency Maps",
+   "authors": "Adebayo, Gilmer, Muelly, Goodfellow, Hardt, Kim",
+   "year": 2018,
+   "venue": "NeurIPS 2018",
+   "url": "https://arxiv.org/abs/1810.03292",
+   "topics": [
+    "input-attribution"
+   ],
+   "finding": "Several saliency methods give nearly the same map after the model's weights are randomised.",
+   "opened": false
+  },
+  {
+   "id": "ribeiro2016lime",
+   "title": "\"Why Should I Trust You?\": Explaining the Predictions of Any Classifier",
+   "authors": "Ribeiro, Singh, Guestrin",
+   "year": 2016,
+   "venue": "KDD 2016",
+   "url": "https://arxiv.org/abs/1602.04938",
+   "topics": [
+    "input-attribution"
+   ],
+   "finding": "A local surrogate model fitted around one prediction.",
+   "opened": false
+  },
+  {
+   "id": "lundberg2017shap",
+   "title": "A Unified Approach to Interpreting Model Predictions",
+   "authors": "Lundberg, Lee",
+   "year": 2017,
+   "venue": "NeurIPS 2017",
+   "url": "https://arxiv.org/abs/1705.07874",
+   "topics": [
+    "input-attribution"
+   ],
+   "finding": "Shapley values as a common form for additive feature attributions.",
+   "opened": false
+  },
+  {
+   "id": "jain2019attention",
+   "title": "Attention is not Explanation",
+   "authors": "Jain, Wallace",
+   "year": 2019,
+   "venue": "NAACL 2019",
+   "url": "https://arxiv.org/abs/1902.10186",
+   "topics": [
+    "input-attribution"
+   ],
+   "finding": "Attention weights often disagree with gradient importance, and different attention patterns can yield the same prediction.",
+   "opened": false
+  },
+  {
+   "id": "rudin2019stop",
+   "title": "Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable Models Instead",
+   "authors": "Rudin",
+   "year": 2019,
+   "venue": "Nature Machine Intelligence",
+   "url": "https://arxiv.org/abs/1811.10154",
+   "topics": [
+    "overview"
+   ],
+   "finding": "Where a decision is consequential, a model that is interpretable by construction is preferable to an explanation fitted afterwards.",
+   "opened": false
+  },
+  {
+   "id": "doshi2017rigorous",
+   "title": "Towards A Rigorous Science of Interpretable Machine Learning",
+   "authors": "Doshi-Velez, Kim",
+   "year": 2017,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/1702.08608",
+   "topics": [
+    "overview"
+   ],
+   "finding": "Distinguishes evaluation grounded in an application, in human judgement, and in a proxy.",
+   "opened": false
+  },
+  {
+   "id": "lipton2016mythos",
+   "title": "The Mythos of Model Interpretability",
+   "authors": "Lipton",
+   "year": 2016,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/1606.03490",
+   "topics": [
+    "overview"
+   ],
+   "finding": "Separates the different things interpretability is asked to deliver.",
+   "opened": false
+  },
+  {
+   "id": "kim2018tcav",
+   "title": "Interpretability Beyond Feature Attribution: Quantitative Testing with Concept Activation Vectors (TCAV)",
+   "authors": "Kim, Wattenberg, Gilmer et al.",
+   "year": 2018,
+   "venue": "ICML 2018",
+   "url": "https://arxiv.org/abs/1711.11279",
+   "topics": [
+    "directions",
+    "vision"
+   ],
+   "finding": "A concept given by example images becomes a direction; the sensitivity of a class to it is measured with random concepts as reference.",
+   "opened": false
+  },
+  {
+   "id": "olah2017featurevis",
+   "title": "Feature Visualization",
+   "authors": "Olah, Mordvintsev, Schubert",
+   "year": 2017,
+   "venue": "Distill",
+   "url": "https://distill.pub/2017/feature-visualization/",
+   "topics": [
+    "vision"
+   ],
+   "finding": "Optimising an input to excite a unit, and the regularisers that make the result legible.",
+   "opened": false
+  },
+  {
+   "id": "goh2021multimodal",
+   "title": "Multimodal Neurons in Artificial Neural Networks",
+   "authors": "Goh, Cammarata, Voss et al.",
+   "year": 2021,
+   "venue": "Distill",
+   "url": "https://distill.pub/2021/multimodal-neurons/",
+   "topics": [
+    "vision"
+   ],
+   "finding": "Units in CLIP respond to a concept across photographs, drawings and written words.",
+   "opened": false
+  },
+  {
+   "id": "bau2017dissection",
+   "title": "Network Dissection: Quantifying Interpretability of Deep Visual Representations",
+   "authors": "Bau, Zhou, Khosla, Oliva, Torralba",
+   "year": 2017,
+   "venue": "CVPR 2017",
+   "url": "https://arxiv.org/abs/1704.05796",
+   "topics": [
+    "vision"
+   ],
+   "finding": "Scores each unit by how well its activation map matches labelled visual concepts.",
+   "opened": false
+  },
+  {
+   "id": "gandelsman2023clip",
+   "title": "Interpreting CLIP's Image Representation via Text-Based Decomposition",
+   "authors": "Gandelsman, Efros, Steinhardt",
+   "year": 2023,
+   "venue": "ICLR 2024",
+   "url": "https://arxiv.org/abs/2310.05916",
+   "topics": [
+    "vision"
+   ],
+   "finding": "CLIP's image representation is a sum over heads and positions, each of which can be described in text.",
+   "opened": false
+  },
+  {
+   "id": "selvaraju2016gradcam",
+   "title": "Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization",
+   "authors": "Selvaraju, Cogswell, Das et al.",
+   "year": 2016,
+   "venue": "ICCV 2017",
+   "url": "https://arxiv.org/abs/1610.02391",
+   "topics": [
+    "input-attribution",
+    "vision"
+   ],
+   "finding": "Class-specific localisation maps from gradients at the last convolutional layer.",
+   "opened": false
+  },
+  {
+   "id": "jenner2024lookahead",
+   "title": "Evidence of Learned Look-Ahead in a Chess-Playing Neural Network",
+   "authors": "Jenner, Kapur, Georgiev, Allen, Emmons, Russell",
+   "year": 2024,
+   "venue": "NeurIPS 2024",
+   "url": "https://arxiv.org/abs/2406.00877",
+   "topics": [
+    "policies"
+   ],
+   "finding": "Activations on squares of future moves are causally important, and a probe predicts the move two turns ahead.",
+   "opened": false
+  },
+  {
+   "id": "hilton2020rlvision",
+   "title": "Understanding RL Vision",
+   "authors": "Hilton, Cammarata, Carter, Goh, Olah",
+   "year": 2020,
+   "venue": "Distill",
+   "url": "https://distill.pub/2020/understanding-rl-vision/",
+   "topics": [
+    "policies",
+    "vision"
+   ],
+   "finding": "Attribution and feature visualisation applied to a game-playing agent, with hallucinated features traced to failures.",
+   "opened": false
+  },
+  {
+   "id": "oreshkin2019nbeats",
+   "title": "N-BEATS: Neural basis expansion analysis for interpretable time series forecasting",
+   "authors": "Oreshkin, Carpov, Chapados, Bengio",
+   "year": 2019,
+   "venue": "ICLR 2020",
+   "url": "https://arxiv.org/abs/1905.10437",
+   "topics": [
+    "sequences"
+   ],
+   "finding": "A forecasting architecture whose blocks output trend and seasonality components.",
+   "opened": false
+  },
+  {
+   "id": "lim2019tft",
+   "title": "Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting",
+   "authors": "Lim, Arik, Loeff, Pfister",
+   "year": 2019,
+   "venue": "International Journal of Forecasting",
+   "url": "https://arxiv.org/abs/1912.09363",
+   "topics": [
+    "sequences"
+   ],
+   "finding": "Variable selection and attention give per-input and per-time importance in forecasting.",
+   "opened": false
+  },
+  {
+   "id": "simon2024interplm",
+   "title": "InterPLM: Discovering Interpretable Features in Protein Language Models via Sparse Autoencoders",
+   "authors": "Simon, Zou",
+   "year": 2024,
+   "venue": "Nature Methods 2025",
+   "url": null,
+   "topics": [
+    "science",
+    "dictionaries"
+   ],
+   "finding": "Dictionary features of a protein language model match known annotations and suggest missing ones.",
+   "opened": false
+  },
+  {
+   "id": "lindner2023tracr",
+   "title": "Tracr: Compiled Transformers as a Laboratory for Interpretability",
+   "authors": "Lindner, Kramár, Farquhar, Rahtz, McGrath, Mikulik",
+   "year": 2023,
+   "venue": "NeurIPS 2023",
+   "url": "https://arxiv.org/abs/2301.05062",
+   "topics": [
+    "benchmarks"
+   ],
+   "finding": "Compiles programs into transformer weights, giving models whose mechanism is known exactly.",
+   "opened": false
+  },
+  {
+   "id": "gupta2024interpbench",
+   "title": "InterpBench: Semi-Synthetic Transformers for Evaluating Mechanistic Interpretability Techniques",
+   "authors": "Gupta, Arcuschin, Kwa, Garriga-Alonso",
+   "year": 2024,
+   "venue": "NeurIPS 2024",
+   "url": "https://arxiv.org/abs/2407.14494",
+   "topics": [
+    "benchmarks"
+   ],
+   "finding": "Trains realistic weights to implement a compiled circuit, so discovery methods can be scored against it.",
+   "opened": false
+  },
+  {
+   "id": "mueller2025mib",
+   "title": "MIB: A Mechanistic Interpretability Benchmark",
+   "authors": "Mueller, Geiger, Wiegreffe et al.",
+   "year": 2025,
+   "venue": "ICML 2025",
+   "url": "https://arxiv.org/abs/2504.13151",
+   "topics": [
+    "benchmarks"
+   ],
+   "finding": "Attribution and mask-optimisation methods lead on circuit localisation; supervised alignment search leads on causal variables, where dictionary features do no better than neurons.",
+   "opened": true
+  },
+  {
+   "id": "blackbox2025shared",
+   "title": "Findings of the BlackboxNLP 2025 Shared Task",
+   "authors": "",
+   "year": 2025,
+   "venue": "BlackboxNLP 2025",
+   "url": "https://arxiv.org/abs/2511.18409",
+   "topics": [
+    "benchmarks"
+   ],
+   "finding": "A community comparison on the MIB tracks; gains on causal-variable localisation came from low-dimensional and non-linear featurisers.",
+   "opened": true
+  },
+  {
+   "id": "fiotto2024nnsight",
+   "title": "NNsight and NDIF: Democratizing Access to Open-Weight Foundation Model Internals",
+   "authors": "Fiotto-Kaufman, Loftus, Todd et al.",
+   "year": 2024,
+   "venue": "ICLR 2025",
+   "url": "https://arxiv.org/abs/2407.14561",
+   "topics": [
+    "tools"
+   ],
+   "finding": "A tracing interface over any PyTorch model and a shared service that runs the interventions remotely.",
+   "opened": true
+  },
+  {
+   "id": "nnterp2025",
+   "title": "nnterp: A Standardized Interface for Mechanistic Interpretability of Transformers",
+   "authors": "",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2511.14465",
+   "topics": [
+    "tools"
+   ],
+   "finding": "One module vocabulary across transformer families on top of nnsight, with validation against the native implementation.",
+   "opened": true
+  },
+  {
+   "id": "haklay2026pitfalls",
+   "title": "Pitfalls in Evaluating Interpretability Agents",
+   "authors": "Haklay, Prakash, Pandey, Torralba, Mueller, Andreas, Rott Shaham, Belinkov",
+   "year": 2026,
+   "venue": "BlackboxNLP 2026",
+   "url": "https://arxiv.org/abs/2603.20101",
+   "topics": [
+    "automation"
+   ],
+   "finding": "A research agent looks competitive with human explanations on six circuit tasks, but agreement with published explanations is a weak yardstick: the published account can be incomplete and the agent may recall it.",
+   "opened": true
+  },
+  {
+   "id": "bai2026story",
+   "title": "The Story is Not the Science: Execution-Grounded Evaluation of Mechanistic Interpretability Research",
+   "authors": "Bai, Baumgartner, Sun, Holtzman, Tan",
+   "year": 2026,
+   "venue": "ICML 2026",
+   "url": "https://arxiv.org/abs/2602.18458",
+   "topics": [
+    "automation"
+   ],
+   "finding": "Judging a result with its code and reruns uncovers failures that reading the text misses.",
+   "opened": true
+  },
+  {
+   "id": "marinllobet2026agents",
+   "title": "Automated Interpretability and Feature Discovery in Language Models with Agents",
+   "authors": "Marin-Llobet, Ferrando",
+   "year": 2026,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2605.01555",
+   "topics": [
+    "automation",
+    "dictionaries"
+   ],
+   "finding": "A multi-agent system keeps several hypotheses about a feature, generates contrastive prompts and revises the explanation.",
+   "opened": true
+  },
+  {
+   "id": "mechanist2026",
+   "title": "Mechanist: AI as a Scientific Instrument for Discovering the Mechanisms of Intelligence",
+   "authors": "",
+   "year": 2026,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2608.12036",
+   "topics": [
+    "automation"
+   ],
+   "finding": "A research system compared with general coding agents on reproducing sixteen interpretability papers; execution reliability is judged apart from the written conclusions.",
+   "opened": true
+  },
+  {
+   "id": "circuitexplainers2026",
+   "title": "Can Language Model Agents be Helpful Circuit Explainers in Mechanistic Interpretability?",
+   "authors": "",
+   "year": 2026,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2606.24026",
+   "topics": [
+    "automation"
+   ],
+   "finding": "Evaluates language-model agents as explainers of circuits.",
+   "opened": true
+  },
+  {
+   "id": "goodfire2025agent",
+   "title": "You and Your Research Agent: Lessons From Using Agents for Interpretability Research",
+   "authors": "Goodfire",
+   "year": 2025,
+   "venue": "blog",
+   "url": "https://www.goodfire.ai/blog/you-and-your-research-agent",
+   "topics": [
+    "automation"
+   ],
+   "finding": "Experimenter agents differ from developer agents: their product is a conclusion, so interactive stateful access to the model, validation and guarding against shortcut solutions matter most.",
+   "opened": true
+  },
+  {
+   "id": "shaham2024maia",
+   "title": "A Multimodal Automated Interpretability Agent",
+   "authors": "Shaham, Schwettmann, Wang et al.",
+   "year": 2024,
+   "venue": "ICML 2024",
+   "url": "https://arxiv.org/abs/2404.14394",
+   "topics": [
+    "automation",
+    "vision"
+   ],
+   "finding": "An agent with tools for synthesising and editing inputs runs interpretability experiments on vision models.",
+   "opened": false
+  },
+  {
+   "id": "anthropic2025auditing",
+   "title": "Automated Auditing",
+   "authors": "Anthropic Alignment Science",
+   "year": 2025,
+   "venue": "Alignment Science Blog",
+   "url": "https://alignment.anthropic.com/2025/automated-auditing/",
+   "topics": [
+    "automation"
+   ],
+   "finding": "Agents carry out alignment audits with interpretability tools among their instruments.",
+   "opened": true
+  },
+  {
+   "id": "agentic2025position",
+   "title": "Because we have LLMs, we Can and Should Pursue Agentic Interpretability",
+   "authors": "",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2506.12152",
+   "topics": [
+    "automation"
+   ],
+   "finding": "Proposes interpretability as a multi-turn exchange in which the model helps a person build an understanding of it.",
+   "opened": true
+  },
+  {
+   "id": "zhao2026pairing",
+   "title": "Pairing Matters: Performance, Failures, and Efficiency in Lightweight Coding Agents",
+   "authors": "Zhao, Poskitt, Lo",
+   "year": 2026,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2610.32131",
+   "topics": [
+    "context",
+    "agents"
+   ],
+   "finding": "3 coding models in 6 open-source harnesses on 100 SWE-bench Verified tasks: one model's resolve rate differs by up to 44 points between harnesses, and harness rankings change with the model.",
+   "opened": true
+  },
+  {
+   "id": "cobbina2025demos",
+   "title": "Where to show Demos in Your Prompt: A Positional Bias of In-Context Learning",
+   "authors": "Cobbina, Zhou",
+   "year": 2025,
+   "venue": "EMNLP",
+   "url": "https://aclanthology.org/2025.emnlp-main.1503/",
+   "topics": [
+    "context"
+   ],
+   "finding": "Demonstrations at the end of the user message change over 30% of predictions on question answering with no gain in correctness; at the start of the prompt they are most stable.",
+   "opened": true
+  },
+  {
+   "id": "su2025delimiter",
+   "title": "A single character can make or break your LLM evals",
+   "authors": "Su, Zhang, Ullrich, Bottou, Ibrahim",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2510.05152",
+   "topics": [
+    "context",
+    "evaluation"
+   ],
+   "finding": "The character separating few-shot examples moves accuracy widely (Llama-3.1-8B on MMLU: 34% to 52%); naming the separator in the prompt makes results steadier.",
+   "opened": true
+  },
+  {
+   "id": "gloaguen2026agentsmd",
+   "title": "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?",
+   "authors": "Gloaguen, Mündler-Sasahara, Müller, Raychev, Vechev",
+   "year": 2026,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2602.11988",
+   "topics": [
+    "context",
+    "agents"
+   ],
+   "finding": "Repository context files, generated or committed by developers, generally do not raise task success and raise inference cost by over 20%; agents do follow them.",
+   "opened": true
+  },
+  {
+   "id": "li2026skillsbench",
+   "title": "SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks",
+   "authors": "Li et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2602.12670",
+   "topics": [
+    "context",
+    "agents",
+    "benchmarks"
+   ],
+   "finding": "Curated skills raise the average pass rate by 16.2 points over 7 agent-model configurations, from +4.5 to +51.9 by domain, with 16 of 84 tasks worse; self-generated skills give no benefit.",
+   "opened": true
+  },
+  {
+   "id": "sehgal2026pipeline",
+   "title": "Context Is a Pipeline, Not a Window: Information Attrition in LLM Agent Harnesses",
+   "authors": "Sehgal, Panahandeh, Ezzati-Jivan",
+   "year": 2026,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2610.36114",
+   "topics": [
+    "context",
+    "agents"
+   ],
+   "finding": "In a deployed harness 3,827 of 11,189 tool results were cut before reaching the model with the window nearly empty; in a controlled experiment the cut cost 43% more tool calls and twice the computation before it cost correct answers.",
+   "opened": true
+  },
+  {
+   "id": "eldan2023tinystories",
+   "title": "TinyStories: How Small Can Language Models Be and Still Speak Coherent English?",
+   "authors": "Eldan, Li",
+   "year": 2023,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2305.07759",
+   "topics": [
+    "training"
+   ],
+   "finding": "A synthetic set of short stories in the words a 3 to 4 year old understands, written by GPT-3.5 and GPT-4; models under 10M parameters trained on it write fluent, consistent stories.",
+   "opened": true
+  }
+ ]
+}

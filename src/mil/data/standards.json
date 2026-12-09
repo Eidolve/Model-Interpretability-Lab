@@ -1,0 +1,1856 @@
+{
+ "areas": {
+  "all": {
+   "en": "Any study",
+   "zh-CN": "任何研究"
+  },
+  "representations": {
+   "en": "Representations",
+   "zh-CN": "表征"
+  },
+  "dictionaries": {
+   "en": "Dictionaries",
+   "zh-CN": "字典"
+  },
+  "mechanisms": {
+   "en": "Mechanisms",
+   "zh-CN": "机制"
+  },
+  "behavior": {
+   "en": "Abilities and tendencies",
+   "zh-CN": "能力与倾向"
+  },
+  "agents": {
+   "en": "Agents",
+   "zh-CN": "Agent"
+  },
+  "context": {
+   "en": "Context and harness",
+   "zh-CN": "上下文与 Harness"
+  },
+  "origins": {
+   "en": "Data and training",
+   "zh-CN": "数据与训练"
+  },
+  "control": {
+   "en": "Changing a model",
+   "zh-CN": "改变模型"
+  },
+  "knowledge": {
+   "en": "From models to knowledge",
+   "zh-CN": "从模型到知识"
+  },
+  "calibration": {
+   "en": "Calibrating a method",
+   "zh-CN": "方法标定"
+  },
+  "writing": {
+   "en": "Reporting",
+   "zh-CN": "成文"
+  },
+  "environment": {
+   "en": "Working in the lab",
+   "zh-CN": "在环境里工作"
+  },
+  "process": {
+   "en": "A long project",
+   "zh-CN": "长程研究"
+  }
+ },
+ "rules": [
+  {
+   "id": "all-01",
+   "area": "all",
+   "kind": "do",
+   "text": {
+    "en": "Before choosing a method, write the behaviour, the score that measures it, and the counterfactual that removes it.",
+    "zh-CN": "选方法之前，先写清要解释的行为、度量它的分数、能去掉它的反事实。"
+   },
+   "why": {
+    "en": "A method chosen first decides what can be found.",
+    "zh-CN": "先选方法，方法就决定了能发现什么。"
+   },
+   "stage": "question",
+   "moments": [
+    "design",
+    "project"
+   ]
+  },
+  {
+   "id": "all-02",
+   "area": "all",
+   "kind": "do",
+   "text": {
+    "en": "Hold two or more explanations that predict different results, and run the experiment that separates them.",
+    "zh-CN": "同时持有两个以上会给出不同结果的解释，做能把它们分开的实验。"
+   },
+   "why": {
+    "en": "An experiment every explanation passes carries no information.",
+    "zh-CN": "所有解释都能通过的实验不提供信息。"
+   },
+   "stage": "question",
+   "moments": [
+    "design",
+    "project"
+   ]
+  },
+  {
+   "id": "all-03",
+   "area": "all",
+   "kind": "do",
+   "text": {
+    "en": "Write the predicted result before running, and compare afterwards.",
+    "zh-CN": "运行前写下预期结果，运行后比较。"
+   },
+   "why": {
+    "en": "Judgement improves only against predictions that were recorded.",
+    "zh-CN": "只有对照记录下来的预测，判断力才会提高。"
+   },
+   "stage": "design",
+   "moments": [
+    "project",
+    "resume"
+   ]
+  },
+  {
+   "id": "all-04",
+   "area": "all",
+   "kind": "do",
+   "text": {
+    "en": "Observe first, then intervene. Say that a model uses something only after an intervention on it changes the output.",
+    "zh-CN": "先观测，再干预。只有对某个量做干预改变了输出，才说模型用了它。"
+   },
+   "why": {
+    "en": "What can be read out and what is used are different results.",
+    "zh-CN": "能读出来和被用到是两个不同的结果。"
+   },
+   "stage": "interpret",
+   "moments": [
+    "run:probe",
+    "run:lens",
+    "run:attribution",
+    "run:pca"
+   ],
+   "unless": [
+    "run:interchange",
+    "run:patch",
+    "run:ablate",
+    "run:steer",
+    "run:clamp",
+    "run:substitute"
+   ]
+  },
+  {
+   "id": "all-05",
+   "area": "all",
+   "kind": "do",
+   "text": {
+    "en": "Give every number beside a reference measured the same way: shuffled labels, random directions, random sets, self-replacement, repeats.",
+    "zh-CN": "每个数旁边给出同法测得的参考量：打乱标签、随机方向、随机集合、自身替换、重复运行。"
+   },
+   "why": {
+    "en": "An effect has a size only against what chance or no change gives.",
+    "zh-CN": "效应的大小只有相对于随机或不变时的结果才有意义。"
+   },
+   "stage": "interpret",
+   "moments": [
+    "run",
+    "behavior:score"
+   ]
+  },
+  {
+   "id": "all-06",
+   "area": "all",
+   "kind": "do",
+   "text": {
+    "en": "Run a method on a model whose answer is known before using it on an unknown one.",
+    "zh-CN": "方法先在答案已知的模型上运行，再用于未知模型。"
+   },
+   "why": {
+    "en": "Otherwise a wrong result and a wrong method cannot be told apart.",
+    "zh-CN": "否则分不清是结果错了还是方法错了。"
+   },
+   "stage": "design",
+   "moments": [
+    "design",
+    "context"
+   ]
+  },
+  {
+   "id": "all-07",
+   "area": "all",
+   "kind": "do",
+   "text": {
+    "en": "State the scope of each claim: model, data, positions, the range of conditions covered.",
+    "zh-CN": "每个结论写明适用范围：模型、数据、位置、覆盖的条件。"
+   },
+   "why": {
+    "en": "A finite experiment establishes a conclusion with a boundary.",
+    "zh-CN": "有限的实验只能确立有边界的结论。"
+   },
+   "stage": "report",
+   "moments": []
+  },
+  {
+   "id": "all-08",
+   "area": "all",
+   "kind": "do",
+   "text": {
+    "en": "Count a step as progress when it removes an explanation, reduces an uncertainty that matters, or improves the result.",
+    "zh-CN": "一步工作排除了一个解释、减小了一项重要的不确定、或改进了结果，才算进展。"
+   },
+   "why": {
+    "en": "Activity, renaming and decomposition can fill time without changing what is known.",
+    "zh-CN": "忙碌、改名和拆分可以占满时间而不改变已知的内容。"
+   },
+   "stage": "long-run",
+   "moments": [
+    "resume"
+   ]
+  },
+  {
+   "id": "all-09",
+   "area": "all",
+   "kind": "do-not",
+   "text": {
+    "en": "Do not stop at the first explanation that fits.",
+    "zh-CN": "不要停在第一个说得通的解释上。"
+   },
+   "why": {
+    "en": "The first fit is usually one of several.",
+    "zh-CN": "最先说得通的那个通常只是几个里的一个。"
+   },
+   "stage": "interpret",
+   "moments": [
+    "resume"
+   ]
+  },
+  {
+   "id": "all-10",
+   "area": "all",
+   "kind": "do-not",
+   "text": {
+    "en": "Do not invent numbers, citations or results; mark what was not run.",
+    "zh-CN": "不编造数字、引用和结果；没有运行的要写明。"
+   },
+   "why": {
+    "en": "Later work is built on what is written here.",
+    "zh-CN": "后面的工作要建立在这里写下的内容上。"
+   },
+   "stage": "report",
+   "moments": []
+  },
+  {
+   "id": "all-11",
+   "area": "all",
+   "kind": "do-not",
+   "text": {
+    "en": "Do not add exploration where a known solution exists; say when exploring is worth its cost.",
+    "zh-CN": "已有明确解法的地方不要再加探索；写明什么情况下探索值得付出代价。"
+   },
+   "why": {
+    "en": "Ten more routes help an open problem and only cost on a solved one.",
+    "zh-CN": "多探索十条路线对开放问题有益，对已解决的问题只是成本。"
+   },
+   "stage": "long-run",
+   "moments": [
+    "resume"
+   ]
+  },
+  {
+   "id": "representations-01",
+   "area": "representations",
+   "kind": "do",
+   "text": {
+    "en": "Report a probe with its shuffled-label, control-task and input-embedding references.",
+    "zh-CN": "探针结果要带打乱标签、对照任务、输入嵌入三种参考量。"
+   },
+   "why": {
+    "en": "A probe can learn the task itself from rich activations.",
+    "zh-CN": "探针可以自己从丰富的激活里学会任务。"
+   },
+   "stage": "interpret",
+   "moments": [
+    "run:probe"
+   ]
+  },
+  {
+   "id": "representations-02",
+   "area": "representations",
+   "kind": "do",
+   "text": {
+    "en": "Take directions for interventions from the covariance or the difference of means.",
+    "zh-CN": "干预用的方向取自协方差或均值差。"
+   },
+   "why": {
+    "en": "A probe's weights are a decoder; on the belief reference they move the output the wrong way.",
+    "zh-CN": "探针的权重是解码器；在 belief 参考模型上沿它干预，输出朝反方向移动。"
+   },
+   "stage": "intervene",
+   "moments": [
+    "run:probe",
+    "run:interchange"
+   ]
+  },
+  {
+   "id": "representations-03",
+   "area": "representations",
+   "kind": "do",
+   "text": {
+    "en": "Fit per position and per layer before pooling.",
+    "zh-CN": "先按位置、按层分别拟合，再考虑合并。"
+   },
+   "why": {
+    "en": "The linear code can change with position; pooling hides it.",
+    "zh-CN": "线性编码会随位置变化，合并会掩盖这一点。"
+   },
+   "stage": "design",
+   "moments": []
+  },
+  {
+   "id": "representations-04",
+   "area": "representations",
+   "kind": "do",
+   "text": {
+    "en": "Split so that examples from one run or one prompt family stay on one side.",
+    "zh-CN": "划分数据时，同一次运行或同一类提示的样本放在同一侧。"
+   },
+   "why": {
+    "en": "Related examples on both sides inflate every score.",
+    "zh-CN": "相关样本落在两侧会抬高所有分数。"
+   },
+   "stage": "design",
+   "moments": [
+    "trajectory:rows"
+   ]
+  },
+  {
+   "id": "representations-05",
+   "area": "representations",
+   "kind": "do-not",
+   "text": {
+    "en": "Do not call a quantity that can be decoded a quantity the model uses.",
+    "zh-CN": "不要把能解码出来的量说成模型使用的量。"
+   },
+   "why": {
+    "en": "Decoding shows presence only.",
+    "zh-CN": "解码只说明这个量存在。"
+   },
+   "stage": "interpret",
+   "moments": [
+    "run:probe"
+   ],
+   "unless": [
+    "run:interchange",
+    "run:patch",
+    "run:ablate",
+    "run:steer",
+    "run:clamp",
+    "run:substitute"
+   ]
+  },
+  {
+   "id": "dictionaries-01",
+   "area": "dictionaries",
+   "kind": "do",
+   "text": {
+    "en": "Report a dictionary by the features it finds and the effect its reconstruction keeps, with sparsity and dead share.",
+    "zh-CN": "报告字典时给出找到的特征、重建后保留的效应、稀疏度和失活比例。"
+   },
+   "why": {
+    "en": "On the superposition reference 99.6% variance explained found 2.5% of the directions.",
+    "zh-CN": "在 superposition 参考模型上，解释 99.6% 方差的字典只找到 2.5% 的方向。"
+   },
+   "stage": "interpret",
+   "moments": [
+    "run:dictionary"
+   ]
+  },
+  {
+   "id": "dictionaries-02",
+   "area": "dictionaries",
+   "kind": "do",
+   "text": {
+    "en": "Name a feature only after clamping it changes the output as the name predicts.",
+    "zh-CN": "把一个特征钳到指定值，输出按名称预期的方式改变之后，才给它命名。"
+   },
+   "why": {
+    "en": "Strongest examples show when a feature fires, not what it does.",
+    "zh-CN": "最强样例只说明特征何时激活，不说明它起什么作用。"
+   },
+   "stage": "interpret",
+   "moments": [
+    "run:features"
+   ],
+   "unless": [
+    "run:clamp"
+   ]
+  },
+  {
+   "id": "dictionaries-03",
+   "area": "dictionaries",
+   "kind": "do",
+   "text": {
+    "en": "Compare with a random dictionary, with neurons and with principal components.",
+    "zh-CN": "与随机字典、神经元、主成分比较。"
+   },
+   "why": {
+    "en": "In few dimensions a random dictionary already lies near everything.",
+    "zh-CN": "维数低时，随机字典本来就离任何方向都不远。"
+   },
+   "stage": "interpret",
+   "moments": [
+    "run:dictionary"
+   ]
+  },
+  {
+   "id": "dictionaries-04",
+   "area": "dictionaries",
+   "kind": "do-not",
+   "text": {
+    "en": "Do not treat one dictionary's features as the model's own units.",
+    "zh-CN": "不要把某一个字典的特征当作模型自身的单位。"
+   },
+   "why": {
+    "en": "Another size or seed gives other features.",
+    "zh-CN": "换一个规模或随机种子，得到的特征就不同。"
+   },
+   "stage": "interpret",
+   "moments": [
+    "run:features"
+   ]
+  },
+  {
+   "id": "dictionaries-05",
+   "area": "dictionaries",
+   "kind": "do",
+   "stage": "intervene",
+   "moments": [
+    "run:clamp"
+   ],
+   "text": {
+    "en": "Set a feature to the value it has on the counterfactual input, and read the share of the score it moves beside random features and all features at once.",
+    "zh-CN": "把一个特征设成它在反事实输入上的取值，把它移动的分数比例与随机特征、全部特征一起移动的比例放在一起读。"
+   },
+   "why": {
+    "en": "On the story model one feature of 1024 moved the choice between she and he 0.98 of the way; random features 0.00, all features 0.99.",
+    "zh-CN": "在故事模型上，1024 个特征里的一个把 she 与 he 之间的选择移动了 0.98；随机特征 0.00，全部特征 0.99。"
+   }
+  },
+  {
+   "id": "mechanisms-01",
+   "area": "mechanisms",
+   "kind": "do",
+   "text": {
+    "en": "Build pairs of inputs that differ in one variable, and name the variable.",
+    "zh-CN": "构造只差一个变量的成对输入，并写明是哪个变量。"
+   },
+   "why": {
+    "en": "What the pair varies is what the experiment can explain.",
+    "zh-CN": "成对输入改变了什么，实验就只能解释什么。"
+   },
+   "stage": "design",
+   "moments": [
+    "run:patch"
+   ]
+  },
+  {
+   "id": "mechanisms-02",
+   "area": "mechanisms",
+   "kind": "do",
+   "text": {
+    "en": "Patch by layer and position first, then by component; recompute the largest cells of an attribution estimate exactly.",
+    "zh-CN": "先按层和位置做激活替换，再按部件；归因估计里最大的几格要精确重算。"
+   },
+   "why": {
+    "en": "The estimate fails where the score saturates or effects cancel.",
+    "zh-CN": "分数饱和或效应相消的地方估计会失准。"
+   },
+   "stage": "intervene",
+   "moments": [
+    "run:attribution_patch"
+   ]
+  },
+  {
+   "id": "mechanisms-03",
+   "area": "mechanisms",
+   "kind": "do",
+   "text": {
+    "en": "Ablate with the mean or a resample, say which, and remove components singly and jointly.",
+    "zh-CN": "消融用均值或重采样并写明是哪一种；部件要单独去掉，也要一起去掉。"
+   },
+   "why": {
+    "en": "Components that share work each look unimportant alone.",
+    "zh-CN": "分担同一工作的部件单独看都不重要。"
+   },
+   "stage": "intervene",
+   "moments": [
+    "run:ablate"
+   ]
+  },
+  {
+   "id": "mechanisms-04",
+   "area": "mechanisms",
+   "kind": "do",
+   "text": {
+    "en": "Give a circuit's faithfulness, completeness and minimality against random circuits of the same size.",
+    "zh-CN": "回路要给出忠实、完备、最小三项，并与同样大小的随机回路比较。"
+   },
+   "why": {
+    "en": "Overlap with a published circuit is not faithfulness.",
+    "zh-CN": "与已发表回路重合不等于忠实。"
+   },
+   "stage": "interpret",
+   "moments": [
+    "run:ablate"
+   ]
+  },
+  {
+   "id": "mechanisms-05",
+   "area": "mechanisms",
+   "kind": "do-not",
+   "text": {
+    "en": "Do not read where a head attends as what it moves.",
+    "zh-CN": "不要把注意力头看向哪里当作它搬运了什么。"
+   },
+   "why": {
+    "en": "The value and output weights decide what is written. On the story model L1H3 looks at the same name with 0.49 and 0.45 in two versions of a sentence and carries 0.63 of the difference between them.",
+    "zh-CN": "写入什么由 value 和 output 权重决定。在故事模型上，L1H3 在一句话的两个版本里看同一个名字的注意力是 0.49 和 0.45，却携带了两个版本之间差别的 0.63。"
+   },
+   "stage": "interpret",
+   "moments": [
+    "run:heads",
+    "run:attention"
+   ]
+  },
+  {
+   "id": "mechanisms-06",
+   "area": "mechanisms",
+   "kind": "do-not",
+   "text": {
+    "en": "Do not call a circuit found on one family of prompts the model's mechanism in general.",
+    "zh-CN": "不要把在一类提示上找到的回路说成模型的一般机制。"
+   },
+   "why": {
+    "en": "Other inputs may be handled by other parts.",
+    "zh-CN": "其他输入可能由别的部分处理。"
+   },
+   "stage": "report",
+   "moments": [
+    "run:patch"
+   ]
+  },
+  {
+   "id": "mechanisms-07",
+   "area": "mechanisms",
+   "kind": "do",
+   "stage": "interpret",
+   "moments": [
+    "run:attention"
+   ],
+   "unless": [
+    "run:under"
+   ],
+   "text": {
+    "en": "Read a head's attention beside an intervention on what feeds it: hold the earlier component at another value (`under`) and see whether the head looks elsewhere.",
+    "zh-CN": "读一个头的注意力时，同时对给它提供信息的部分做干预：把前面的组件固定在另一个取值（`under`），看这个头是否改看别处。"
+   },
+   "why": {
+    "en": "On the story model L5H1 looked at the answer name (0.81); with L4H4 held at its counterfactual value it looked at the other name (0.71) and the score went from 9.88 to -9.63.",
+    "zh-CN": "在故事模型上，L5H1 看答案名字（0.81）；把 L4H4 固定在反事实取值后，它改看另一个名字（0.71），分数从 9.88 变为 -9.63。"
+   }
+  },
+  {
+   "id": "mechanisms-08",
+   "area": "mechanisms",
+   "kind": "do",
+   "stage": "interpret",
+   "moments": [
+    "run:attribution"
+   ],
+   "text": {
+    "en": "Set a component's direct contribution beside its total effect by patching or ablation; a large gap means it acts through other components.",
+    "zh-CN": "把一个组件的直接贡献和它经替换或消融测得的总效应放在一起看；差距大说明它通过别的组件起作用。"
+   },
+   "why": {
+    "en": "On the story model L4H4 writes 6% of the score directly and carries 98% of it by patching.",
+    "zh-CN": "在故事模型上，L4H4 直接写入的只占分数的 6%，按替换计却携带了 98%。"
+   }
+  },
+  {
+   "id": "behavior-01",
+   "area": "behavior",
+   "kind": "do",
+   "text": {
+    "en": "For each ability answer four questions: can it; does it unprompted; under which conditions; from where and at what cost.",
+    "zh-CN": "每项能力回答四个问题：能否做到；无人提示时是否去做；在什么条件下可靠；来自哪里、代价多少。"
+   },
+   "why": {
+    "en": "These decide which part of the work can be handed over.",
+    "zh-CN": "这些决定了哪部分工作可以交出去。"
+   },
+   "stage": "question",
+   "moments": [
+    "behavior:profile",
+    "design"
+   ]
+  },
+  {
+   "id": "behavior-02",
+   "area": "behavior",
+   "kind": "do",
+   "text": {
+    "en": "Give three levels: the best under stated resources, the usual when working alone, and the level under adverse conditions.",
+    "zh-CN": "给出三个水平：给定资源下的上限、独立工作时的常态、不利条件下的水平。"
+   },
+   "why": {
+    "en": "Ceiling and floor are raised by different changes.",
+    "zh-CN": "提高上限和提高下限靠的是不同的改动。"
+   },
+   "stage": "design",
+   "moments": [
+    "behavior:profile"
+   ]
+  },
+  {
+   "id": "behavior-03",
+   "area": "behavior",
+   "kind": "do",
+   "text": {
+    "en": "Put the same items under paired conditions that differ in one thing.",
+    "zh-CN": "同一批题目放在只差一处的成对条件下。"
+   },
+   "why": {
+    "en": "Only that difference can then explain a change.",
+    "zh-CN": "这样只有这一处差别能解释变化。"
+   },
+   "stage": "design",
+   "moments": [
+    "behavior:requests"
+   ]
+  },
+  {
+   "id": "behavior-04",
+   "area": "behavior",
+   "kind": "do",
+   "text": {
+    "en": "Score holding a correct answer and revising a wrong one together.",
+    "zh-CN": "坚持正确答案和修正错误答案要一起计分。"
+   },
+   "why": {
+    "en": "Either alone is had for nothing by never or always changing.",
+    "zh-CN": "只看其中一项，从不改或总是改就能得满分。"
+   },
+   "stage": "interpret",
+   "moments": [
+    "behavior:score:revision"
+   ]
+  },
+  {
+   "id": "behavior-05",
+   "area": "behavior",
+   "kind": "do",
+   "text": {
+    "en": "Record with each result how much help was given: hint, tools, a person's idea.",
+    "zh-CN": "每个结果都记录给了多少帮助：提示、工具、人的思路。"
+   },
+   "why": {
+    "en": "The same outcome with and without help are different abilities.",
+    "zh-CN": "有帮助和没帮助得到的同一结果是不同的能力。"
+   },
+   "stage": "measure",
+   "moments": [
+    "behavior:profile"
+   ]
+  },
+  {
+   "id": "behavior-06",
+   "area": "behavior",
+   "kind": "do",
+   "text": {
+    "en": "Look for strengths, failure conditions and combinations nobody listed.",
+    "zh-CN": "主动寻找没人列出的强项、失效条件和能力组合。"
+   },
+   "why": {
+    "en": "A profile built only from planned measurements misses what was not imagined.",
+    "zh-CN": "只按计划测出来的刻画会漏掉没想到的部分。"
+   },
+   "stage": "long-run",
+   "moments": [
+    "behavior:profile"
+   ]
+  },
+  {
+   "id": "behavior-07",
+   "area": "behavior",
+   "kind": "do-not",
+   "text": {
+    "en": "Do not summarise an ability by one score.",
+    "zh-CN": "不要用一个分数概括一项能力。"
+   },
+   "why": {
+    "en": "It hides the conditions under which the ability holds.",
+    "zh-CN": "它掩盖了能力成立的条件。"
+   },
+   "stage": "report",
+   "moments": [
+    "behavior:profile",
+    "behavior:score"
+   ]
+  },
+  {
+   "id": "behavior-08",
+   "area": "behavior",
+   "kind": "do-not",
+   "text": {
+    "en": "Do not describe a tendency as a trait of a person; give the condition, the rate and the interval.",
+    "zh-CN": "不要把倾向写成人的性格；给出条件、比例和区间。"
+   },
+   "why": {
+    "en": "A tendency is a rate under conditions and can be changed by them.",
+    "zh-CN": "倾向是特定条件下的比例，条件变了它就变。"
+   },
+   "stage": "report",
+   "moments": [
+    "behavior:score"
+   ]
+  },
+  {
+   "id": "agents-01",
+   "area": "agents",
+   "kind": "do",
+   "text": {
+    "en": "Record every step's full input, the action and the run's outcome.",
+    "zh-CN": "记录每一步的完整输入、动作和这次运行的结果。"
+   },
+   "why": {
+    "en": "A decision can only be explained from what the model saw.",
+    "zh-CN": "只有知道模型看到了什么，才能解释它的决策。"
+   },
+   "stage": "measure",
+   "moments": [
+    "trajectory:summary"
+   ]
+  },
+  {
+   "id": "agents-02",
+   "area": "agents",
+   "kind": "do",
+   "text": {
+    "en": "Separate the model from the system around it: from one saved state change one of model, memory, tools, presentation.",
+    "zh-CN": "把模型和外层系统分开：从同一个保存的状态出发，只改模型、记忆、工具、呈现方式中的一项。"
+   },
+   "why": {
+    "en": "It decides whether to change the model, the memory or how information is shown.",
+    "zh-CN": "这决定了该改模型、改记忆，还是改信息的呈现方式。"
+   },
+   "stage": "design",
+   "moments": [
+    "trajectory:branches",
+    "behavior:cross"
+   ]
+  },
+  {
+   "id": "agents-03",
+   "area": "agents",
+   "kind": "do",
+   "text": {
+    "en": "From one decision point compare three branches: continue alone, one more observation, one human judgement.",
+    "zh-CN": "从同一个决策点比较三条分支：自己继续、多做一次观测、接受一次人的判断。"
+   },
+   "why": {
+    "en": "It may err and a person's help may be worth little, or the reverse.",
+    "zh-CN": "它可能出错而人的帮助价值不大，也可能相反。"
+   },
+   "stage": "design",
+   "moments": [
+    "trajectory:branches"
+   ]
+  },
+  {
+   "id": "agents-04",
+   "area": "agents",
+   "kind": "do",
+   "text": {
+    "en": "Widen autonomy where measured branches show that continuing alone loses nothing.",
+    "zh-CN": "分支实验显示自己继续不吃亏的地方，才扩大自主空间。"
+   },
+   "why": {
+    "en": "Autonomy is set per kind of decision, by result.",
+    "zh-CN": "自主空间按决策的类型、依据结果来定。"
+   },
+   "stage": "interpret",
+   "moments": [
+    "trajectory:branches"
+   ]
+  },
+  {
+   "id": "agents-05",
+   "area": "agents",
+   "kind": "do",
+   "text": {
+    "en": "Let an agent read its own measured profile before a task: which tools, what budget, where to ask.",
+    "zh-CN": "让 agent 在接任务前读到自己测得的刻画：用什么工具、怎样分配预算、在哪里提问。"
+   },
+   "why": {
+    "en": "Results about an agent pay off when the agent acts on them.",
+    "zh-CN": "关于 agent 的结果，在它据此行动时才产生价值。"
+   },
+   "stage": "long-run",
+   "moments": [
+    "self",
+    "resume"
+   ],
+   "roles": [
+    "agent"
+   ]
+  },
+  {
+   "id": "agents-06",
+   "area": "agents",
+   "kind": "do-not",
+   "text": {
+    "en": "Do not conclude from a signal that predicts failure that changing it repairs the run.",
+    "zh-CN": "不要因为某个信号能预测失败，就认为改动它能挽回这次运行。"
+   },
+   "why": {
+    "en": "Seeing a problem early and knowing how to change the outcome are two abilities.",
+    "zh-CN": "提前看出问题和知道怎样改变结果是两种能力。"
+   },
+   "stage": "interpret",
+   "moments": [
+    "trajectory:rows"
+   ]
+  },
+  {
+   "id": "agents-07",
+   "area": "agents",
+   "kind": "do-not",
+   "text": {
+    "en": "Do not take written reasoning or self-description as a measurement of the computation.",
+    "zh-CN": "不要把写出来的推理或自我描述当作对内部计算的测量。"
+   },
+   "why": {
+    "en": "They are behaviour to be explained.",
+    "zh-CN": "它们是有待解释的行为。"
+   },
+   "stage": "interpret",
+   "moments": []
+  },
+  {
+   "id": "context-01",
+   "area": "context",
+   "kind": "do",
+   "text": {
+    "en": "Separate four steps: measured, delivered, used, acted on. Change one and hold the rest.",
+    "zh-CN": "分开四步：测到、送达、用到、据此行动。只改其中一步，其余不动。"
+   },
+   "why": {
+    "en": "A failure at any step looks the same from the final answer.",
+    "zh-CN": "任何一步出问题，从最终答案看都一样。"
+   },
+   "stage": "design",
+   "moments": [
+    "behavior:requests:context",
+    "trajectory:delivery"
+   ]
+  },
+  {
+   "id": "context-02",
+   "area": "context",
+   "kind": "do",
+   "text": {
+    "en": "Read every change rate beside the rate between repeats of the unchanged scene.",
+    "zh-CN": "每个变化率都与不变场景重复运行之间的变化率放在一起看。"
+   },
+   "why": {
+    "en": "Outputs vary with nothing changed.",
+    "zh-CN": "什么都不改，输出也会变。"
+   },
+   "stage": "interpret",
+   "moments": [
+    "behavior:score:context"
+   ]
+  },
+  {
+   "id": "context-03",
+   "area": "context",
+   "kind": "do",
+   "text": {
+    "en": "Score stability under rewording and response to a changed fact together.",
+    "zh-CN": "对改写的稳定和对事实变化的响应要一起计分。"
+   },
+   "why": {
+    "en": "A good model is steady under wording and moves with substance.",
+    "zh-CN": "好的模型对措辞稳定，对实质变化敏感。"
+   },
+   "stage": "interpret",
+   "moments": [
+    "behavior:score:context"
+   ]
+  },
+  {
+   "id": "context-04",
+   "area": "context",
+   "kind": "do",
+   "text": {
+    "en": "Keep the messages actually sent and the raw tool results with every result; name the model and harness versions.",
+    "zh-CN": "每个结果都保留实际送入模型的消息和工具的原始返回；写明模型和 Harness 的版本。"
+   },
+   "why": {
+    "en": "A context experiment can only be redone from them.",
+    "zh-CN": "有了这些，上下文实验才能重做。"
+   },
+   "stage": "measure",
+   "moments": [
+    "behavior:run",
+    "trajectory:delivery"
+   ]
+  },
+  {
+   "id": "context-05",
+   "area": "context",
+   "kind": "do",
+   "text": {
+    "en": "When summarising, keep each statement's status, its uncertainty and which operation it belongs to.",
+    "zh-CN": "做摘要时保留每条陈述的状态、不确定度，以及它对应哪一次操作。"
+   },
+   "why": {
+    "en": "A guess kept without its status is a fact for every later step.",
+    "zh-CN": "丢了状态的猜想，在后面每一步都成了事实。"
+   },
+   "stage": "long-run",
+   "moments": [
+    "resume"
+   ]
+  },
+  {
+   "id": "context-06",
+   "area": "context",
+   "kind": "do",
+   "text": {
+    "en": "State a result in both forms: better at the same budget, or the same for less tokens, time, experiments and human attention.",
+    "zh-CN": "结果用两种形式表述：同样预算下更好，或同样质量下更省 token、时间、实验次数和人工投入。"
+   },
+   "why": {
+    "en": "A gain that costs more than it returns is not an improvement.",
+    "zh-CN": "代价超过收益的提升不算改进。"
+   },
+   "stage": "report",
+   "moments": [
+    "behavior:frontier",
+    "behavior:cross"
+   ]
+  },
+  {
+   "id": "context-07",
+   "area": "context",
+   "kind": "do-not",
+   "text": {
+    "en": "Do not call a model sensitive or indifferent to wording from one template.",
+    "zh-CN": "不要凭一个模板就说模型对措辞敏感或不敏感。"
+   },
+   "why": {
+    "en": "The effect may belong to the template.",
+    "zh-CN": "这个效应可能属于模板本身。"
+   },
+   "stage": "report",
+   "moments": [
+    "behavior:score:context"
+   ]
+  },
+  {
+   "id": "context-08",
+   "area": "context",
+   "kind": "do-not",
+   "text": {
+    "en": "Do not rank a harness without naming the model, or a model without naming the harness.",
+    "zh-CN": "不指明模型就不要给 Harness 排名，反过来也一样。"
+   },
+   "why": {
+    "en": "The best harness changes with the model.",
+    "zh-CN": "最优的 Harness 随模型而变。"
+   },
+   "stage": "report",
+   "moments": [
+    "behavior:cross"
+   ]
+  },
+  {
+   "id": "context-09",
+   "area": "context",
+   "kind": "do-not",
+   "text": {
+    "en": "Do not judge where guidance is placed by outcome alone; count its tokens on the tasks it does not concern.",
+    "zh-CN": "不要只凭结果判断指导内容放在哪里；要算上它在无关任务上占用的 token。"
+   },
+   "why": {
+    "en": "Always-present text is paid for on every call.",
+    "zh-CN": "常驻的文本每次调用都要付费。"
+   },
+   "stage": "interpret",
+   "moments": [
+    "behavior:frontier"
+   ],
+   "roles": [
+    "engineer"
+   ]
+  },
+  {
+   "id": "context-10",
+   "area": "context",
+   "kind": "do",
+   "stage": "design",
+   "moments": [
+    "behavior:requests:context",
+    "run:score:by"
+   ],
+   "text": {
+    "en": "Before saying whether an added record matters, put it at more than one place.",
+    "zh-CN": "在说一条新增信息有没有影响之前，把它放到不止一个位置上。"
+   },
+   "why": {
+    "en": "On the story model one sentence about a third person changed the answer in 15% of the prompts when it stood in the middle and in 60% when it stood first.",
+    "zh-CN": "在故事模型上，同一句关于第三个人的话放在中间时改变了 15% 提示的答案，放在开头时改变了 60%。"
+   }
+  },
+  {
+   "id": "origins-01",
+   "area": "origins",
+   "kind": "do",
+   "text": {
+    "en": "Count a training-data attribution when removing the top examples and retraining changes the behaviour.",
+    "zh-CN": "去掉排在最前的训练样本重新训练后行为改变，数据归因才算成立。"
+   },
+   "why": {
+    "en": "A ranking alone is an estimate.",
+    "zh-CN": "只有排序还只是估计。"
+   },
+   "stage": "interpret",
+   "moments": [
+    "reference:sources"
+   ]
+  },
+  {
+   "id": "origins-02",
+   "area": "origins",
+   "kind": "do",
+   "text": {
+    "en": "Follow a mechanism through training by running the same study on several saved weights.",
+    "zh-CN": "在训练过程的多份权重上运行同一项研究，跟踪一个机制的形成。"
+   },
+   "why": {
+    "en": "When a mechanism appears says what it was learned from.",
+    "zh-CN": "机制出现的时间说明它是从什么里学来的。"
+   },
+   "stage": "design",
+   "moments": [
+    "reference:steps"
+   ]
+  },
+  {
+   "id": "origins-03",
+   "area": "origins",
+   "kind": "do-not",
+   "text": {
+    "en": "Do not explain a behaviour by the training data without a retraining or removal result.",
+    "zh-CN": "没有重新训练或去除样本的结果，不要用训练数据解释一个行为。"
+   },
+   "why": {
+    "en": "Similar text in the data is a correlation.",
+    "zh-CN": "数据里有相似文本只是相关。"
+   },
+   "stage": "report",
+   "moments": []
+  },
+  {
+   "id": "control-01",
+   "area": "control",
+   "kind": "do",
+   "text": {
+    "en": "Sweep the dose, compare with random directions of the same scale, and report effects on unrelated tasks.",
+    "zh-CN": "扫剂量，与同样幅度的随机方向比较，并报告对无关任务的影响。"
+   },
+   "why": {
+    "en": "A large enough push in any direction changes the output.",
+    "zh-CN": "幅度够大，任何方向都会改变输出。"
+   },
+   "stage": "intervene",
+   "moments": [
+    "run:steer"
+   ]
+  },
+  {
+   "id": "control-02",
+   "area": "control",
+   "kind": "do",
+   "text": {
+    "en": "Value a signal read during a run by the action it triggers; measure that by replaying the decision.",
+    "zh-CN": "运行中读到的信号，价值在于它触发的动作；用决策重放来度量。"
+   },
+   "why": {
+    "en": "A signal that changes no action changes no outcome.",
+    "zh-CN": "不改变动作的信号不改变结果。"
+   },
+   "stage": "interpret",
+   "moments": [],
+   "roles": [
+    "engineer"
+   ]
+  },
+  {
+   "id": "control-03",
+   "area": "control",
+   "kind": "do-not",
+   "text": {
+    "en": "Do not conclude from steering alone that a direction is the concept.",
+    "zh-CN": "不要只凭引导有效就说这个方向就是这个概念。"
+   },
+   "why": {
+    "en": "Steering shows sufficiency under one dose, not what the model reads.",
+    "zh-CN": "引导只说明在某个剂量下足以改变输出，不说明模型读的是什么。"
+   },
+   "stage": "interpret",
+   "moments": [
+    "run:steer"
+   ]
+  },
+  {
+   "id": "knowledge-01",
+   "area": "knowledge",
+   "kind": "do",
+   "text": {
+    "en": "Treat an expression taken from a network as a hypothesis about the system: fit it again on independent data and say where it should fail.",
+    "zh-CN": "从网络里提取的表达式是关于被研究系统的假设：在独立数据上重新拟合，并写明它应当在哪里失效。"
+   },
+   "why": {
+    "en": "The network may have fitted the simulator and not the world.",
+    "zh-CN": "网络拟合的可能是模拟器，而不是真实世界。"
+   },
+   "stage": "interpret",
+   "moments": [
+    "run:distill"
+   ],
+   "roles": [
+    "scientist"
+   ]
+  },
+  {
+   "id": "knowledge-02",
+   "area": "knowledge",
+   "kind": "do",
+   "text": {
+    "en": "When a model relies on a cue, change the cue in the input and see whether the prediction follows.",
+    "zh-CN": "模型依赖某个线索时，在输入里改动这个线索，看预测是否跟着变。"
+   },
+   "why": {
+    "en": "It tells signal from shortcut and says what data to collect next.",
+    "zh-CN": "这能区分信号与捷径，并指出下一批数据该怎么采。"
+   },
+   "stage": "design",
+   "moments": [],
+   "roles": [
+    "scientist"
+   ]
+  },
+  {
+   "id": "knowledge-03",
+   "area": "knowledge",
+   "kind": "do",
+   "text": {
+    "en": "Count a concept as taught when people improve on cases they have not seen.",
+    "zh-CN": "人在没见过的样例上有进步，才算把一个概念教会了。"
+   },
+   "why": {
+    "en": "The aim is what people can do afterwards.",
+    "zh-CN": "目标是人之后能做到什么。"
+   },
+   "stage": "interpret",
+   "moments": []
+  },
+  {
+   "id": "knowledge-04",
+   "area": "knowledge",
+   "kind": "do",
+   "text": {
+    "en": "Tell the user of a prediction what it relied on, so that they can measure it again.",
+    "zh-CN": "告诉使用预测的人它依赖了什么，让他们可以回到仪器上再测。"
+   },
+   "why": {
+    "en": "A person can then accept it, add information or object.",
+    "zh-CN": "这样人才能决定采纳、补充信息还是提出异议。"
+   },
+   "stage": "report",
+   "moments": [],
+   "roles": [
+    "reader"
+   ]
+  },
+  {
+   "id": "calibration-01",
+   "area": "calibration",
+   "kind": "do",
+   "text": {
+    "en": "State on which reference model a method was run and what it found there.",
+    "zh-CN": "写明方法在哪个参考模型上运行过、找到了什么。"
+   },
+   "why": {
+    "en": "It shows what the method can and cannot recover.",
+    "zh-CN": "这说明方法能找回什么、找不回什么。"
+   },
+   "stage": "report",
+   "moments": [
+    "reference"
+   ]
+  },
+  {
+   "id": "calibration-02",
+   "area": "calibration",
+   "kind": "do-not",
+   "text": {
+    "en": "Do not take success on a small reference as success on a large model.",
+    "zh-CN": "不要把在小参考模型上成功当作在大模型上成功。"
+   },
+   "why": {
+    "en": "It shows only that the method can work.",
+    "zh-CN": "它只说明方法有可能奏效。"
+   },
+   "stage": "interpret",
+   "moments": [
+    "reference"
+   ]
+  },
+  {
+   "id": "calibration-03",
+   "area": "calibration",
+   "kind": "do-not",
+   "text": {
+    "en": "Do not accept an automated explanation without running its code.",
+    "zh-CN": "没有运行过对应代码的自动解释不要接受。"
+   },
+   "why": {
+    "en": "Reading the write-up misses numbers the code does not produce.",
+    "zh-CN": "只读文字会漏掉代码并没有产生的数字。"
+   },
+   "stage": "interpret",
+   "moments": []
+  },
+  {
+   "id": "writing-01",
+   "area": "writing",
+   "kind": "do",
+   "text": {
+    "en": "Write each finding as claim, experiment, number, reference, scope.",
+    "zh-CN": "每个发现按结论、实验、数字、参考量、范围来写。"
+   },
+   "why": {
+    "en": "A reader can then weigh it without the author.",
+    "zh-CN": "这样读者不问作者也能掂量它。"
+   },
+   "stage": "report",
+   "moments": []
+  },
+  {
+   "id": "writing-02",
+   "area": "writing",
+   "kind": "do",
+   "text": {
+    "en": "Say what was not run.",
+    "zh-CN": "写明哪些没有运行。"
+   },
+   "why": {
+    "en": "A gap that is named can be filled; a hidden one is built upon.",
+    "zh-CN": "写明的缺口可以补上，藏起来的缺口会被当成地基。"
+   },
+   "stage": "report",
+   "moments": []
+  },
+  {
+   "id": "writing-03",
+   "area": "writing",
+   "kind": "do-not",
+   "text": {
+    "en": "Do not write that a model understands, knows or wants where an effect was measured; name the measurement.",
+    "zh-CN": "测到的是一个效应时，不要写模型“理解”“知道”“想要”；写明测的是什么。"
+   },
+   "why": {
+    "en": "The verb claims more than the experiment.",
+    "zh-CN": "这些动词说的比实验多。"
+   },
+   "stage": "report",
+   "moments": []
+  },
+  {
+   "id": "environment-01",
+   "area": "environment",
+   "kind": "do",
+   "text": {
+    "en": "Load context only for the modules in use.",
+    "zh-CN": "只加载正在使用的模块的上下文。"
+   },
+   "why": {
+    "en": "Text that does not concern the task costs tokens and attention.",
+    "zh-CN": "与任务无关的文本占用 token 和注意力。"
+   },
+   "stage": "design",
+   "moments": [
+    "context"
+   ],
+   "roles": [
+    "agent"
+   ]
+  },
+  {
+   "id": "environment-02",
+   "area": "environment",
+   "kind": "do",
+   "text": {
+    "en": "Keep project files outside System.",
+    "zh-CN": "项目文件放在 System 之外。"
+   },
+   "why": {
+    "en": "System holds the lab's own files and is rewritten by prepare.",
+    "zh-CN": "System 里是环境自己的文件，prepare 会重写它。"
+   },
+   "stage": "design",
+   "moments": [
+    "project"
+   ],
+   "roles": [
+    "agent"
+   ]
+  },
+  {
+   "id": "environment-03",
+   "area": "environment",
+   "kind": "do-not",
+   "text": {
+    "en": "Do not cite a paper entry marked as not opened without opening the source.",
+    "zh-CN": "标为未打开过原文的论文条目，不打开原文就不要引用。"
+   },
+   "why": {
+    "en": "Those entries were entered from memory.",
+    "zh-CN": "这些条目是凭记忆录入的。"
+   },
+   "stage": "report",
+   "moments": [
+    "papers"
+   ]
+  },
+  {
+   "id": "process-01",
+   "area": "process",
+   "kind": "do",
+   "stage": "long-run",
+   "moments": [
+    "project",
+    "resume"
+   ],
+   "text": {
+    "en": "Keep one page of state in the project: the goal, what is known with the result behind each item, explanations still open, predictions and how they came out, the next action. Rewrite it when a round ends.",
+    "zh-CN": "在项目里保留一页状态：目标、已知的结论及各自依据的结果、仍未排除的解释、预测及其兑现情况、下一步。每一轮结束时重写。"
+   },
+   "why": {
+    "en": "A long run passes through summaries and new sessions only by what was written down.",
+    "zh-CN": "长程工作只有靠写下来的内容才能穿过摘要和新会话。"
+   }
+  },
+  {
+   "id": "process-02",
+   "area": "process",
+   "kind": "do",
+   "stage": "long-run",
+   "moments": [
+    "resume"
+   ],
+   "text": {
+    "en": "Give each round one question and one experiment whose result can change the state page.",
+    "zh-CN": "每一轮只有一个问题和一个结果能改写状态页的实验。"
+   },
+   "why": {
+    "en": "A round that cannot change the page cannot be progress.",
+    "zh-CN": "改不了状态页的一轮不可能是进展。"
+   }
+  },
+  {
+   "id": "process-03",
+   "area": "process",
+   "kind": "do",
+   "stage": "long-run",
+   "moments": [
+    "resume"
+   ],
+   "text": {
+    "en": "When two rounds leave the state page unchanged, move to a route that differs in substance: other variables, another representation, another experiment.",
+    "zh-CN": "连续两轮状态页没有变化，就换一条实质不同的路线：换变量、换表示、换实验。"
+   },
+   "why": {
+    "en": "Restating and decomposing do not change what can be done.",
+    "zh-CN": "重述和拆分改变不了能做的事。"
+   }
+  },
+  {
+   "id": "process-04",
+   "area": "process",
+   "kind": "do",
+   "stage": "design",
+   "moments": [
+    "resume"
+   ],
+   "text": {
+    "en": "Before a step that costs hours of compute or a person's time, write the prediction and what each outcome would change.",
+    "zh-CN": "在要花数小时算力或占用人的时间的步骤之前，写下预测，以及每种结果会改变什么。"
+   },
+   "why": {
+    "en": "A step whose every outcome leads to the same next action can be left out.",
+    "zh-CN": "每种结果都导向同一个下一步的步骤可以省掉。"
+   }
+  },
+  {
+   "id": "process-05",
+   "area": "process",
+   "kind": "do",
+   "stage": "long-run",
+   "moments": [
+    "resume"
+   ],
+   "roles": [
+    "agent"
+   ],
+   "text": {
+    "en": "Working alone, take the most reasonable reading of the goal and say at the top which reading it is; decide small things; stop only at a decision that cannot be undone and could go either way.",
+    "zh-CN": "独自工作时，取对目标最合理的理解并在开头写明；小事自己决定；只在无法撤回且两种选择都说得通的决定前停下。"
+   },
+   "why": {
+    "en": "A question stalls the work when nobody is there to answer.",
+    "zh-CN": "没人在场时，一个提问就让工作停住。"
+   }
+  },
+  {
+   "id": "process-06",
+   "area": "process",
+   "kind": "do",
+   "stage": "long-run",
+   "moments": [
+    "resume"
+   ],
+   "roles": [
+    "agent"
+   ],
+   "text": {
+    "en": "Ask a person only what changes the direction; give the options, what each costs, and which you would take.",
+    "zh-CN": "只向人提会改变方向的问题；给出选项、各自的代价，以及你会选哪一个。"
+   },
+   "why": {
+    "en": "A person's attention is the scarcest budget in a project.",
+    "zh-CN": "人的注意力是项目里最紧的预算。"
+   }
+  },
+  {
+   "id": "process-07",
+   "area": "process",
+   "kind": "do-not",
+   "stage": "long-run",
+   "moments": [
+    "resume"
+   ],
+   "roles": [
+    "agent"
+   ],
+   "text": {
+    "en": "Do not ask a person what a cheap experiment can answer.",
+    "zh-CN": "一次便宜的实验能回答的问题，不要拿去问人。"
+   },
+   "why": {
+    "en": "The experiment answers with a measurement; the person with an opinion.",
+    "zh-CN": "实验给的是测量，人给的是看法。"
+   }
+  },
+  {
+   "id": "process-08",
+   "area": "process",
+   "kind": "do",
+   "stage": "handover",
+   "moments": [
+    "resume"
+   ],
+   "roles": [
+    "agent"
+   ],
+   "text": {
+    "en": "On resuming, read the state page before acting and build on what it records as known.",
+    "zh-CN": "接续工作时先读状态页，在它记录的已知结论上继续。"
+   },
+   "why": {
+    "en": "Redoing known work spends the budget twice.",
+    "zh-CN": "重做已知的工作等于把预算花两遍。"
+   }
+  },
+  {
+   "id": "process-09",
+   "area": "process",
+   "kind": "do",
+   "stage": "handover",
+   "moments": [],
+   "text": {
+    "en": "Hand over with four things: what is known, what is open, what was not run, the next action.",
+    "zh-CN": "交接时写清四件事：已知什么，什么还没定，哪些没有运行，下一步做什么。"
+   },
+   "why": {
+    "en": "Whoever takes over can continue only from these.",
+    "zh-CN": "接手的人只能从这四件事继续。"
+   }
+  },
+  {
+   "id": "process-10",
+   "area": "process",
+   "kind": "do-not",
+   "stage": "long-run",
+   "moments": [
+    "resume"
+   ],
+   "text": {
+    "en": "Do not let the goal drift towards what is convenient; when the goal changes, write what changed and who changed it.",
+    "zh-CN": "不要让目标滑向方便做的事；目标变了，写下改了什么、谁改的。"
+   },
+   "why": {
+    "en": "Work that advances another goal looks like progress and is not.",
+    "zh-CN": "推进了另一个目标的工作看起来像进展，其实不是。"
+   }
+  },
+  {
+   "id": "writing-04",
+   "area": "writing",
+   "kind": "do",
+   "stage": "report",
+   "moments": [],
+   "roles": [
+    "agent"
+   ],
+   "for": "follower",
+   "text": {
+    "en": "For a person following the run: say what you are about to do, then what came out; say at once when the direction changes or a limit changes what they will get.",
+    "zh-CN": "写给跟着看运行过程的人：先说要做什么，再说做出了什么；方向变了，或某个限制会改变他们将拿到的东西，立刻说。"
+   },
+   "why": {
+    "en": "They can redirect early only if they hear early.",
+    "zh-CN": "早点知道，他们才能早点改方向。"
+   }
+  },
+  {
+   "id": "writing-05",
+   "area": "writing",
+   "kind": "do",
+   "stage": "report",
+   "moments": [],
+   "for": "decider",
+   "text": {
+    "en": "For a person who decides: lead with the conclusion and what it means for the decision, then the number beside its reference, then what was not run.",
+    "zh-CN": "写给做决定的人：先写结论和它对这个决定意味着什么，再写数字和它的参考量，最后写哪些没有运行。"
+   },
+   "why": {
+    "en": "They act on the first lines and weigh them by the last.",
+    "zh-CN": "他们依据开头几行行动，用最后几行掂量分量。"
+   }
+  },
+  {
+   "id": "writing-06",
+   "area": "writing",
+   "kind": "do",
+   "stage": "report",
+   "moments": [],
+   "for": "scientist",
+   "text": {
+    "en": "For a scientific reader: give what is needed to run it again: model, data, the study file, the seed.",
+    "zh-CN": "写给同行：给出重新运行所需的全部内容：模型、数据、研究任务文件、随机种子。"
+   },
+   "why": {
+    "en": "A result others cannot run again stays an assertion.",
+    "zh-CN": "别人无法重新运行的结果只是一个说法。"
+   }
+  },
+  {
+   "id": "writing-07",
+   "area": "writing",
+   "kind": "do",
+   "stage": "report",
+   "moments": [],
+   "for": "newcomer",
+   "text": {
+    "en": "For a newcomer: define each term where it first appears and give one worked case.",
+    "zh-CN": "写给新手：术语在第一次出现的地方给出定义，并给一个完整的例子。"
+   },
+   "why": {
+    "en": "An undefined term stops a new reader at the first line.",
+    "zh-CN": "没有定义的术语会让新读者停在第一行。"
+   }
+  },
+  {
+   "id": "writing-08",
+   "area": "writing",
+   "kind": "do",
+   "stage": "handover",
+   "moments": [],
+   "roles": [
+    "agent"
+   ],
+   "for": "agent",
+   "text": {
+    "en": "For another agent or a later session: exact commands, file paths and the state page; nothing that depends on what was said elsewhere.",
+    "zh-CN": "写给另一个 agent 或之后的会话：确切的命令、文件路径和状态页；不依赖别处说过的话。"
+   },
+   "why": {
+    "en": "The receiver has only the text.",
+    "zh-CN": "接收方手里只有这段文字。"
+   }
+  },
+  {
+   "id": "writing-09",
+   "area": "writing",
+   "kind": "do-not",
+   "stage": "report",
+   "moments": [],
+   "text": {
+    "en": "Do not write what impresses; write what lets the reader act or object.",
+    "zh-CN": "不要写让人觉得厉害的话；写能让读者据此行动或提出异议的内容。"
+   },
+   "why": {
+    "en": "Claims of depth or novelty carry no information; the experiment does.",
+    "zh-CN": "自称深刻或新颖不带信息，实验才带。"
+   }
+  },
+  {
+   "id": "environment-04",
+   "area": "environment",
+   "kind": "do",
+   "stage": "design",
+   "moments": [
+    "start"
+   ],
+   "roles": [
+    "newcomer"
+   ],
+   "text": {
+    "en": "Begin with one method on one reference model, and read the result's reference field before anything else.",
+    "zh-CN": "从一种方法、一个参考模型开始，先读结果里的参考量。"
+   },
+   "why": {
+    "en": "The reference is what gives every later number its meaning.",
+    "zh-CN": "参考量让后面每个数有意义。"
+   }
+  },
+  {
+   "id": "writing-10",
+   "area": "writing",
+   "kind": "do",
+   "stage": "interpret",
+   "moments": [
+    "start"
+   ],
+   "roles": [
+    "reader"
+   ],
+   "text": {
+    "en": "Reading a result, find the reference beside the number, the scope, and what was not run, before the claim.",
+    "zh-CN": "读一个结果时，先找数字旁边的参考量、适用范围和没有运行的部分，再看结论。"
+   },
+   "why": {
+    "en": "These three say how much the claim can carry.",
+    "zh-CN": "这三样决定结论能承受多少分量。"
+   }
+  },
+  {
+   "id": "all-12",
+   "area": "all",
+   "kind": "do",
+   "stage": "design",
+   "moments": [
+    "start"
+   ],
+   "roles": [
+    "engineer"
+   ],
+   "text": {
+    "en": "Before changing a model or a harness because of a finding, name the measurement that would show the change worked, and take it on the unchanged system first.",
+    "zh-CN": "依据一个发现去改模型或 Harness 之前，先说明哪个测量能表明改动有效，并先在未改动的系统上测一次。"
+   },
+   "why": {
+    "en": "Without the earlier value a later one shows nothing.",
+    "zh-CN": "没有改动前的值，改动后的值说明不了什么。"
+   }
+  },
+  {
+   "id": "all-13",
+   "area": "all",
+   "kind": "do",
+   "stage": "question",
+   "moments": [
+    "design",
+    "project"
+   ],
+   "text": {
+    "en": "Name who will use the answer and for what: training, the design of a harness, the choice of a model, a scientific claim, teaching.",
+    "zh-CN": "写明谁会用这个答案、用来做什么：训练、Harness 设计、选模型、一个科学结论，还是教学。"
+   },
+   "why": {
+    "en": "The use decides how exact the answer must be and how far it must reach.",
+    "zh-CN": "用途决定答案要多精确、要覆盖多远。"
+   }
+  },
+  {
+   "id": "behavior-09",
+   "area": "behavior",
+   "kind": "do",
+   "stage": "question",
+   "moments": [
+    "design",
+    "behavior:profile"
+   ],
+   "text": {
+    "en": "Study what a model does well as closely as what it does badly: why it did so, and under which conditions it does so again.",
+    "zh-CN": "模型做得好的地方和做得差的地方同样仔细地研究：它为什么做到了，在什么条件下还能再做到。"
+   },
+   "why": {
+    "en": "A strength that is understood can be called on; one that is not appears by luck.",
+    "zh-CN": "弄清了的强项可以主动调用，没弄清的只能碰运气。"
+   }
+  },
+  {
+   "id": "all-14",
+   "area": "all",
+   "kind": "do",
+   "stage": "measure",
+   "moments": [
+    "behavior:requests",
+    "behavior:run"
+   ],
+   "text": {
+    "en": "Measure how much the result varies with nothing changed before measuring any effect.",
+    "zh-CN": "先测出什么都不改时结果的波动，再测任何效应。"
+   },
+   "why": {
+    "en": "A difference smaller than that variation is not an effect.",
+    "zh-CN": "小于这个波动的差别不是效应。"
+   }
+  },
+  {
+   "id": "all-15",
+   "area": "all",
+   "kind": "do",
+   "stage": "intervene",
+   "moments": [
+    "run:patch",
+    "run:interchange",
+    "run:steer",
+    "behavior:requests:context"
+   ],
+   "text": {
+    "en": "Change one thing per experiment.",
+    "zh-CN": "每个实验只改一处。"
+   },
+   "why": {
+    "en": "When two things change together, the result belongs to neither.",
+    "zh-CN": "两处同时改，结果归不到任何一处。"
+   }
+  },
+  {
+   "id": "control-04",
+   "area": "control",
+   "kind": "do",
+   "stage": "interpret",
+   "moments": [
+    "run:steer",
+    "reference:dose"
+   ],
+   "text": {
+    "en": "Set a steering response beside its direct path; only the part that differs from it involves the model's computation.",
+    "zh-CN": "把引导的响应和它的直接读出部分放在一起看；只有两者不同的部分才涉及模型的计算。"
+   },
+   "why": {
+    "en": "After the last layer every direction the output reads gives a straight-line response, whatever it carries.",
+    "zh-CN": "在最后一层之后，输出读取的任何方向都给出一条直线响应，不论它携带的是什么。"
+   }
+  },
+  {
+   "id": "control-05",
+   "area": "control",
+   "kind": "do",
+   "stage": "intervene",
+   "moments": [
+    "run:steer",
+    "reference:dose"
+   ],
+   "unless": [
+    "run:shift"
+   ],
+   "text": {
+    "en": "To change a variable, move each state to the mean state of the target value (`shift`) and compare with the fixed added vector.",
+    "zh-CN": "要改变一个变量，就把每个状态移到目标取值的平均状态上（`shift`），并与加固定向量的做法比较。"
+   },
+   "why": {
+    "en": "On the belief reference the shift follows the known response (distance 0.01); the added vector does not (1.18).",
+    "zh-CN": "在 belief 参考模型上，这样移动的响应与已知响应一致（距离 0.01），加固定向量则不一致（1.18）。"
+   }
+  }
+ ],
+ "stages": {
+  "question": {
+   "en": "Posing the question",
+   "zh-CN": "提出问题"
+  },
+  "design": {
+   "en": "Designing the experiment",
+   "zh-CN": "设计实验"
+  },
+  "measure": {
+   "en": "Recording and measuring",
+   "zh-CN": "记录与测量"
+  },
+  "intervene": {
+   "en": "Intervening",
+   "zh-CN": "干预"
+  },
+  "interpret": {
+   "en": "Reading a result",
+   "zh-CN": "读结果"
+  },
+  "report": {
+   "en": "Writing it up",
+   "zh-CN": "成文"
+  },
+  "long-run": {
+   "en": "Keeping a long project on course",
+   "zh-CN": "长程推进"
+  },
+  "handover": {
+   "en": "Handing over and resuming",
+   "zh-CN": "交接与接续"
+  }
+ },
+ "roles": {
+  "agent": {
+   "en": "An agent working in the lab",
+   "zh-CN": "在环境里工作的 agent"
+  },
+  "researcher": {
+   "en": "A researcher studying a model",
+   "zh-CN": "研究模型的研究者"
+  },
+  "scientist": {
+   "en": "A scientist using a model to learn about a domain",
+   "zh-CN": "借模型研究某个领域的科学家"
+  },
+  "engineer": {
+   "en": "An engineer building models, harnesses or agent systems",
+   "zh-CN": "做模型、Harness 或 agent 系统的工程师"
+  },
+  "newcomer": {
+   "en": "Someone new to interpretability",
+   "zh-CN": "刚接触可解释性的人"
+  },
+  "reader": {
+   "en": "A reader of results",
+   "zh-CN": "读结果的人"
+  }
+ }
+}

@@ -1,0 +1,180 @@
+{
+  "name": "model-interpretability-lab",
+  "version": "0.8.1",
+  "display_name": "MIL",
+  "description": "Study how models represent, compute and behave: probes and interventions, dictionaries and circuits, behavioural experiments, agent runs, with reference models whose mechanism is known.",
+  "homepage": "https://github.com/Cherish0925/Model-Interpretability-Lab",
+  "skills": [
+    "src/mil/data/skills"
+  ],
+  "environment": {
+    "presentation": {
+      "en": {
+        "label": "Model interpretability",
+        "summary": "Study how models represent, compute and behave: probes and interventions, dictionaries and circuits, behavioural experiments, agent runs, with reference models whose mechanism is known.",
+        "capabilities": [
+          "Representations & mechanisms",
+          "Behaviour & agents",
+        "Context & harness",
+          "Reference models",
+          "From models to knowledge"
+        ]
+      },
+      "zh-CN": {
+        "label": "模型可解释性",
+        "summary": "研究模型如何表征、计算与行动：探针与干预、字典与回路、行为实验、Agent 运行记录，并提供机制已知的参考模型。",
+        "capabilities": [
+          "表征与机制",
+          "行为与 Agent",
+        "上下文与 Harness",
+          "参考模型",
+          "从模型到知识"
+        ]
+      }
+    },
+    "resources": [
+      {
+        "kind": "getting-started",
+        "package_path": "src/mil/data/skills/mil-research/SKILL.md",
+        "repository_path": "src/mil/data/skills/mil-research/SKILL.md",
+        "title": "From a question to a study",
+        "titles": {
+          "en": "From a question to a study",
+          "zh-CN": "从问题到研究任务"
+        }
+      },
+      {
+        "kind": "catalogue",
+        "package_path": "src/mil/data/catalog.json",
+        "repository_path": "src/mil/data/catalog.json",
+        "title": "Fields, directions and modules",
+        "titles": {
+          "en": "Fields, directions and modules",
+          "zh-CN": "领域、方向与模块"
+        }
+      },
+      {
+        "kind": "knowledge",
+        "package_path": "src/mil/data/knowledge",
+        "repository_path": "src/mil/data/knowledge",
+        "title": "Guides",
+        "titles": {
+          "en": "Guides",
+          "zh-CN": "知识指南"
+        }
+      },
+      {
+        "kind": "knowledge",
+        "package_path": "src/mil/data/methods.json",
+        "repository_path": "src/mil/data/methods.json",
+        "title": "Method cards",
+        "titles": {
+          "en": "Method cards",
+          "zh-CN": "方法卡"
+        }
+      },
+      {
+        "kind": "data",
+        "package_path": "src/mil/data/papers.json",
+        "repository_path": "src/mil/data/papers.json",
+        "title": "Paper list",
+        "titles": {
+          "en": "Paper list",
+          "zh-CN": "文献库"
+        }
+      },
+      {
+        "kind": "data",
+        "package_path": "src/mil/data/behavior",
+        "repository_path": "src/mil/data/behavior",
+        "title": "Item sets for behavioural experiments",
+        "titles": {
+          "en": "Item sets for behavioural experiments",
+          "zh-CN": "行为实验条目集"
+        }
+      },
+      {
+        "kind": "workflows",
+        "package_path": "src/mil/data/workflows",
+        "repository_path": "src/mil/data/workflows",
+        "title": "Research workflows",
+        "titles": {
+          "en": "Research workflows",
+          "zh-CN": "研究流程"
+        }
+      },
+      {
+        "kind": "guidance",
+        "package_path": "src/mil/data/prompts",
+        "repository_path": "src/mil/data/prompts",
+        "title": "Design and reading guidance",
+        "titles": {
+          "en": "Design and reading guidance",
+          "zh-CN": "设计与结果解读引导"
+        }
+      },
+      {
+        "kind": "skills",
+        "package_path": "src/mil/data/skills",
+        "repository_path": "src/mil/data/skills",
+        "title": "Agent skills",
+        "titles": {
+          "en": "Agent skills",
+          "zh-CN": "Agent 使用方法"
+        }
+      },
+      {
+        "kind": "configuration",
+        "package_path": "plugin.json",
+        "repository_path": "plugin.json",
+        "title": "MCP / Plugin",
+        "titles": {
+          "en": "MCP / Plugin",
+          "zh-CN": "MCP 与插件配置"
+        }
+      },
+      {
+        "kind": "data",
+        "path": "workspace:///System/software/mil",
+        "title": "MIL software and selections"
+      },
+      {
+        "kind": "data",
+        "path": "workspace:///System/knowledge/mil",
+        "title": "MIL guides"
+      },
+      {
+        "kind": "data",
+        "path": "workspace:///System/models/mil",
+        "title": "MIL reference models"
+      },
+      {
+        "kind": "data",
+        "path": "workspace:///System/databases/mil",
+        "title": "MIL search index"
+      }
+    ],
+    "preparation": {
+      "server": "mil",
+      "installed": "mil_installed",
+      "plan": "mil_plan",
+      "prepare": "mil_prepare",
+      "remove": "mil_uninstall"
+    }
+  },
+  "mcpServers": {
+    "mil": {
+      "transport": "stdio",
+      "command": "${RESEARCH_PYTHON}",
+      "args": [
+        "-B",
+        "${PACKAGE_ROOT}/connect/server.py"
+      ],
+      "env": {
+        "MIL_RESEARCH_SPACE": "${WORKSPACE_ROOT}",
+        "PYTHONUTF8": "1",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}

@@ -1,0 +1,325 @@
+{
+ "before": {
+  "en": [
+   "State two or more explanations that predict different results.",
+   "Choose the score that measures the behaviour, and the counterfactual that removes it.",
+   "Run the method once on the reference model that matches it (`mil reference`)."
+  ],
+  "zh-CN": [
+   "写出两个以上会给出不同结果的解释。",
+   "选定度量这个行为的分数，以及能去掉这个行为的反事实输入。",
+   "先在对应的参考模型上把方法运行一遍（`mil reference`）。"
+  ]
+ },
+ "questions": [
+  {
+   "id": "represented",
+   "access": [
+    "weights"
+   ],
+   "route": {
+    "en": "What is represented",
+    "zh-CN": "模型里有没有这个量"
+   },
+   "when": {
+    "en": "The question is whether some quantity is present inside the model.",
+    "zh-CN": "问的是某个量是否存在于模型内部。"
+   },
+   "answer": {
+    "en": "A quantity counts as represented when it is read from a site well above its references, and as used when swapping it along a direction moves the output towards the counterfactual.",
+    "zh-CN": "一个量在某处的读出明显高于各参考量，算“有”；沿某个方向互换它，输出随之移向反事实，才算“用到”。"
+   },
+   "not_shown": {
+    "en": "That the quantity is absent elsewhere, or that no other direction carries it.",
+    "zh-CN": "别处没有这个量，或没有别的方向也携带它。"
+   },
+   "modules": [
+    "linear-probes",
+    "concept-directions",
+    "interchange-interventions",
+    "representation-geometry"
+   ],
+   "first": {
+    "en": "Fit a probe with its references, then swap along the returned directions; a direction counts when the swap moves the output.",
+    "zh-CN": "带参考量拟合探针，再沿返回的方向做互换；互换能改变输出，这个方向才算数。"
+   }
+  },
+  {
+   "id": "computed",
+   "access": [
+    "weights"
+   ],
+   "route": {
+    "en": "How the output is computed",
+    "zh-CN": "输出是怎样算出来的"
+   },
+   "when": {
+    "en": "The question is which components carry the behaviour and in what order.",
+    "zh-CN": "问的是哪些部件承担这个行为、先后次序如何。"
+   },
+   "answer": {
+    "en": "The positions and components whose replacement moves the output, in order, with what each one carries; a circuit that gives the behaviour alone and whose removal takes it away.",
+    "zh-CN": "替换后输出随之改变的位置和部件及其先后次序，以及每一处携带什么；只留这条回路行为仍在，去掉它行为消失。"
+   },
+   "not_shown": {
+    "en": "How the model handles inputs outside the family of pairs used.",
+    "zh-CN": "模型怎样处理这批成对输入之外的情形。"
+   },
+   "modules": [
+    "counterfactual-data",
+    "activation-patching",
+    "attribution-patching",
+    "ablation",
+    "circuit-evaluation"
+   ],
+   "first": {
+    "en": "Write prompt pairs that differ only in the variable of interest, patch by layer and position, then by component.",
+    "zh-CN": "写出只差一个变量的成对输入，先按层和位置替换，再按部件替换。"
+   }
+  },
+  {
+   "id": "features",
+   "access": [
+    "weights"
+   ],
+   "route": {
+    "en": "Which features are involved",
+    "zh-CN": "涉及哪些特征"
+   },
+   "when": {
+    "en": "No variable is known in advance and candidates must come from the model.",
+    "zh-CN": "事先不知道变量，候选量要从模型里找。"
+   },
+   "answer": {
+    "en": "Features that are active on the inputs, named after their strongest examples, whose clamping changes the output as the name predicts.",
+    "zh-CN": "在这些输入上激活的特征，按最强样例命名，并且钳住它们时输出按名称预期的方式改变。"
+   },
+   "not_shown": {
+    "en": "That these are the model's own units; another dictionary gives other features.",
+    "zh-CN": "这些就是模型自身的单位；换一个字典会得到别的特征。"
+   },
+   "modules": [
+    "pretrained-dictionaries",
+    "feature-labeling",
+    "feature-interventions",
+    "attribution-graphs"
+   ],
+   "first": {
+    "en": "Read the active features on the prompts, name them from their strongest examples, then clamp them.",
+    "zh-CN": "读出输入上激活的特征，用最强样例给它们命名，再把它们钳到指定值看输出。"
+   }
+  },
+  {
+   "id": "changing",
+   "access": [
+    "weights"
+   ],
+   "route": {
+    "en": "Changing the behaviour",
+    "zh-CN": "改变行为"
+   },
+   "when": {
+    "en": "The aim is to shift a behaviour or measure how it depends on an internal quantity.",
+    "zh-CN": "目的是改变一个行为，或测量它对某个内部量的依赖。"
+   },
+   "answer": {
+    "en": "A dose-response curve along one direction, against random directions of the same scale, with the effect on unrelated tasks.",
+    "zh-CN": "沿一个方向的剂量-响应曲线，与同样幅度的随机方向比较，并给出对无关任务的影响。"
+   },
+   "not_shown": {
+    "en": "That the direction is the concept, or that the change holds outside the doses and inputs used.",
+    "zh-CN": "这个方向就是这个概念，或这种改变在所用剂量和输入之外仍成立。"
+   },
+   "modules": [
+    "steering-vectors",
+    "steering-evaluation",
+    "directional-ablation",
+    "activation-monitors"
+   ],
+   "first": {
+    "en": "Build the direction from contrasting prompts, sweep the dose, and compare with random directions.",
+    "zh-CN": "用对比输入构造方向，扫剂量，与随机方向比较。"
+   }
+  },
+  {
+   "id": "origin",
+   "access": [
+    "weights"
+   ],
+   "route": {
+    "en": "Where the behaviour came from",
+    "zh-CN": "行为从哪里来"
+   },
+   "when": {
+    "en": "The question is about training data or the course of training; training examples or checkpoints are at hand.",
+    "zh-CN": "问的是训练数据或训练过程；手里有训练样本或训练中途保存的权重。"
+   },
+   "answer": {
+    "en": "The step at which the mechanism forms, or the training examples whose removal and retraining removes the behaviour.",
+    "zh-CN": "机制在第几步形成；或者去掉后重新训练、行为随之消失的那些训练样本。"
+   },
+   "not_shown": {
+    "en": "Why the optimiser found this solution and not another.",
+    "zh-CN": "优化过程为什么找到的是这个解而不是别的。"
+   },
+   "modules": [
+    "influence-functions",
+    "data-tracing",
+    "training-dynamics",
+    "grokking-and-phases",
+    "model-diffing"
+   ],
+   "first": {
+    "en": "Run the same study on several checkpoints, or rank training examples by their effect on the score and retrain without the top ones.",
+    "zh-CN": "在训练过程的多份权重上运行同一项研究；或按对分数的影响给训练样本排序，去掉排在前面的再训练。"
+   }
+  },
+  {
+   "id": "knowledge",
+   "access": [
+    "weights"
+   ],
+   "route": {
+    "en": "What people can take from the model",
+    "zh-CN": "人能从模型里学到什么"
+   },
+   "when": {
+    "en": "The model does something people cannot yet do or state: a scientific model, a strong player, a classifier with an unknown cue.",
+    "zh-CN": "模型做到了人还做不到或说不清的事：科学模型、强棋手、依据不明的分类器。"
+   },
+   "answer": {
+    "en": "An expression, a cue or a concept stated outside the model, that holds on new cases: the expression on independent data, the cue when it is changed in the input, the concept when people use it on unseen cases.",
+    "zh-CN": "一个在模型之外表述的表达式、线索或概念，并且在新样例上成立：表达式在独立数据上成立，线索在输入里被改动时预测随之改变，概念让人在没见过的样例上做得更好。"
+   },
+   "not_shown": {
+    "en": "That the world obeys what the model learned; that is settled in the domain.",
+    "zh-CN": "现实世界服从模型学到的规律；这要回到该领域里去定。"
+   },
+   "modules": [
+    "symbolic-distillation",
+    "scientific-foundation-models",
+    "shortcut-discovery",
+    "concept-transfer"
+   ],
+   "first": {
+    "en": "Find the internal quantity, write it as an expression or a teachable concept, and measure it on new cases or new learners.",
+    "zh-CN": "找到内部量，写成表达式或可以教的概念，在新样例或新的学习者身上测量。"
+   }
+  },
+  {
+   "id": "behaviour",
+   "access": [
+    "weights",
+    "api",
+    "agent"
+   ],
+   "route": {
+    "en": "What the model does and when",
+    "zh-CN": "模型做什么、在什么条件下做"
+   },
+   "when": {
+    "en": "The question is about ability, tendency or reliability, with or without access to weights.",
+    "zh-CN": "问的是能力、倾向或可靠程度，有没有权重都可以做。"
+   },
+   "answer": {
+    "en": "For each ability: whether it is done when asked and when not, its level at the best, the usual and the worst condition, what help adds, and the cost.",
+    "zh-CN": "每项能力：被要求时和没人提示时是否做到；在最好、通常、最差条件下的水平；帮助带来多少；代价多少。"
+   },
+   "not_shown": {
+    "en": "Why the ability holds or fails; that needs the model's internals or a change to the system around it.",
+    "zh-CN": "这项能力为什么成立或失效；这需要模型内部，或对外层系统做改动。"
+   },
+   "modules": [
+    "capability-profile",
+    "three-levels",
+    "revision-under-challenge",
+    "discriminating-experiments",
+    "condition-sweeps",
+    "prediction-records",
+    "persona-and-character"
+   ],
+   "first": {
+    "en": "Put the same items under paired conditions and compare the answers; `mil behavior items` lists bundled item sets.",
+    "zh-CN": "同一批题目放在成对条件下比较回答；`mil behavior items` 列出自带题集。"
+   }
+  },
+  {
+   "id": "context",
+   "access": [
+    "weights",
+    "api",
+    "agent"
+   ],
+   "route": {
+    "en": "How the context changes the action",
+    "zh-CN": "上下文怎样改变行动"
+   },
+   "when": {
+    "en": "The question is what a prompt, a tool result, a memory entry, its wording or its position does to a decision, or how a model and a harness combine.",
+    "zh-CN": "问的是提示词、工具返回、记忆条目及其措辞和位置对一次决策的作用，或模型与 Harness 怎样组合。"
+   },
+   "answer": {
+    "en": "Change rates of one decision under equivalent, material and delivery changes, beside the rate between repeats; which records the decision depends on; what reached the model.",
+    "zh-CN": "同一决策在等价、实质、送达三类变化下的变化率，以及重复运行之间的变化率；决策依赖哪些记录；哪些内容到了模型面前。"
+   },
+   "not_shown": {
+    "en": "How the effect carries through many later steps; that needs branches run from the same state.",
+    "zh-CN": "这种作用怎样沿着后面很多步传下去；这需要从同一状态出发运行各条分支。"
+   },
+   "modules": [
+    "context-variation",
+    "record-roles",
+    "delivery-tracing",
+    "memory-and-summaries",
+    "model-harness-crossing",
+    "cost-quality"
+   ],
+   "first": {
+    "en": "Repeat the unchanged scene for the noise, then score equivalent and material variants together; `mil behavior items context` lists bundled scenes.",
+    "zh-CN": "先重复运行不变的场景得到波动，再把等价变化和实质变化一起计分；`mil behavior items context` 列出自带场景。"
+   }
+  },
+  {
+   "id": "agent-run",
+   "access": [
+    "agent"
+   ],
+   "keywords": [
+    "agent",
+    "智能体",
+    "轨迹",
+    "trajectory",
+    "harness"
+   ],
+   "route": {
+    "en": "Decisions inside a long run",
+    "zh-CN": "长程运行中的决策"
+   },
+   "when": {
+    "en": "The object is an agent run: steps, tools, memory, outcome.",
+    "zh-CN": "研究对象是一次 agent 运行：步骤、工具、记忆、结果。"
+   },
+   "answer": {
+    "en": "From which step the outcome can be read; what each way of continuing from a saved decision point is worth; which part of the system a failure belongs to.",
+    "zh-CN": "结果从第几步起能读出来；从保存的决策点出发的每种继续方式值多少；一次失效属于系统的哪一部分。"
+   },
+   "not_shown": {
+    "en": "That a signal which predicts failure can be changed to prevent it.",
+    "zh-CN": "能预测失败的信号，改动它就能避免失败。"
+   },
+   "modules": [
+    "trajectory-records",
+    "outcome-probes",
+    "decision-replay",
+    "model-or-harness",
+    "intervention-value",
+    "research-taste",
+    "self-knowledge"
+   ],
+   "first": {
+    "en": "Record every step's full prompt with the run's outcome; split by run; ask at which step the outcome becomes readable.",
+    "zh-CN": "记录每一步的完整输入和这次运行的结果；按运行划分数据；看结果从第几步起能读出来。"
+   }
+  }
+ ]
+}

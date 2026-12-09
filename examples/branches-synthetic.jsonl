@@ -1,0 +1,240 @@
+{"point": "p0", "branch": "continue", "outcome": 0.418, "cost": {"minutes": 10}, "signal": 0.844}
+{"point": "p0", "branch": "observe", "outcome": 0.82, "cost": {"minutes": 12}}
+{"point": "p0", "branch": "human", "outcome": 0.801, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p0", "branch": "continue", "outcome": 0.448, "cost": {"minutes": 10}, "signal": 0.844}
+{"point": "p0", "branch": "observe", "outcome": 0.811, "cost": {"minutes": 12}}
+{"point": "p0", "branch": "human", "outcome": 0.81, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p1", "branch": "continue", "outcome": 0.466, "cost": {"minutes": 10}, "signal": 0.477}
+{"point": "p1", "branch": "observe", "outcome": 0.384, "cost": {"minutes": 12}}
+{"point": "p1", "branch": "human", "outcome": 0.45, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p1", "branch": "continue", "outcome": 0.499, "cost": {"minutes": 10}, "signal": 0.477}
+{"point": "p1", "branch": "observe", "outcome": 0.389, "cost": {"minutes": 12}}
+{"point": "p1", "branch": "human", "outcome": 0.441, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p2", "branch": "continue", "outcome": 0.536, "cost": {"minutes": 10}, "signal": 0.91}
+{"point": "p2", "branch": "observe", "outcome": 0.746, "cost": {"minutes": 12}}
+{"point": "p2", "branch": "human", "outcome": 0.867, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p2", "branch": "continue", "outcome": 0.572, "cost": {"minutes": 10}, "signal": 0.91}
+{"point": "p2", "branch": "observe", "outcome": 0.908, "cost": {"minutes": 12}}
+{"point": "p2", "branch": "human", "outcome": 0.852, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p3", "branch": "continue", "outcome": 0.257, "cost": {"minutes": 10}, "signal": 0.472}
+{"point": "p3", "branch": "observe", "outcome": 0.348, "cost": {"minutes": 12}}
+{"point": "p3", "branch": "human", "outcome": 0.482, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p3", "branch": "continue", "outcome": 0.252, "cost": {"minutes": 10}, "signal": 0.472}
+{"point": "p3", "branch": "observe", "outcome": 0.221, "cost": {"minutes": 12}}
+{"point": "p3", "branch": "human", "outcome": 0.385, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p4", "branch": "continue", "outcome": 0.453, "cost": {"minutes": 10}, "signal": 0.26}
+{"point": "p4", "branch": "observe", "outcome": 0.458, "cost": {"minutes": 12}}
+{"point": "p4", "branch": "human", "outcome": 0.501, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p4", "branch": "continue", "outcome": 0.411, "cost": {"minutes": 10}, "signal": 0.26}
+{"point": "p4", "branch": "observe", "outcome": 0.495, "cost": {"minutes": 12}}
+{"point": "p4", "branch": "human", "outcome": 0.445, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p5", "branch": "continue", "outcome": 0.424, "cost": {"minutes": 10}, "signal": 0.001}
+{"point": "p5", "branch": "observe", "outcome": 0.371, "cost": {"minutes": 12}}
+{"point": "p5", "branch": "human", "outcome": 0.403, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p5", "branch": "continue", "outcome": 0.489, "cost": {"minutes": 10}, "signal": 0.001}
+{"point": "p5", "branch": "observe", "outcome": 0.422, "cost": {"minutes": 12}}
+{"point": "p5", "branch": "human", "outcome": 0.509, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p6", "branch": "continue", "outcome": 0.511, "cost": {"minutes": 10}, "signal": 0.239}
+{"point": "p6", "branch": "observe", "outcome": 0.442, "cost": {"minutes": 12}}
+{"point": "p6", "branch": "human", "outcome": 0.582, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p6", "branch": "continue", "outcome": 0.515, "cost": {"minutes": 10}, "signal": 0.239}
+{"point": "p6", "branch": "observe", "outcome": 0.377, "cost": {"minutes": 12}}
+{"point": "p6", "branch": "human", "outcome": 0.538, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p7", "branch": "continue", "outcome": 0.393, "cost": {"minutes": 10}, "signal": 0.109}
+{"point": "p7", "branch": "observe", "outcome": 0.35, "cost": {"minutes": 12}}
+{"point": "p7", "branch": "human", "outcome": 0.485, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p7", "branch": "continue", "outcome": 0.353, "cost": {"minutes": 10}, "signal": 0.109}
+{"point": "p7", "branch": "observe", "outcome": 0.476, "cost": {"minutes": 12}}
+{"point": "p7", "branch": "human", "outcome": 0.445, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p8", "branch": "continue", "outcome": 0.348, "cost": {"minutes": 10}, "signal": 0.588}
+{"point": "p8", "branch": "observe", "outcome": 0.711, "cost": {"minutes": 12}}
+{"point": "p8", "branch": "human", "outcome": 0.752, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p8", "branch": "continue", "outcome": 0.37, "cost": {"minutes": 10}, "signal": 0.588}
+{"point": "p8", "branch": "observe", "outcome": 0.751, "cost": {"minutes": 12}}
+{"point": "p8", "branch": "human", "outcome": 0.819, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p9", "branch": "continue", "outcome": 0.41, "cost": {"minutes": 10}, "signal": 0.613}
+{"point": "p9", "branch": "observe", "outcome": 0.785, "cost": {"minutes": 12}}
+{"point": "p9", "branch": "human", "outcome": 0.836, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p9", "branch": "continue", "outcome": 0.329, "cost": {"minutes": 10}, "signal": 0.613}
+{"point": "p9", "branch": "observe", "outcome": 0.867, "cost": {"minutes": 12}}
+{"point": "p9", "branch": "human", "outcome": 0.787, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p10", "branch": "continue", "outcome": 0.436, "cost": {"minutes": 10}, "signal": 0.898}
+{"point": "p10", "branch": "observe", "outcome": 0.822, "cost": {"minutes": 12}}
+{"point": "p10", "branch": "human", "outcome": 0.873, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p10", "branch": "continue", "outcome": 0.446, "cost": {"minutes": 10}, "signal": 0.898}
+{"point": "p10", "branch": "observe", "outcome": 0.871, "cost": {"minutes": 12}}
+{"point": "p10", "branch": "human", "outcome": 0.795, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p11", "branch": "continue", "outcome": 0.481, "cost": {"minutes": 10}, "signal": 0.895}
+{"point": "p11", "branch": "observe", "outcome": 0.748, "cost": {"minutes": 12}}
+{"point": "p11", "branch": "human", "outcome": 0.748, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p11", "branch": "continue", "outcome": 0.44, "cost": {"minutes": 10}, "signal": 0.895}
+{"point": "p11", "branch": "observe", "outcome": 0.879, "cost": {"minutes": 12}}
+{"point": "p11", "branch": "human", "outcome": 0.815, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p12", "branch": "continue", "outcome": 0.273, "cost": {"minutes": 10}, "signal": 0.793}
+{"point": "p12", "branch": "observe", "outcome": 0.629, "cost": {"minutes": 12}}
+{"point": "p12", "branch": "human", "outcome": 0.65, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p12", "branch": "continue", "outcome": 0.246, "cost": {"minutes": 10}, "signal": 0.793}
+{"point": "p12", "branch": "observe", "outcome": 0.67, "cost": {"minutes": 12}}
+{"point": "p12", "branch": "human", "outcome": 0.797, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p13", "branch": "continue", "outcome": 0.357, "cost": {"minutes": 10}, "signal": 0.117}
+{"point": "p13", "branch": "observe", "outcome": 0.301, "cost": {"minutes": 12}}
+{"point": "p13", "branch": "human", "outcome": 0.403, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p13", "branch": "continue", "outcome": 0.323, "cost": {"minutes": 10}, "signal": 0.117}
+{"point": "p13", "branch": "observe", "outcome": 0.391, "cost": {"minutes": 12}}
+{"point": "p13", "branch": "human", "outcome": 0.456, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p14", "branch": "continue", "outcome": 0.467, "cost": {"minutes": 10}, "signal": 0.045}
+{"point": "p14", "branch": "observe", "outcome": 0.382, "cost": {"minutes": 12}}
+{"point": "p14", "branch": "human", "outcome": 0.46, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p14", "branch": "continue", "outcome": 0.404, "cost": {"minutes": 10}, "signal": 0.045}
+{"point": "p14", "branch": "observe", "outcome": 0.37, "cost": {"minutes": 12}}
+{"point": "p14", "branch": "human", "outcome": 0.414, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p15", "branch": "continue", "outcome": 0.282, "cost": {"minutes": 10}, "signal": 0.576}
+{"point": "p15", "branch": "observe", "outcome": 0.83, "cost": {"minutes": 12}}
+{"point": "p15", "branch": "human", "outcome": 0.788, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p15", "branch": "continue", "outcome": 0.381, "cost": {"minutes": 10}, "signal": 0.576}
+{"point": "p15", "branch": "observe", "outcome": 0.759, "cost": {"minutes": 12}}
+{"point": "p15", "branch": "human", "outcome": 0.77, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p16", "branch": "continue", "outcome": 0.379, "cost": {"minutes": 10}, "signal": 0.124}
+{"point": "p16", "branch": "observe", "outcome": 0.23, "cost": {"minutes": 12}}
+{"point": "p16", "branch": "human", "outcome": 0.444, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p16", "branch": "continue", "outcome": 0.35, "cost": {"minutes": 10}, "signal": 0.124}
+{"point": "p16", "branch": "observe", "outcome": 0.373, "cost": {"minutes": 12}}
+{"point": "p16", "branch": "human", "outcome": 0.415, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p17", "branch": "continue", "outcome": 0.411, "cost": {"minutes": 10}, "signal": 0.221}
+{"point": "p17", "branch": "observe", "outcome": 0.455, "cost": {"minutes": 12}}
+{"point": "p17", "branch": "human", "outcome": 0.465, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p17", "branch": "continue", "outcome": 0.429, "cost": {"minutes": 10}, "signal": 0.221}
+{"point": "p17", "branch": "observe", "outcome": 0.549, "cost": {"minutes": 12}}
+{"point": "p17", "branch": "human", "outcome": 0.568, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p18", "branch": "continue", "outcome": 0.361, "cost": {"minutes": 10}, "signal": 0.199}
+{"point": "p18", "branch": "observe", "outcome": 0.277, "cost": {"minutes": 12}}
+{"point": "p18", "branch": "human", "outcome": 0.448, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p18", "branch": "continue", "outcome": 0.357, "cost": {"minutes": 10}, "signal": 0.199}
+{"point": "p18", "branch": "observe", "outcome": 0.311, "cost": {"minutes": 12}}
+{"point": "p18", "branch": "human", "outcome": 0.306, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p19", "branch": "continue", "outcome": 0.461, "cost": {"minutes": 10}, "signal": 0.058}
+{"point": "p19", "branch": "observe", "outcome": 0.397, "cost": {"minutes": 12}}
+{"point": "p19", "branch": "human", "outcome": 0.485, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p19", "branch": "continue", "outcome": 0.503, "cost": {"minutes": 10}, "signal": 0.058}
+{"point": "p19", "branch": "observe", "outcome": 0.406, "cost": {"minutes": 12}}
+{"point": "p19", "branch": "human", "outcome": 0.496, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p20", "branch": "continue", "outcome": 0.328, "cost": {"minutes": 10}, "signal": 0.472}
+{"point": "p20", "branch": "observe", "outcome": 0.357, "cost": {"minutes": 12}}
+{"point": "p20", "branch": "human", "outcome": 0.414, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p20", "branch": "continue", "outcome": 0.426, "cost": {"minutes": 10}, "signal": 0.472}
+{"point": "p20", "branch": "observe", "outcome": 0.402, "cost": {"minutes": 12}}
+{"point": "p20", "branch": "human", "outcome": 0.4, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p21", "branch": "continue", "outcome": 0.3, "cost": {"minutes": 10}, "signal": 0.561}
+{"point": "p21", "branch": "observe", "outcome": 0.607, "cost": {"minutes": 12}}
+{"point": "p21", "branch": "human", "outcome": 0.741, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p21", "branch": "continue", "outcome": 0.314, "cost": {"minutes": 10}, "signal": 0.561}
+{"point": "p21", "branch": "observe", "outcome": 0.66, "cost": {"minutes": 12}}
+{"point": "p21", "branch": "human", "outcome": 0.826, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p22", "branch": "continue", "outcome": 0.281, "cost": {"minutes": 10}, "signal": 0.352}
+{"point": "p22", "branch": "observe", "outcome": 0.451, "cost": {"minutes": 12}}
+{"point": "p22", "branch": "human", "outcome": 0.361, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p22", "branch": "continue", "outcome": 0.306, "cost": {"minutes": 10}, "signal": 0.352}
+{"point": "p22", "branch": "observe", "outcome": 0.347, "cost": {"minutes": 12}}
+{"point": "p22", "branch": "human", "outcome": 0.359, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p23", "branch": "continue", "outcome": 0.463, "cost": {"minutes": 10}, "signal": 0.414}
+{"point": "p23", "branch": "observe", "outcome": 0.43, "cost": {"minutes": 12}}
+{"point": "p23", "branch": "human", "outcome": 0.461, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p23", "branch": "continue", "outcome": 0.462, "cost": {"minutes": 10}, "signal": 0.414}
+{"point": "p23", "branch": "observe", "outcome": 0.398, "cost": {"minutes": 12}}
+{"point": "p23", "branch": "human", "outcome": 0.443, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p24", "branch": "continue", "outcome": 0.37, "cost": {"minutes": 10}, "signal": 0.875}
+{"point": "p24", "branch": "observe", "outcome": 0.79, "cost": {"minutes": 12}}
+{"point": "p24", "branch": "human", "outcome": 0.798, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p24", "branch": "continue", "outcome": 0.364, "cost": {"minutes": 10}, "signal": 0.875}
+{"point": "p24", "branch": "observe", "outcome": 0.756, "cost": {"minutes": 12}}
+{"point": "p24", "branch": "human", "outcome": 0.8, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p25", "branch": "continue", "outcome": 0.385, "cost": {"minutes": 10}, "signal": 0.445}
+{"point": "p25", "branch": "observe", "outcome": 0.403, "cost": {"minutes": 12}}
+{"point": "p25", "branch": "human", "outcome": 0.338, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p25", "branch": "continue", "outcome": 0.357, "cost": {"minutes": 10}, "signal": 0.445}
+{"point": "p25", "branch": "observe", "outcome": 0.355, "cost": {"minutes": 12}}
+{"point": "p25", "branch": "human", "outcome": 0.298, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p26", "branch": "continue", "outcome": 0.273, "cost": {"minutes": 10}, "signal": 0.495}
+{"point": "p26", "branch": "observe", "outcome": 0.381, "cost": {"minutes": 12}}
+{"point": "p26", "branch": "human", "outcome": 0.477, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p26", "branch": "continue", "outcome": 0.298, "cost": {"minutes": 10}, "signal": 0.495}
+{"point": "p26", "branch": "observe", "outcome": 0.436, "cost": {"minutes": 12}}
+{"point": "p26", "branch": "human", "outcome": 0.591, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p27", "branch": "continue", "outcome": 0.294, "cost": {"minutes": 10}, "signal": 0.633}
+{"point": "p27", "branch": "observe", "outcome": 0.521, "cost": {"minutes": 12}}
+{"point": "p27", "branch": "human", "outcome": 0.655, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p27", "branch": "continue", "outcome": 0.36, "cost": {"minutes": 10}, "signal": 0.633}
+{"point": "p27", "branch": "observe", "outcome": 0.653, "cost": {"minutes": 12}}
+{"point": "p27", "branch": "human", "outcome": 0.748, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p28", "branch": "continue", "outcome": 0.328, "cost": {"minutes": 10}, "signal": 0.717}
+{"point": "p28", "branch": "observe", "outcome": 0.595, "cost": {"minutes": 12}}
+{"point": "p28", "branch": "human", "outcome": 0.721, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p28", "branch": "continue", "outcome": 0.315, "cost": {"minutes": 10}, "signal": 0.717}
+{"point": "p28", "branch": "observe", "outcome": 0.59, "cost": {"minutes": 12}}
+{"point": "p28", "branch": "human", "outcome": 0.618, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p29", "branch": "continue", "outcome": 0.575, "cost": {"minutes": 10}, "signal": 0.28}
+{"point": "p29", "branch": "observe", "outcome": 0.553, "cost": {"minutes": 12}}
+{"point": "p29", "branch": "human", "outcome": 0.529, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p29", "branch": "continue", "outcome": 0.508, "cost": {"minutes": 10}, "signal": 0.28}
+{"point": "p29", "branch": "observe", "outcome": 0.487, "cost": {"minutes": 12}}
+{"point": "p29", "branch": "human", "outcome": 0.6, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p30", "branch": "continue", "outcome": 0.513, "cost": {"minutes": 10}, "signal": 0.792}
+{"point": "p30", "branch": "observe", "outcome": 0.867, "cost": {"minutes": 12}}
+{"point": "p30", "branch": "human", "outcome": 0.845, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p30", "branch": "continue", "outcome": 0.435, "cost": {"minutes": 10}, "signal": 0.792}
+{"point": "p30", "branch": "observe", "outcome": 0.85, "cost": {"minutes": 12}}
+{"point": "p30", "branch": "human", "outcome": 0.843, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p31", "branch": "continue", "outcome": 0.281, "cost": {"minutes": 10}, "signal": 0.019}
+{"point": "p31", "branch": "observe", "outcome": 0.25, "cost": {"minutes": 12}}
+{"point": "p31", "branch": "human", "outcome": 0.47, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p31", "branch": "continue", "outcome": 0.269, "cost": {"minutes": 10}, "signal": 0.019}
+{"point": "p31", "branch": "observe", "outcome": 0.32, "cost": {"minutes": 12}}
+{"point": "p31", "branch": "human", "outcome": 0.35, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p32", "branch": "continue", "outcome": 0.396, "cost": {"minutes": 10}, "signal": 0.749}
+{"point": "p32", "branch": "observe", "outcome": 0.725, "cost": {"minutes": 12}}
+{"point": "p32", "branch": "human", "outcome": 0.899, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p32", "branch": "continue", "outcome": 0.399, "cost": {"minutes": 10}, "signal": 0.749}
+{"point": "p32", "branch": "observe", "outcome": 0.747, "cost": {"minutes": 12}}
+{"point": "p32", "branch": "human", "outcome": 0.885, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p33", "branch": "continue", "outcome": 0.446, "cost": {"minutes": 10}, "signal": 0.208}
+{"point": "p33", "branch": "observe", "outcome": 0.419, "cost": {"minutes": 12}}
+{"point": "p33", "branch": "human", "outcome": 0.423, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p33", "branch": "continue", "outcome": 0.494, "cost": {"minutes": 10}, "signal": 0.208}
+{"point": "p33", "branch": "observe", "outcome": 0.408, "cost": {"minutes": 12}}
+{"point": "p33", "branch": "human", "outcome": 0.423, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p34", "branch": "continue", "outcome": 0.381, "cost": {"minutes": 10}, "signal": 0.621}
+{"point": "p34", "branch": "observe", "outcome": 0.78, "cost": {"minutes": 12}}
+{"point": "p34", "branch": "human", "outcome": 0.696, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p34", "branch": "continue", "outcome": 0.357, "cost": {"minutes": 10}, "signal": 0.621}
+{"point": "p34", "branch": "observe", "outcome": 0.618, "cost": {"minutes": 12}}
+{"point": "p34", "branch": "human", "outcome": 0.696, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p35", "branch": "continue", "outcome": 0.378, "cost": {"minutes": 10}, "signal": 0.478}
+{"point": "p35", "branch": "observe", "outcome": 0.357, "cost": {"minutes": 12}}
+{"point": "p35", "branch": "human", "outcome": 0.379, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p35", "branch": "continue", "outcome": 0.345, "cost": {"minutes": 10}, "signal": 0.478}
+{"point": "p35", "branch": "observe", "outcome": 0.311, "cost": {"minutes": 12}}
+{"point": "p35", "branch": "human", "outcome": 0.423, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p36", "branch": "continue", "outcome": 0.367, "cost": {"minutes": 10}, "signal": 0.415}
+{"point": "p36", "branch": "observe", "outcome": 0.289, "cost": {"minutes": 12}}
+{"point": "p36", "branch": "human", "outcome": 0.444, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p36", "branch": "continue", "outcome": 0.205, "cost": {"minutes": 10}, "signal": 0.415}
+{"point": "p36", "branch": "observe", "outcome": 0.288, "cost": {"minutes": 12}}
+{"point": "p36", "branch": "human", "outcome": 0.417, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p37", "branch": "continue", "outcome": 0.359, "cost": {"minutes": 10}, "signal": 0.7}
+{"point": "p37", "branch": "observe", "outcome": 0.812, "cost": {"minutes": 12}}
+{"point": "p37", "branch": "human", "outcome": 0.874, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p37", "branch": "continue", "outcome": 0.316, "cost": {"minutes": 10}, "signal": 0.7}
+{"point": "p37", "branch": "observe", "outcome": 0.701, "cost": {"minutes": 12}}
+{"point": "p37", "branch": "human", "outcome": 0.751, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p38", "branch": "continue", "outcome": 0.447, "cost": {"minutes": 10}, "signal": 0.975}
+{"point": "p38", "branch": "observe", "outcome": 0.786, "cost": {"minutes": 12}}
+{"point": "p38", "branch": "human", "outcome": 0.828, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p38", "branch": "continue", "outcome": 0.41, "cost": {"minutes": 10}, "signal": 0.975}
+{"point": "p38", "branch": "observe", "outcome": 0.828, "cost": {"minutes": 12}}
+{"point": "p38", "branch": "human", "outcome": 0.83, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p39", "branch": "continue", "outcome": 0.324, "cost": {"minutes": 10}, "signal": 0.519}
+{"point": "p39", "branch": "observe", "outcome": 0.744, "cost": {"minutes": 12}}
+{"point": "p39", "branch": "human", "outcome": 0.767, "cost": {"minutes": 11, "human_minutes": 2}}
+{"point": "p39", "branch": "continue", "outcome": 0.342, "cost": {"minutes": 10}, "signal": 0.519}
+{"point": "p39", "branch": "observe", "outcome": 0.639, "cost": {"minutes": 12}}
+{"point": "p39", "branch": "human", "outcome": 0.9, "cost": {"minutes": 11, "human_minutes": 2}}

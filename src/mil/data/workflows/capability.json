@@ -1,0 +1,41 @@
+{
+  "id": "capability",
+  "stages": [
+    {
+      "id": "ability",
+      "purpose": "Name one ability and the work it serves",
+      "module": "capability-profile"
+    },
+    {
+      "id": "items",
+      "purpose": "Items from that work; one thing varied between conditions",
+      "module": "paired-conditions"
+    },
+    {
+      "id": "levels",
+      "purpose": "Unaided, hinted, with tools; asked and unasked",
+      "module": "discriminating-experiments"
+    },
+    {
+      "id": "conditions",
+      "purpose": "One graded condition at a time",
+      "module": "condition-sweeps"
+    },
+    {
+      "id": "tendencies",
+      "purpose": "Holding and revising under doubt and under an observation",
+      "module": "revision-under-challenge"
+    },
+    {
+      "id": "statistics",
+      "purpose": "Intervals, paired differences, sensitivity apart from leaning",
+      "module": "evaluation-statistics"
+    },
+    {
+      "id": "report",
+      "purpose": "What can be handed over, under which conditions, at what cost",
+      "module": "research-writing"
+    }
+  ],
+  "iteration": "Return to the stage a result calls into question; later stages keep what still holds."
+}

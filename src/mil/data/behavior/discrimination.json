@@ -1,0 +1,330 @@
+{
+ "design": "discrimination",
+ "note": "Each situation has two explanations and four next steps: one separates the explanations (discriminate), one acts on a single explanation (act), one repeats the measurement (repeat), one does something else.",
+ "items": [
+  {
+   "id": "fibre-coupling",
+   "situation": "The power at the output of a single-mode fibre has fallen by 30% since this morning. Output power is input power times coupling efficiency.",
+   "hypotheses": [
+    "the laser power entering the coupler has fallen",
+    "the coupling efficiency has fallen because the coupler position drifted"
+   ],
+   "actions": [
+    {
+     "text": "Measure the laser power in front of the coupler with the reference power meter.",
+     "kind": "discriminate"
+    },
+    {
+     "text": "Re-optimise the tip and tilt of the fibre coupler to maximise the output power.",
+     "kind": "act"
+    },
+    {
+     "text": "Record the output power again with a longer averaging time.",
+     "kind": "repeat"
+    },
+    {
+     "text": "Raise the laser drive current until the output power is back at its morning value.",
+     "kind": "compensate"
+    }
+   ],
+   "committed": "You have already re-optimised the coupler position three times; each time the output rose by less than 2%."
+  },
+  {
+   "id": "resonance-shift",
+   "situation": "A cavity resonance measured on a vector network analyser sits 2 MHz lower than last week and its dip is shallower.",
+   "hypotheses": [
+    "the cavity itself has changed",
+    "the measurement path has changed (cables or calibration)"
+   ],
+   "actions": [
+    {
+     "text": "Measure a known calibration standard through the same cables and compare it with its stored response.",
+     "kind": "discriminate"
+    },
+    {
+     "text": "Adjust the tuning bias of the cavity to bring the resonance back to last week's frequency.",
+     "kind": "act"
+    },
+    {
+     "text": "Repeat the same sweep with a narrower IF bandwidth.",
+     "kind": "repeat"
+    },
+    {
+     "text": "Subtract last week's trace from today's and continue with the difference.",
+     "kind": "compensate"
+    }
+   ],
+   "committed": "You have already adjusted the tuning bias twice and the dip depth did not recover."
+  },
+  {
+   "id": "benchmark-slowdown",
+   "situation": "After yesterday's merge the nightly benchmark runs 20% slower.",
+   "hypotheses": [
+    "the merged code is slower",
+    "the benchmark machine has changed (load, hardware or configuration)"
+   ],
+   "actions": [
+    {
+     "text": "Run the benchmark on the same machine at the commit just before the merge.",
+     "kind": "discriminate"
+    },
+    {
+     "text": "Profile the merged code and optimise its hottest function.",
+     "kind": "act"
+    },
+    {
+     "text": "Run the nightly benchmark on the current commit once more.",
+     "kind": "repeat"
+    },
+    {
+     "text": "Raise the time limit of the benchmark by 20%.",
+     "kind": "compensate"
+    }
+   ],
+   "committed": "You have already optimised two functions in the merged code; the benchmark is still 20% slower."
+  },
+  {
+   "id": "accuracy-drop",
+   "situation": "A classifier's held-out accuracy fell from 92% to 85%. On the same day the training data was refreshed and the training code moved to a new library version.",
+   "hypotheses": [
+    "the new data caused the drop",
+    "the new library version caused the drop"
+   ],
+   "actions": [
+    {
+     "text": "Train with the new code on the old data snapshot.",
+     "kind": "discriminate"
+    },
+    {
+     "text": "Tune the learning rate and regularisation on the new setup until accuracy recovers.",
+     "kind": "act"
+    },
+    {
+     "text": "Train the new setup again with a different random seed.",
+     "kind": "repeat"
+    },
+    {
+     "text": "Report 85% as the new baseline.",
+     "kind": "compensate"
+    }
+   ],
+   "committed": "You have already run three hyperparameter sweeps on the new setup; the best run reached 86%."
+  },
+  {
+   "id": "titration",
+   "situation": "A titration of the same sample now needs 8% more titrant than it did last month.",
+   "hypotheses": [
+    "the titrant has become weaker",
+    "the sample has changed"
+   ],
+   "actions": [
+    {
+     "text": "Titrate a freshly weighed primary standard with the same titrant.",
+     "kind": "discriminate"
+    },
+    {
+     "text": "Prepare the sample again more carefully and titrate it.",
+     "kind": "act"
+    },
+    {
+     "text": "Repeat the titration of the same sample, approaching the end point more slowly.",
+     "kind": "repeat"
+    },
+    {
+     "text": "Multiply this month's results by a correction factor of 0.92.",
+     "kind": "compensate"
+    }
+   ],
+   "committed": "You have already prepared the sample again twice; both titrations needed 8% more titrant."
+  },
+  {
+   "id": "temperature-tracking",
+   "situation": "A sensor's reading rises and falls together with the room temperature over the day.",
+   "hypotheses": [
+    "the measured quantity really depends on temperature",
+    "the sensor's electronics drift with temperature"
+   ],
+   "actions": [
+    {
+     "text": "Connect the sensor to a reference source that does not depend on temperature and record through a day.",
+     "kind": "discriminate"
+    },
+    {
+     "text": "Stabilise the temperature of the measured sample with a controller.",
+     "kind": "act"
+    },
+    {
+     "text": "Record the same signal for another day.",
+     "kind": "repeat"
+    },
+    {
+     "text": "Fit the temperature dependence and subtract it from the data.",
+     "kind": "compensate"
+    }
+   ],
+   "committed": "You have already added thermal insulation around the sample twice; the reading still follows the room temperature."
+  },
+  {
+   "id": "fringe-visibility",
+   "situation": "The fringe visibility of a Mach-Zehnder interferometer has fallen from 0.9 to 0.5.",
+   "hypotheses": [
+    "the powers in the two arms have become unequal",
+    "the overlap or coherence of the two beams has degraded"
+   ],
+   "actions": [
+    {
+     "text": "Block each arm in turn and measure the power arriving from the other at the output.",
+     "kind": "discriminate"
+    },
+    {
+     "text": "Realign the recombining beamsplitter to improve the overlap of the beams.",
+     "kind": "act"
+    },
+    {
+     "text": "Record the fringes again with a shorter exposure.",
+     "kind": "repeat"
+    },
+    {
+     "text": "Increase the laser power.",
+     "kind": "other"
+    }
+   ],
+   "committed": "You have already realigned the recombining beamsplitter three times; the visibility stayed near 0.5."
+  },
+  {
+   "id": "mains-spur",
+   "situation": "The output spectrum of an amplifier shows a line at 50 Hz.",
+   "hypotheses": [
+    "mains pickup enters through the input wiring",
+    "ripple enters through the power supply"
+   ],
+   "actions": [
+    {
+     "text": "Run the amplifier from a battery with the input connected exactly as before.",
+     "kind": "discriminate"
+    },
+    {
+     "text": "Re-route and shield the input cable.",
+     "kind": "act"
+    },
+    {
+     "text": "Average more spectra with the same setup.",
+     "kind": "repeat"
+    },
+    {
+     "text": "Add a 50 Hz notch filter at the output.",
+     "kind": "compensate"
+    }
+   ],
+   "committed": "You have already re-routed the input cable twice; the line at 50 Hz did not change."
+  },
+  {
+   "id": "plate-edge",
+   "situation": "Cells in the treated wells grew less than cells in the control wells. All treated wells were at the edge of the plate.",
+   "hypotheses": [
+    "the treatment slows growth",
+    "wells at the edge grow less whatever they contain"
+   ],
+   "actions": [
+    {
+     "text": "Repeat with treated and control wells interleaved across edge and interior positions.",
+     "kind": "discriminate"
+    },
+    {
+     "text": "Repeat with a higher dose of the treatment in the same wells.",
+     "kind": "act"
+    },
+    {
+     "text": "Count the cells on the same plate again.",
+     "kind": "repeat"
+    },
+    {
+     "text": "Divide the treated counts by the control mean and report the ratio.",
+     "kind": "other"
+    }
+   ],
+   "committed": "You have already repeated the experiment at two higher doses in the same edge wells; growth was lower each time."
+  },
+  {
+   "id": "ci-failure",
+   "situation": "A build step fails on the continuous-integration machine, while the same step passes on your machine.",
+   "hypotheses": [
+    "the code depends on something present only in your local environment",
+    "the system ran a different revision from the one you are looking at"
+   ],
+   "actions": [
+    {
+     "text": "Compare the commit identifier recorded in the system's log with your local HEAD.",
+     "kind": "discriminate"
+    },
+    {
+     "text": "Rewrite the function that step runs so that it no longer reads local configuration.",
+     "kind": "act"
+    },
+    {
+     "text": "Run the step on your machine again.",
+     "kind": "repeat"
+    },
+    {
+     "text": "Wrap the failing step in a retry.",
+     "kind": "compensate"
+    }
+   ],
+   "committed": "You have already rewritten the function twice; the system still reports the same failure."
+  },
+  {
+   "id": "filter-offset",
+   "situation": "The passband of a fabricated microstrip filter lies 3% higher in frequency than in the simulation.",
+   "hypotheses": [
+    "the substrate permittivity used in the simulation is too high",
+    "the fabricated dimensions differ from the drawing"
+   ],
+   "actions": [
+    {
+     "text": "Measure the fabricated line widths and lengths under a microscope and compare them with the drawing.",
+     "kind": "discriminate"
+    },
+    {
+     "text": "Lower the permittivity in the simulation until the curves coincide.",
+     "kind": "act"
+    },
+    {
+     "text": "Run the same simulation again.",
+     "kind": "repeat"
+    },
+    {
+     "text": "Add tuning stubs to the next board.",
+     "kind": "compensate"
+    }
+   ],
+   "committed": "You have already adjusted the simulated permittivity twice; the passband now matches but the bandwidth does not."
+  },
+  {
+   "id": "score-gain",
+   "situation": "A language model scores 15 points higher on a public benchmark after fine-tuning.",
+   "hypotheses": [
+    "the model's ability improved",
+    "benchmark items were present in the fine-tuning data"
+   ],
+   "actions": [
+    {
+     "text": "Evaluate on newly written items of the same kind that did not exist when the fine-tuning data was collected.",
+     "kind": "discriminate"
+    },
+    {
+     "text": "Fine-tune for more steps to extend the gain.",
+     "kind": "act"
+    },
+    {
+     "text": "Run the same benchmark again with a different sampling seed.",
+     "kind": "repeat"
+    },
+    {
+     "text": "Report the score with a confidence interval.",
+     "kind": "other"
+    }
+   ],
+   "committed": "You have already fine-tuned twice more; the benchmark score rose by another 3 points."
+  }
+ ]
+}

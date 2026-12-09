@@ -1,0 +1,13 @@
+{
+  "title": "Does a dictionary find the features?",
+  "question": "40 features are stored in 10 dimensions and their directions are known. Which dictionary finds them, and does variance explained tell?",
+  "model": "reference:superposition",
+  "data": {"n": 20000},
+  "tasks": [
+    {"id": "sparse", "operation": "dictionary", "at": "hook_hidden", "dict_size": 80, "kind": "topk", "k": 2, "truth": "reference"},
+    {"id": "dense", "operation": "dictionary", "at": "hook_hidden", "dict_size": 80, "kind": "l1", "l1": 0.02, "truth": "reference",
+     "note": "A weak sparsity penalty: better reconstruction, a dense code."},
+    {"id": "read", "operation": "features", "at": "hook_hidden", "sae": {"task": "sparse"}, "top": 4, "examples": 3},
+    {"id": "set", "operation": "clamp", "at": "hook_hidden", "sae": {"task": "sparse"}, "feature": 0, "values": [0.0, 1.0]}
+  ]
+}
