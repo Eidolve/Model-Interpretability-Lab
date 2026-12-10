@@ -247,12 +247,12 @@
   {
    "id": "agents",
    "titles": {
-    "en": "Agents: decisions and systems",
-    "zh-CN": "Agent：决策与系统"
+    "en": "Agents: decisions, teams and systems",
+    "zh-CN": "Agent：决策、团队与系统"
    },
    "summaries": {
-    "en": "The agent as the object of study: its runs, its decision points, and which part of the system a result belongs to.",
-    "zh-CN": "把 Agent 本身作为研究对象：运行记录、决策点，以及一个结果应归于系统的哪一部分。"
+    "en": "The agent as the object of study: its runs, its decision points, which part of the system a result belongs to, what several agents add to one, and how a system gets better.",
+    "zh-CN": "把 Agent 本身作为研究对象：运行记录、决策点、一个结果应归于系统的哪一部分、多个 agent 比一个多出什么，以及系统怎样变好。"
    },
    "directions": [
     {
@@ -293,6 +293,31 @@
       "initiative-and-insight",
       "research-taste",
       "prediction-records"
+     ]
+    },
+    {
+     "id": "teams",
+     "titles": {
+      "en": "Several agents on one problem",
+      "zh-CN": "多个 Agent 的协作"
+     },
+     "modules": [
+      "team-gain",
+      "shared-information",
+      "coordination-forms"
+     ]
+    },
+    {
+     "id": "improvement",
+     "titles": {
+      "en": "A system that gets better",
+      "zh-CN": "系统的改进"
+     },
+     "modules": [
+      "improvement-levels",
+      "cost-quality",
+      "model-or-harness",
+      "self-knowledge"
      ]
     }
    ]
@@ -787,8 +812,8 @@
     "zh-CN": "可以直接上手的已训练语言模型"
    },
    "summaries": {
-    "en": "A 15M-parameter story model, fetched once (61 MB) and run on a CPU; seven studies with measured results: a mechanism, a variable, changes of context, which of several names is taken, abilities at three levels, a dictionary with one feature put to an experiment, attention motifs. The folder is a project with its state page.",
-    "zh-CN": "1500 万参数的故事模型，只取一次文件（61 MB），在 CPU 上运行；七项带测量结果的研究：一个机制、一个变量、上下文改动、几个名字里选哪一个、能力的三个水平、一部字典及对其中一个特征的实验、注意力类型。这个文件夹本身是一个带状态页的项目。"
+    "en": "A 15M-parameter story model, fetched once (61 MB) and run on a CPU; eight studies with measured results: a mechanism, a variable, changes of context, which of several names is taken, abilities at three levels, a dictionary with one feature put to an experiment, attention motifs, and combining readings. The folder is a project with its state page.",
+    "zh-CN": "1500 万参数的故事模型，只取一次文件（61 MB），在 CPU 上运行；八项带测量结果的研究：一个机制、一个变量、上下文改动、几个名字里选哪一个、能力的三个水平、一部字典及对其中一个特征的实验、注意力类型，以及不同读法的合并。这个文件夹本身是一个带状态页的项目。"
    },
    "kind": "experiment",
    "components": [
@@ -2061,6 +2086,113 @@
    "skill": "mil-agents",
    "workflows": [],
    "prompts": [],
+   "requires": []
+  },
+  {
+   "id": "team-gain",
+   "titles": {
+    "en": "What a team adds to one agent",
+    "zh-CN": "团队比单个 Agent 多出什么"
+   },
+   "summaries": {
+    "en": "One agent with the whole budget, the members joined without exchange, and the team after exchange, on the same tasks: what joining adds, what the exchange adds, and how far members err together (`mil behavior team`).",
+    "zh-CN": "同一批任务上比较三种安排：拿到全部预算的单个 agent、不交流而直接合并的各成员、交流之后的团队。合并带来多少，交流带来多少，成员在多大程度上一起出错（`mil behavior team`）。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "team-decomposition"
+   ],
+   "knowledge": [
+    "teams.md",
+    "levels.md"
+   ],
+   "skill": "mil-agents",
+   "workflows": [],
+   "prompts": [
+    "team.md"
+   ],
+   "requires": []
+  },
+  {
+   "id": "shared-information",
+   "titles": {
+    "en": "Information that one member holds",
+    "zh-CN": "只有一个成员掌握的信息"
+   },
+   "summaries": {
+    "en": "Tasks whose right answer needs a piece of material held by one member: whether the piece was said, whether it was used, and the answer, against one agent given everything.",
+    "zh-CN": "正确答案需要某个成员独有的一条材料的任务：这条材料有没有被说出来、有没有被用上、最后的回答，与拿到全部材料的单个 agent 相比。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "distributed-information"
+   ],
+   "knowledge": [
+    "teams.md"
+   ],
+   "skill": "mil-agents",
+   "workflows": [],
+   "prompts": [
+    "team.md"
+   ],
+   "requires": []
+  },
+  {
+   "id": "coordination-forms",
+   "titles": {
+    "en": "Division, exchange and joining with the channel held fixed",
+    "zh-CN": "通信方式不变时的分工、交流内容与合并方式"
+   },
+   "summaries": {
+    "en": "How the work is divided, what is formed before any exchange, what is exchanged, how answers are joined, how the team changes; and a shared state page compared with messages between members.",
+    "zh-CN": "工作怎样划分、交流之前先形成什么、交流什么、回答怎样合并、团队怎样变化；以及共享的状态页与成员之间互发消息的比较。"
+   },
+   "kind": "protocol",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "team-decomposition"
+   ],
+   "knowledge": [
+    "teams.md",
+    "process.md"
+   ],
+   "skill": "mil-agents",
+   "workflows": [],
+   "prompts": [
+    "team.md"
+   ],
+   "requires": []
+  },
+  {
+   "id": "improvement-levels",
+   "titles": {
+    "en": "Three levels at which a system gets better",
+    "zh-CN": "系统变好的三个层次"
+   },
+   "summaries": {
+    "en": "The task in hand, later tasks, and the search for the next change: what is measured at each, on which tasks, against what; what to keep with a change so that a later round can use or retire it.",
+    "zh-CN": "手头的任务、之后的任务、寻找下一项改动的过程：每个层次测什么、在哪些任务上测、与什么相比；一项改动要连同什么一起保存，后面的轮次才能继续用它或去掉它。"
+   },
+   "kind": "guide",
+   "components": [],
+   "operations": [],
+   "methods": [
+    "improvement-rate"
+   ],
+   "knowledge": [
+    "improvement.md",
+    "pairing.md"
+   ],
+   "skill": "mil-agents",
+   "workflows": [],
+   "prompts": [
+    "improvement.md"
+   ],
    "requires": []
   },
   {
@@ -3767,7 +3899,9 @@
     "intervention-value",
     "hypothesis-commitment",
     "research-taste",
-    "initiative-and-insight"
+    "initiative-and-insight",
+    "team-gain",
+    "improvement-levels"
    ]
   },
   {

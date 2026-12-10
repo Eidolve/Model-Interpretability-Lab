@@ -1,6 +1,6 @@
 ---
 name: mil-agents
-description: Use when the object of study is an agent - recording runs, reading the outcome from activations step by step, replaying decision points, telling model from harness, measuring commitment to one explanation.
+description: Use when the object of study is an agent, a team of agents, or a system that is being improved - recording runs, reading the outcome from activations step by step, replaying decision points, telling model from harness, what a team adds to one agent, at which level a change helped.
 ---
 
 # Agents as objects of study
@@ -10,7 +10,7 @@ Rules for this area, each with its reason: `mil rules agents`. The results of th
 - First: `mil trajectory summary RECORDS`, then `branches` from saved decision points.
 - Read first in the result: The gain of each branch over continuing alone, per decision point, with its interval.
 
-Guides: `trajectories.md`, `decisions.md`, `research-agents.md`.
+Guides: `trajectories.md`, `decisions.md`, `research-agents.md`, `teams.md`, `improvement.md`.
 
 ## Record
 
@@ -53,6 +53,20 @@ From the same state change one of: model, memory content, tool, presentation. Th
 ## Commitment to one explanation
 
 Behaviour: the discrimination design (skill `mil-behavior`). In runs: label steps by whether a separating experiment has been made for the explanation in use; probe for the label; include runs where the first explanation was right; replay high-signal points with a branch that makes the separating measurement and compare with random points.
+
+## Several agents
+
+Run the same tasks three ways: one agent with the whole budget, the members joined without exchange, the team after exchange. One record per answer: `task`, `member`, `answer`, `expected`, `arrangement` (`single`, `independent`, `team`), and additive cost when measured. A final team answer omits `member`. A two-answer task may use `--binary` with 0/1 outcomes; open work uses `compare` and `frontier` on final results.
+
+```
+mil behavior team --records runs.jsonl --prediction answer --target expected --arrangement arrangement
+```
+
+Read first: `coverage`, `team_against_joined` and `team_against_single`. `gain_from_exchange` names its chosen baseline; attribution to exchange needs matched information, budget and joining rule. `wrong_together` describes overlapping errors; `any_member_right` gives the oracle selection ceiling. Compare `joined.best_on_other_tasks` with the voting rule to see whether members' past performance helps selection. Then change one thing at a time with the channel held fixed: the division of the work, what is formed before exchange, what is exchanged, the joining rule. For a team that works on a study of its own: `mil project PATH --mode team`.
+
+## A system that gets better
+
+Name the level before measuring: the task in hand, later tasks, or the search for the next change. Per round record the change, the part it acts on (call, harness, model, procedure of choosing changes), the effort the round took, and the result on tasks no round was tuned on. `mil behavior frontier` sets result against cost; a change that improves one and loses the other is reported as that trade.
 
 ## Initiative, taste, prediction
 

@@ -132,6 +132,10 @@ The two heads that look at an earlier copy on random tokens are the two that loo
 
 The same study reads the weights alone (`weights`): by query composition the link from L4H4 to L5H1 is 0.081, rank 21 of 540 pairs of heads, against 0.059 for random matrices. The intervention showed that this link carries the whole decision; the weights by themselves would not have singled it out.
 
+## Four readings of the same facts, joined
+
+`readings.json`: 80 stories, each read in four orders (the sentence about the absent person first or between; the pair as written or with its names swapped). One reading is right on 0.61 of the stories on average (0.83, 0.88, 0.39, 0.34), the four joined by majority on 0.72, at least one of them on 0.99. `mil behavior team --binary` makes the table from the records of the run; what it says about several agents is in `teams.md`.
+
 ## What this adds to the reference models
 
 - The lens stays silent until the last layer, while the probe reads the variable from layer 2 and patching places its use at layer 4. Three instruments, three different layers, each answering its own question.

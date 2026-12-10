@@ -4,12 +4,12 @@ A long project is a sequence of rounds. What carries it across summaries, new se
 
 ## The state page
 
-`mil project PATH --title "..." --mode alone|together` writes `state.md` beside the brief:
+`mil project PATH --title "..." --mode alone|together|team` writes `state.md` beside the brief (`team`: several agents work through the page, `teams.md`):
 
 | Section | Holds |
 |---|---|
 | Goal | The question as it stands; a change of goal is written with who made it |
-| How the work is done | Alone, or with a person, and who decides what |
+| How the work is done | Alone, with a person, or as a team; who decides what |
 | Known | Each item with the result that established it: study, task, number, reference |
 | Explanations still open | Each with the experiment that would separate it from the others |
 | Ruled out | Each with the result that ruled it out |
@@ -20,6 +20,8 @@ A long project is a sequence of rounds. What carries it across summaries, new se
 Every statement on the page has a status through the section it sits in: a guess under "still open", a measured result under "Known". Moving a statement between sections needs a result.
 
 A page filled from real work: `examples/stories/state.md`, the state of the project on the trained story model after seven studies, with the seven predictions made on the way and how each came out: two held, four did not, one held in one case of three.
+
+`project.json` keeps the working mode when the state page is rewritten. Edit its `mode` to change between `alone`, `together` and `team`. In a team, independent predictions are collected separately before they enter the shared page; the harness or the people running the study arrange that order.
 
 ## A round
 

@@ -1,6 +1,7 @@
 """Unit cases. Run with ``python -m unittest discover -s tests`` (the lab cases are skipped without torch)."""
 
 import json
+import random
 import subprocess
 import sys
 import tempfile
@@ -10,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from mil import behavior, stats, trajectory  # noqa: E402
+from mil import behavior, project, stats, trajectory  # noqa: E402
 from mil.api import request  # noqa: E402
 from mil.catalog import DATA, Catalog, read_json  # noqa: E402
 
@@ -276,6 +277,62 @@ class ContextCase(unittest.TestCase):
         self.assertTrue(result["cheap-good"]["on_frontier"] and result["dear-better"]["on_frontier"])
         self.assertFalse(result["dear-same"]["on_frontier"])
         self.assertEqual(result["dear-same"]["same_or_better_for_less"]["configuration"], "cheap-good")
+
+
+class TeamCase(unittest.TestCase):
+    def members(self, tasks, count, rate, shared, seed=0):
+        rng = random.Random(seed)
+        rows = []
+        for task in range(tasks):
+            common = rng.random() < rate
+            for member in range(count):
+                right = common if rng.random() < shared else rng.random() < rate
+                rows.append({"task": task, "member": member, "outcome": int(right), "arrangement": "independent"})
+        return rows
+
+    def test_joining_helps_as_far_as_errors_differ(self):
+        apart = behavior.team(self.members(3000, 5, 0.7, 0.0), draws=100, binary=True)
+        together = behavior.team(self.members(3000, 5, 0.7, 1.0), draws=100, binary=True)
+        self.assertAlmostEqual(apart["joined"]["majority"]["rate"], 0.837, delta=0.03)
+        self.assertAlmostEqual(apart["wrong_together"]["observed"], apart["wrong_together"]["if_errors_were_independent"], delta=0.02)
+        self.assertEqual(together["joined"]["majority"]["rate"], together["one_member"])
+        uneven = self.members(2000, 3, 0.6, 0.0)
+        for row in uneven:
+            row["outcome"] = 1 if row["member"] == 0 and row["task"] % 10 else row["outcome"]
+        followed = behavior.team(uneven, draws=100, binary=True)["joined"]
+        self.assertGreater(followed["best_on_other_tasks"]["rate"], followed["majority"]["rate"] + 0.1)
+        self.assertGreater(together["wrong_together"]["observed"], 2 * together["wrong_together"]["if_errors_were_independent"])
+
+    def test_exchange_is_set_against_the_members_own_majority(self):
+        rng = random.Random(1)
+        rows = []
+        for task in range(2000):
+            first = [int(rng.random() < 0.6) for _ in range(3)]
+            holder = rng.randrange(3)  # this member holds the deciding piece
+            first[holder] = 1
+            majority = int(sum(first) >= 2)
+            for member, right in enumerate(first):
+                rows.append({"task": task, "member": member, "outcome": right, "arrangement": "independent", "exchange": "both"})
+                rows.append({"task": task, "member": member, "outcome": majority, "arrangement": "team", "exchange": "conform"})
+                rows.append({"task": task, "member": member, "outcome": 1, "arrangement": "team", "exchange": "pool"})
+            rows.append({"task": task, "outcome": int(rng.random() < 0.6), "arrangement": "single", "exchange": "both"})
+        conform = behavior.team([r for r in rows if r["exchange"] in ("both", "conform")], arrangement="arrangement", draws=100, binary=True)
+        pool = behavior.team([r for r in rows if r["exchange"] in ("both", "pool")], arrangement="arrangement", draws=100, binary=True)
+        self.assertEqual(conform["gain_from_exchange"]["difference"], 0.0)
+        self.assertGreater(pool["gain_from_exchange"]["low"], 0.1)
+        self.assertEqual(pool["after_exchange"]["right_then_wrong"], 0.0)
+        self.assertGreater(pool["team_against_single"]["difference"], 0.3)
+
+    def test_a_question_about_a_team_finds_its_route(self):
+        routes = project.design(Catalog(), {"question": "does a team of agents beat one agent", "access": "api"})["routes"]
+        self.assertIn("team", [route["id"] for route in routes])
+
+    def test_a_team_project_keeps_the_rules_for_a_team(self):
+        with tempfile.TemporaryDirectory() as folder:
+            project.create(Path(folder) / "p", "A team project", {"question": "q"}, (), Catalog(), mode="team")
+            rules = [rule["id"] for rule in project.resume(Path(folder) / "p", Catalog())["rules"]]
+        self.assertIn("process-11", rules)
+        self.assertNotIn("process-06", rules)
 
 
 class TrajectoryCase(unittest.TestCase):

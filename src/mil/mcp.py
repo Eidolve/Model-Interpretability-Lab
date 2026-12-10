@@ -41,7 +41,7 @@ TOOLS = {
     "start": ("The way into the lab for one kind of user (agent, researcher, scientist, engineer, newcomer, reader): what it needs, the steps, "
               "the rules written for it. Without a role: the kinds", {"role": STRING}, []),
     "project": ("Create a project folder with a brief, a state page and a first study",
-                {"path": STRING, "title": STRING, "brief": OBJECT, "selections": SELECTIONS, "mode": {"enum": ["alone", "together"]}}, ["path", "title"]),
+                {"path": STRING, "title": STRING, "brief": OBJECT, "selections": SELECTIONS, "mode": {"enum": ["alone", "together", "team"]}}, ["path", "title"]),
     "resume": ("Call first when starting or continuing work in a project: its state page, brief, studies, latest results and the rules for a long project",
                {"path": STRING}, ["path"]),
     "index": ("Build the local search index for selected modules", {"selections": SELECTIONS}, ["selections"]),
@@ -49,13 +49,16 @@ TOOLS = {
     "connect": ("Query arXiv, OpenAlex, Semantic Scholar, the Hugging Face Hub or Neuronpedia",
                 {"provider": {"enum": ["arxiv", "openalex", "semanticscholar", "huggingface", "neuronpedia"]}, "query": STRING, "limit": INTEGER, "options": OBJECT}, ["provider"]),
     "behavior": ("Behavioural experiments (designs revision, discrimination, context) and tables of records: "
-                 "items, requests, rows, second, run, simulate, score, compare, sweep, cross, frontier, profile, calibrate",
+                 "items, requests, rows, second, run, simulate, score, compare, sweep, cross, frontier, profile, calibrate, team",
                  {"step": {"enum": ["items", "requests", "rows", "second", "run", "simulate", "score", "compare", "sweep", "cross", "frontier",
-                                    "profile", "calibrate"]}, "design": STRING,
+                                    "profile", "calibrate", "team"]}, "design": STRING,
                   "items": STRING, "requests": RECORDS, "responses": RECORDS, "records": RECORDS, "output": STRING, "repeats": INTEGER,
                   "prior": STRING, "model": STRING, "endpoint": STRING, "key_env": STRING, "tendencies": OBJECT, "outcome": STRING,
                   "condition": STRING, "unit": STRING, "factor": STRING, "rows": STRING, "columns": STRING, "cost": STRING,
                   "by": STRING, "ability": STRING, "support": STRING, "usual": STRING, "alone": STRING, "confidence": STRING,
+                  "task": STRING, "member": STRING, "score": STRING, "arrangement": STRING,
+                  "prediction": STRING, "target": STRING, "binary": {"type": "boolean"},
+                  "baseline": {"enum": ["vote", "majority", "plurality", "summed_score", "best_on_other_tasks"]},
                   "save": STRING, "auto": {"type": "boolean"}, "tools": {"enum": ["text", "native"]}}, ["step"]),
     "self": ("What has been measured about a model or agent and kept (levels, what help adds, forecasts against outcomes); "
              "an agent reads its own before a task. Without a name: the names kept", {"name": STRING}, []),
@@ -70,6 +73,8 @@ PROMPTS = {"mil_design": ("design.md", "question", "Turn a question about a mode
            "mil_profile": ("profile.md", "ability", "Plan the measurements that characterise an ability at three levels"),
            "mil_challenge": ("challenge.md", "finding", "List the other explanations of a finding and the experiments that separate them"),
            "mil_decision": ("decision.md", "decision", "Bring a decision to a person: options, costs, your own choice, what would change it"),
+           "mil_team": ("team.md", "team", "Plan the measurements of what a team of agents adds to one agent, and through what"),
+           "mil_improvement": ("improvement.md", "change", "Plan the measurements of whether a change improved a system, and at which level"),
            "mil_handover": ("handover.md", "project", "Rewrite the state page so that a later session, another agent or a person can continue")}
 
 

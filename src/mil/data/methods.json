@@ -1643,6 +1643,35 @@
    ]
   },
   {
+   "id": "team-decomposition",
+   "name": "What a team adds, in parts",
+   "family": "context",
+   "answers": "Does a team of agents do better than one, and is it the exchange between them that helps?",
+   "shows": "On the same tasks: one agent with the whole budget, the members joined without exchange, the team after exchange; each member's rate, the best member, how often two members are wrong together, answers that changed in the exchange.",
+   "limits": "Needs actual answer labels or an explicit two-answer task, complete member sets and matched task IDs. Causal attribution to exchange also requires matched information, budgets and joining rules. Open task scores use compare/frontier.",
+   "reference": "One agent with the same budget; the members joined without exchange by voting, signed binary margins or a member selected on other tasks.",
+   "operation": null,
+   "tools": [
+    "mil behavior team"
+   ],
+   "papers": [
+    "kim2025scaling",
+    "cemri2025mast"
+   ]
+  },
+  {
+   "id": "distributed-information",
+   "name": "Information held by one member",
+   "family": "context",
+   "answers": "Does a piece of material that only one member holds reach the team's answer?",
+   "shows": "Whether the piece was said, whether it was used, and the answer, on tasks built so that the right answer needs it.",
+   "limits": "The tasks are constructed; how material is spread in real work has to be recorded separately.",
+   "reference": "One agent given all of the material.",
+   "operation": null,
+   "tools": [],
+   "papers": []
+  },
+  {
    "id": "three-level-profile",
    "name": "Three levels of an ability",
    "family": "behaviour",
@@ -1735,6 +1764,23 @@
    "operation": "score",
    "tools": [],
    "papers": []
+  },
+  {
+   "id": "improvement-rate",
+   "name": "Gain per round against what the round spent",
+   "family": "behaviour",
+   "answers": "Did the search for improvements itself get better?",
+   "shows": "Gain on tasks unused by either search against cumulative effort, including discarded candidates, for each improvement process.",
+   "limits": "A later round can differ in difficulty or starting point. Per-round gain alone cannot establish a better improvement procedure.",
+   "reference": "Changed and unchanged improvement processes from the same starting system, budget and task distribution, over repeated runs.",
+   "operation": null,
+   "tools": [
+    "mil behavior frontier",
+    "mil behavior compare"
+   ],
+   "papers": [
+    "zhang2025dgm"
+   ]
   },
   {
    "id": "unprompted-issue",

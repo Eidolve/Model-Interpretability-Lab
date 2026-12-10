@@ -1,0 +1,16 @@
+{
+  "title": "Four readings of the same facts, joined",
+  "question": "The model reads the same story in four orders of its sentences and names. How often is one reading right, how often are the four joined right, and how far do their errors fall on the same stories?",
+  "model": "small:tinystories-15m",
+  "data": {
+    "file": "../data/readings-rows.jsonl"
+  },
+  "tasks": [
+    {
+      "id": "behaviour",
+      "operation": "score",
+      "by": "reading",
+      "note": "Each reading is a member. `mil behavior team --records OUT/behaviour.records.jsonl --task item --member reading --outcome positive --binary --score score` joins them."
+    }
+  ]
+}

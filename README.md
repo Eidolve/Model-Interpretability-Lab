@@ -12,28 +12,28 @@ It covers language models, agent systems, vision and multimodal models, generati
 2. **What does the model use?** Which of them the output depends on. A quantity that can be read out is not thereby used; only an intervention separates the two.
 3. **What can people take from it?** Equations from a scientific model, the cue a classifier relies on, a concept a strong player has and human experts lack, the profile of what a model can and cannot do.
 
-Around them: where a behaviour came from (data and training), how to change it (steering, editing, monitoring), how far a method can be relied on (reference models and benchmarks), and, for agents, which piece of information in the context changed which step (system prompt, user message, tool results, memory, skills, and the harness that assembles them).
+Around them: where a behaviour came from (data and training), how to change it (steering, editing, monitoring), how far a method can be relied on (reference models and benchmarks), and, for agents, which piece of information in the context changed which step (system prompt, user message, tool results, memory, skills, and the harness that assembles them), what several agents add to one, and at which level a change made a system better.
 
 ## What is in it
 
 | | |
 |---|---|
-| Catalogue | 11 fields, 39 directions, 103 modules, 10 bundles |
-| Purpose, rules, terms | a guide to purpose and way of working; 98 rules, each with its reason, its stage, the moments at which it applies and whom it is for, in English and Chinese (`mil rules`); a bilingual glossary |
+| Catalogue | 11 fields, 41 directions, 107 modules, 10 bundles |
+| Purpose, rules, terms | a guide to purpose and way of working; 108 rules, each with its reason, its stage, the moments at which it applies and whom it is for, in English and Chinese (`mil rules`); a bilingual glossary |
 | Experiment engine | 19 operations on any model that exposes TransformerLens activation names; torch only; any of them can be run with chosen components held at other values |
 | Reference models | 4 small models with a known mechanism, each trained locally in about a minute |
-| A trained language model | a 15M-parameter story model, fetched once (61 MB), with seven studies and their measured results |
+| A trained language model | a 15M-parameter story model, fetched once (61 MB), with eight studies and their measured results |
 | Behavioural experiments | 3 designs with item sets: revision (16 items), discrimination (12), context (8 scenes with 42 variants, and 4 scenes on taste, initiative and breadth of view with 15); statistics for paired conditions |
 | Agent runs | record formats for steps, for branches from one decision point and for tool results as returned and as delivered, with their analysis |
-| Tables of runs | each ability at its best, usual and worst condition and what help adds; stated probabilities against what happened; models by harnesses on the same tasks; outcome against cost |
-| Method cards | 120, each with what it shows, its limits and the reference to compare with; 38 map to a bundled operation |
-| Guides | 43, seventeen of them also in Chinese; `--lang zh-CN` returns the Chinese version where there is one |
+| Tables of runs | each ability at its best, usual and worst condition and what help adds; stated probabilities against what happened; models by harnesses on the same tasks; outcome against cost; a team against one agent and against its own members joined without exchange |
+| Method cards | 123, each with what it shows, its limits and the reference to compare with; 38 map to a bundled operation |
+| Guides | 45, nineteen of them also in Chinese; `--lang zh-CN` returns the Chinese version where there is one |
 | Skills | 12 |
-| Papers | 174 entries with one-line findings |
+| Papers | 177 entries with one-line findings |
 | Upstream tools | 20 components: TransformerLens, nnsight / nnterp, SAELens, circuit-tracer, Neuronpedia, pyvene, Captum, kronfluence / TRAK, devinterp, PySR, Inspect and others, prepared on request |
 | Resources | 21: a small trained language model, dictionaries (Gemma Scope 2 and others), benchmarks (MIB, SAEBench, AxBench, RAVEL, InterpBench), services, agent environments |
 | Connectors | arXiv, OpenAlex, Semantic Scholar, Hugging Face, Neuronpedia |
-| Host interfaces | CLI, JSON API, MCP server (27 tools, 70 resources, 6 prompts), `plugin.json` |
+| Host interfaces | CLI, JSON API, MCP server (27 tools, 74 resources, 8 prompts), `plugin.json` |
 
 The fields: research foundations; representations; mechanisms; behaviour (abilities, tendencies, limits); agents (decisions and systems); context and harness; origins (data and training); changing models; knowledge (from models to science and people); model families; calibration of methods.
 
@@ -90,7 +90,7 @@ Two of these results hold well beyond the small models: the direction that decod
 
 ## A trained language model
 
-`small:tinystories-15m` is a language model with 15M parameters trained on TinyStories (llama2.c series, MIT). Nobody fixed its mechanisms in advance. The lab fetches it once (61 MB) and runs it on a CPU; the seven studies in `examples/stories/studies/` take from twenty seconds to three minutes each. Measured on the build machine (guide `story-model.md`):
+`small:tinystories-15m` is a language model with 15M parameters trained on TinyStories (llama2.c series, MIT). Nobody fixed its mechanisms in advance. The lab fetches it once (61 MB) and runs it on a CPU; the original seven studies in `examples/stories/studies/` take from twenty seconds to three minutes each. Measured on the build machine (guide `story-model.md`):
 
 | Study | Result |
 |---|---|
@@ -135,6 +135,20 @@ mil behavior frontier --records runs.jsonl --by model,harness --outcome solved -
 
 The `context` design changes a scene in three ways: the same facts written or placed differently (`1.00 mW` as `1000 µW`; the decision should stay), a fact or the goal changed (`1.00 mW` to `1.00 µW`; it should move), and what a harness does on the way (a reading cut before its value, a summary that drops "not yet supported by a measurement"). Stability and response are scored together, against the variation between repeats of the unchanged scene. `--auto` adds, for any scene, each record first and last and each record left out, which shows the records a decision depends on. Your own scenes go in with `--items FILE`.
 
+## Several agents, and a system that gets better
+
+```bash
+mil behavior team --records runs.jsonl --prediction answer --target expected --arrangement arrangement
+mil project team-project --title "..." --mode team      # a state page through which several agents work
+mil design --question "did the change make the system better" --access agent
+```
+
+`team` sets three arrangements side by side on the same tasks: one agent with the whole budget, the members joined without exchange, and the team after its exchange. It compares the team with each available joining rule. Attributing a difference to exchange requires matching the tasks, members, information, budget and joining rule. Use answer labels for voting, or `--binary` only for tasks with exactly two candidate answers; open tasks use `compare` and `frontier`. A board or a network settles where information is put and who can send to whom; how the work is divided, what is formed before any exchange, what is exchanged and how answers are joined decide the result, and each can be varied with the channel held fixed (guide `teams.md`).
+
+One real case: the story model read the same facts in four orders. One reading was right in 0.61 of the stories on average, the majority of four in 0.72, the best single reading in 0.88, and some reading in 0.99. Joining helped because the readings erred on different stories; it stayed below the best reading because the members were unequal. Following the reading that did best on the other half of the stories gave 0.88: a record of the members did more than their vote.
+
+A change can help the task in hand, later tasks, or the search for the next change. The recursive question is whether a change improves the capacity or procedure that produces later changes. Compare the changed and unchanged improvement process from the same starting system and search budget, on tasks neither used for tuning (guide `improvement.md`).
+
 ## Layout
 
 ```
@@ -150,16 +164,16 @@ docs/                  hosts, extending
 
 ## What was run on the build machine, and what was not
 
-Run (2 CPU cores, no GPU): training of the four reference models and their measurements; the operations on them and on `TransformerBridge` models, `distill` on the modadd reference at five training steps, the known-source attribution experiment and the known dose-response experiment; the fetch and conversion of the trained story model through the lab, and the seven studies on it (all 19 operations, held components, batches run in parts, a dictionary fitted on text the model wrote), with the profile and calibration tables built from their records; the five runnable example studies on reference models and a text model loaded from a local Hugging Face checkpoint; catalogue, plan / prepare / remove, including an extension module whose component `mil prepare` installed through pip; behavioural designs, the context design among them, with a simulated responder and against a local stand-in endpoint; trajectory, delivery, crossing, frontier, profile and calibration analyses on synthetic records; `interchange` with counterfactuals of another length on the local text model; index and lookup; export; a full MCP session; the unit cases, one of which compares a converted llama2.c checkpoint with an independent forward pass.
+Run (2 CPU cores, no GPU): training of the four reference models and their measurements; the operations on them and on `TransformerBridge` models, `distill` on the modadd reference at five training steps, the known-source attribution experiment and the known dose-response experiment; the fetch and conversion of the trained story model through the lab, and the eight studies on it (all 19 operations, held components, batches run in parts, a dictionary fitted on text the model wrote), with the profile, calibration and team tables built from their records; the team table on planted cases; the five runnable example studies on reference models and a text model loaded from a local Hugging Face checkpoint; catalogue, plan / prepare / remove, including an extension module whose component `mil prepare` installed through pip; behavioural designs, the context design among them, with a simulated responder and against a local stand-in endpoint; trajectory, delivery, crossing, frontier, profile and calibration analyses on synthetic records; `interchange` with counterfactuals of another length on the local text model; index and lookup; export; a full MCP session; the unit cases, one of which compares a converted llama2.c checkpoint with an independent forward pass.
 
-Not run: pretrained checkpoints from the Hugging Face hub (`examples/gpt2-indirect-object.json`); the five connectors; `behavior run` against a real chat model or agent, so the only measured sensitivity to context here is the story model's, by logit difference; installing the heavier components through `mil prepare` (torch, TransformerLens, SAELens and nnsight were installed by hand and bound; the others were not installed at all); circuit-tracer and nnspec; the original C program of llama2.c beside the converted checkpoint. The build machine reached only PyPI and GitHub; the story model came from a copy of the checkpoint in a public GitHub repository.
+Not run: a team of real agents, and any system improved over several rounds; pretrained checkpoints from the Hugging Face hub (`examples/gpt2-indirect-object.json`); the five connectors; `behavior run` against a real chat model or agent, so the only measured sensitivity to context here is the story model's, by logit difference; installing the heavier components through `mil prepare` (torch, TransformerLens, SAELens and nnsight were installed by hand and bound; the others were not installed at all); circuit-tracer and nnspec; the original C program of llama2.c beside the converted checkpoint. The build machine reached only PyPI and GitHub; the story model came from a copy of the checkpoint in a public GitHub repository.
 
-Papers: 52 of the 174 entries were opened while building; the rest were entered from memory and carry `"opened": false`. `mil papers --arxiv` compares their titles with arXiv's records.
+Papers: 55 of the 177 entries were opened while building; the rest were entered from memory and carry `"opened": false`. `mil papers --arxiv` compares their titles with arXiv's records.
+
+## Companion skills
+
+[Make AI Better (MAB)](https://github.com/Eidolve/Make-AI-Better) holds the working practice for research, engineering, writing, long work, work in a team of agents and the improvement of a system. [Human–AI Collaboration (HAC)](https://github.com/Eidolve/Human-AI-Collaboration) holds goals, shared decisions, feedback and handover between a person and one or several agents. MIL measures; the two skills are how the work is done. Each can be used as a skill or through MCP.
 
 ## Licence
 
 MIT.
-
-## Companion skills
-
-[Make AI Better](https://github.com/Cherish0925/make-ai-better) covers research, engineering, writing, and long-running work. [Human–AI Collaboration](https://github.com/Cherish0925/human-ai-collaboration) covers goals, shared decisions, feedback, and handover. Each can be used as a skill or through MCP.

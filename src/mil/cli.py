@@ -57,7 +57,7 @@ def build_parser():
     add("exec", "run a command with a prepared component's interpreter", (("component",), {}), (("arguments",), {"nargs": argparse.REMAINDER}))
     add("start", "the way in for one kind of user: agent, researcher, scientist, engineer, newcomer, reader", (("role",), {"nargs": "?"}))
     add("project", "create a project folder", (("path",), {}), (("--title",), {"required": True}), (("--question",), {}),
-        (("--mode",), {"choices": ["alone", "together"], "default": "together", "help": "the agent works alone, or with a person"}), selections)
+        (("--mode",), {"choices": ["alone", "together", "team"], "default": "together", "help": "the agent works alone, with a person, or with other agents through the state page"}), selections)
     add("resume", "what to read before acting in a project: state, brief, latest results, rules for a long project", (("path",), {}))
     add("design", "routes from a question to experiments", (("--question",), {"required": True}),
         (("--access",), {"choices": ["weights", "api", "agent"], "default": "weights"}))
@@ -66,12 +66,16 @@ def build_parser():
     add("connect", "query a literature or interpretability service", (("provider",), {}), (("query",), {"nargs": "?", "default": ""}),
         (("--limit",), {"type": int, "default": 10}), (("--options",), {"help": "JSON object"}))
     behavior = add("behavior", "behavioural experiments under paired conditions",
-                   (("step",), {"choices": ["items", "requests", "rows", "second", "run", "simulate", "score", "compare", "sweep", "cross", "frontier", "profile", "calibrate"]}),
+                   (("step",), {"choices": ["items", "requests", "rows", "second", "run", "simulate", "score", "compare", "sweep", "cross", "frontier", "profile", "calibrate", "team"]}),
                    (("design",), {"nargs": "?"}))
     for flag in ("--items", "--requests", "--responses", "--records", "--output", "--model", "--endpoint", "--key-env",
                  "--prior", "--outcome", "--condition", "--unit", "--factor", "--rows", "--columns", "--cost", "--by",
-                 "--ability", "--support", "--usual", "--alone", "--confidence"):
+                 "--ability", "--support", "--usual", "--alone", "--confidence", "--task", "--member", "--score", "--arrangement",
+                 "--prediction", "--target"):
         behavior.add_argument(flag)
+    behavior.add_argument("--binary", action="store_true", help="team: correctness-only records of a two-answer task")
+    behavior.add_argument("--baseline", choices=["vote", "majority", "plurality", "summed_score", "best_on_other_tasks"],
+                          help="team: independent joining used for the exchange contrast (default: vote)")
     behavior.add_argument("--repeats", type=int, default=1)
     behavior.add_argument("--workers", type=int, default=4)
     behavior.add_argument("--tendencies", help="JSON object for simulate")

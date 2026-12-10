@@ -1,9 +1,9 @@
 {
   "name": "model-interpretability-lab",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "display_name": "MIL",
   "description": "Study how models represent, compute and behave: probes and interventions, dictionaries and circuits, behavioural experiments, agent runs, with reference models whose mechanism is known.",
-  "homepage": "https://github.com/Cherish0925/Model-Interpretability-Lab",
+  "homepage": "https://github.com/Eidolve/Model-Interpretability-Lab",
   "skills": [
     "src/mil/data/skills"
   ],

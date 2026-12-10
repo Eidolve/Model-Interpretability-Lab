@@ -55,6 +55,14 @@
   "process": {
    "en": "A long project",
    "zh-CN": "长程研究"
+  },
+  "teams": {
+   "en": "Several agents",
+   "zh-CN": "多个 Agent 的协作"
+  },
+  "improvement": {
+   "en": "A system that gets better",
+   "zh-CN": "系统的改进"
   }
  },
  "rules": [
@@ -1519,6 +1527,40 @@
    }
   },
   {
+   "id": "process-11",
+   "area": "process",
+   "kind": "do",
+   "stage": "long-run",
+   "moments": [
+    "resume"
+   ],
+   "text": {
+    "en": "When a team needs independent predictions, collect each separately before the experiment and publish them on the state page after every member has answered.",
+    "zh-CN": "团队需要独立预测时，在实验前分别收集，等所有成员回答后再放到共享状态页。"
+   },
+   "why": {
+    "en": "A shared page makes earlier answers visible. Separate collection preserves independently formed judgements for comparison.",
+    "zh-CN": "共享页会让先写下的答案被别人看到；分别收集，才能比较各自独立形成的判断。"
+   }
+  },
+  {
+   "id": "process-12",
+   "area": "process",
+   "kind": "do",
+   "stage": "long-run",
+   "moments": [
+    "resume"
+   ],
+   "text": {
+    "en": "In a team, a result is known when it stands on the state page with what it rests on; take up an open explanation by writing your name beside it.",
+    "zh-CN": "在团队里，一个结果连同它的依据写上状态页，才算已知；要接手一条仍未排除的解释，就把自己的名字写在它旁边。"
+   },
+   "why": {
+    "en": "A current shared state lets each member recover the result and its support without reconstructing a message history.",
+    "zh-CN": "当前的共享状态让每个成员直接找到结果及其依据，不必从消息历史中重新拼接。"
+   }
+  },
+  {
    "id": "writing-04",
    "area": "writing",
    "kind": "do",
@@ -1790,6 +1832,136 @@
    "why": {
     "en": "On the belief reference the shift follows the known response (distance 0.01); the added vector does not (1.18).",
     "zh-CN": "在 belief 参考模型上，这样移动的响应与已知响应一致（距离 0.01），加固定向量则不一致（1.18）。"
+   }
+  },
+  {
+   "id": "teams-01",
+   "area": "teams",
+   "kind": "do",
+   "stage": "design",
+   "moments": [
+    "behavior:team"
+   ],
+   "text": {
+    "en": "Set a team beside one agent given the same budget, and beside its own members answering alone and joined without exchange.",
+    "zh-CN": "把团队与两个对象放在一起比较：拿到同样预算的单个 agent；它自己的成员各自独立作答、不交流而直接合并的结果。"
+   },
+   "why": {
+    "en": "The first comparison measures the whole arrangement at a matched budget. The second separates it from independent attempts and selection; attributing the remaining difference to exchange also needs matched information and joining rules.",
+    "zh-CN": "第一项比较衡量同等预算下的整体安排。第二项将它与独立尝试及选择比较；把剩余差值归因于交流，还需要匹配信息和合并规则。"
+   }
+  },
+  {
+   "id": "teams-02",
+   "area": "teams",
+   "kind": "do",
+   "stage": "measure",
+   "moments": [
+    "behavior:team"
+   ],
+   "text": {
+    "en": "Record each member's answer and prediction before it has seen another's.",
+    "zh-CN": "在每个成员看到别人的回答之前，先记下它自己的回答和预测。"
+   },
+   "why": {
+    "en": "Afterwards a team that followed its first speaker cannot be told from one whose members agreed on their own.",
+    "zh-CN": "事后分不清：是团队跟着第一个发言者走了，还是成员各自本来就一致。"
+   }
+  },
+  {
+   "id": "teams-03",
+   "area": "teams",
+   "kind": "do",
+   "stage": "interpret",
+   "moments": [
+    "behavior:team"
+   ],
+   "text": {
+    "en": "Read the gain from joining beside how often two members are wrong on the same task, and beside the best single member.",
+    "zh-CN": "读“合并的增益”时，同时看两个成员在同一题上一起出错的比例，以及最好的单个成员。"
+   },
+   "why": {
+    "en": "On the story model four readings of the same facts were right in 0.61 on average; their majority in 0.72, below the best reading's 0.88; joined by summed score in 0.63, because a reading that was wrong was wrong by a wide margin; following the reading with the best record on other stories gave 0.88.",
+    "zh-CN": "在故事模型上，同一组事实的四种读法平均答对 0.61；按多数合并 0.72，低于最好那种读法的 0.88；按分数求和合并 0.63，因为答错的读法错得幅度很大；跟随在别的故事上记录最好的读法得到 0.88。"
+   }
+  },
+  {
+   "id": "teams-04",
+   "area": "teams",
+   "kind": "do-not",
+   "stage": "interpret",
+   "moments": [
+    "behavior:team"
+   ],
+   "text": {
+    "en": "Separate the effects of the communication channel and the decision procedure. Hold one fixed while varying the other on the same tasks and budget.",
+    "zh-CN": "将通信方式与决策过程的影响分开。同样的任务和预算下，固定其中一个，改变另一个。"
+   },
+   "why": {
+    "en": "Topology and delivery order affect what can be exchanged. Work division, independent judgements and answer selection can still differ within one channel.",
+    "zh-CN": "拓扑和到达顺序会影响能够发生的交流；同一种通信方式内，分工、独立判断和答案选择仍可以不同。"
+   }
+  },
+  {
+   "id": "teams-05",
+   "area": "teams",
+   "kind": "do",
+   "stage": "design",
+   "moments": [],
+   "text": {
+    "en": "Where the right answer needs a piece of material that only one member holds, measure whether the piece was said, whether it was used, and the answer; give all of the material to one agent as the reference.",
+    "zh-CN": "当正确答案需要一条只有某个成员掌握的材料时，分别测：这条材料有没有被说出来、有没有被用上、最后的回答；并把全部材料交给单个 agent 作为参考。"
+   },
+   "why": {
+    "en": "Repeating shared material cannot supply the missing private fact; any gain from independent reasoning is a different contribution.",
+    "zh-CN": "重复共有材料不能提供缺失的私有信息；独立推理可能带来的增益属于另一种贡献。"
+   }
+  },
+  {
+   "id": "improvement-01",
+   "area": "improvement",
+   "kind": "do",
+   "stage": "report",
+   "moments": [
+    "behavior:frontier"
+   ],
+   "text": {
+    "en": "Say at which level a change helped: the task in hand, later tasks, or the search for the next change.",
+    "zh-CN": "说明一项改动在哪个层次上有帮助：手头这件任务、之后的任务，还是寻找下一项改动的过程。"
+   },
+   "why": {
+    "en": "The three are measured on different tasks and over different spans; a gain at one says nothing about the others.",
+    "zh-CN": "三者在不同的任务上、不同的时间跨度上测量；一个层次上的增益说明不了其他层次。"
+   }
+  },
+  {
+   "id": "improvement-02",
+   "area": "improvement",
+   "kind": "do",
+   "stage": "design",
+   "moments": [],
+   "text": {
+    "en": "To study recursive improvement, identify the changed ability or procedure that produces later changes, then compare changed and unchanged improvement runs from matched starting systems, budgets and tasks.",
+    "zh-CN": "研究递归改进时，明确改变的是哪一种产生后续改进的能力或做法，再从相同的起始系统、预算和任务出发，比较改变与未改变的改进过程。"
+   },
+   "why": {
+    "en": "Task-score gains or cheaper later rounds alone do not identify an improved search. Count cumulative effort and evaluate on tasks neither search used for tuning.",
+    "zh-CN": "任务分数上升或后几轮更便宜，单独都不能说明搜索能力提高。累计全部搜索投入，并在双方都没有用来调整的任务上比较。"
+   }
+  },
+  {
+   "id": "improvement-03",
+   "area": "improvement",
+   "kind": "do",
+   "stage": "long-run",
+   "moments": [],
+   "text": {
+    "en": "Keep with every change that is kept its cause, the conditions under which it helped, and a case in which it did not.",
+    "zh-CN": "每一项保留下来的改动，都连同它的原因、起作用的条件和一个不起作用的例子一起保存。"
+   },
+   "why": {
+    "en": "Without them a later round cannot tell whether the change still applies, and keeps or drops it blindly.",
+    "zh-CN": "没有这些，后面的轮次无法判断这项改动是否仍然适用，只能盲目地保留或去掉。"
    }
   }
  ],

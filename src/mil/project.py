@@ -95,7 +95,28 @@ MODES = {
               "zh-CN": "agent 独自工作。小事自己决定，只在无法撤回且两种选择都说得通的决定前停下。"},
     "together": {"en": "A person and the agent work together. The person sets the goal and judges at decision points; the agent brings options, their costs and its own choice.",
                  "zh-CN": "人与 agent 一起工作。人定目标并在决策点上判断；agent 给出选项、各自的代价和自己的选择。"},
+    "team": {"en": "Several agents work on the project through this page. Each open explanation has one holder, named beside it. "
+                   "When independent judgements are needed, collect each prediction separately before the experiment; "
+                   "publish them here after every member has answered. "
+                   "A result is known to the team once it stands under Known with what it rests on.",
+             "zh-CN": "几个 agent 通过这一页共同做这个项目。每条仍未排除的解释有一个持有者，名字写在旁边。"
+                      "需要独立判断时，在实验之前分别收集各成员的预测，等所有成员回答后再放到这一页。"
+                      "一个结果连同它的依据写进“已知”之后，才算团队知道了它。"},
 }
+
+
+def _mode(root, content="", default="together"):
+    config = root / "project.json"
+    if config.exists():
+        mode = json.loads(config.read_text(encoding="utf-8"))["mode"]
+        if mode not in MODES:
+            raise ValueError("project.json mode is alone, together or team")
+        return mode
+    # Projects made before project.json kept the mode only in the state page.
+    for name, texts in MODES.items():
+        if any(value.split(". ", 1)[0].split("。", 1)[0] in content for value in texts.values()):
+            return name
+    return default
 
 
 def create(path, title, brief=None, selections=(), catalog=None, language="en", mode="together"):
@@ -104,12 +125,15 @@ def create(path, title, brief=None, selections=(), catalog=None, language="en", 
     brief = brief or {}
     lang = language if language in STATE else "en"
     if mode not in MODES:
-        raise ValueError("mode is alone or together")
+        raise ValueError("mode is alone, together or team")
+    state = root / "state.md"
+    mode = _mode(root, state.read_text(encoding="utf-8") if state.exists() else "", mode)
     for folder in ("studies", "results", "data", "notes", "writing"):
         (root / folder).mkdir(parents=True, exist_ok=True)
     explanations = brief.get("explanations") or ["(first explanation)", "(second explanation)"]
     question = brief.get("question", "(the behaviour to explain)")
     files = {
+        "project.json": json.dumps({"mode": mode}, indent=2) + "\n",
         "brief.md": BRIEF.format(title=title, question=question, answer=brief.get("answer", "(which measurement would settle it)"),
                                  model=brief.get("model", "(checkpoint, prompts, the score that measures the behaviour)"),
                                  explanations="\n".join(f"{i + 1}. {e}" for i, e in enumerate(explanations))),
@@ -125,7 +149,7 @@ def create(path, title, brief=None, selections=(), catalog=None, language="en", 
     modules = catalog.select(selections) if catalog and selections else []
     if modules:
         (root / "modules.json").write_text(json.dumps({"modules": modules}, indent=2) + "\n", encoding="utf-8")
-    return {"project": str(root), "written": written, "modules": modules,
+    return {"project": str(root), "mode": mode, "written": written, "modules": modules,
             "next": "Fill brief.md and state.md, then add tasks to studies/first.json; `mil describe` lists the operations. "
                     "Start every later session with `mil resume` on this folder."}
 
@@ -138,10 +162,11 @@ def resume(path, catalog, language="en"):
     state = root / "state.md"
     results = sorted(root.glob("results/*/results.md"), key=lambda p: p.stat().st_mtime, reverse=True)
     content = state.read_text(encoding="utf-8") if state.exists() else ""
-    alone = MODES["alone"]["en"] in content or MODES["alone"]["zh-CN"] in content
-    rules = [r for r in catalog.rules("process", language=language)
-             if r["id"] not in (("process-06", "process-07") if alone else ("process-05",))]
-    return {"project": str(root), "state": content or None, "brief": (root / "brief.md").read_text(encoding="utf-8"),
+    mode = _mode(root, content)
+    left_out = {"alone": ("process-06", "process-07", "process-11", "process-12"), "together": ("process-05", "process-11", "process-12"),
+                "team": ("process-06", "process-07")}[mode]
+    rules = [r for r in catalog.rules("process", language=language) if r["id"] not in left_out]
+    return {"project": str(root), "mode": mode, "state": content or None, "brief": (root / "brief.md").read_text(encoding="utf-8"),
             "studies": sorted(str(p.relative_to(root)) for p in root.glob("studies/*.json")),
             "results": [{"report": str(p.relative_to(root)), "written": datetime.fromtimestamp(p.stat().st_mtime).isoformat(timespec="minutes")}
                         for p in results[:8]],

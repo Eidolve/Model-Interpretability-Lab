@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "model-interpretability-lab"
-version = "0.8.1"
+version = "0.9.0"
 description = "A research environment for studying how models represent, compute and behave"
 requires-python = ">=3.10"
 license = "MIT"

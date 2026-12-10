@@ -184,6 +184,22 @@ def three_people(count=120, seed=5):
     return rows
 
 
+def readings(count=80, seed=6):
+    """The same facts in four orders of sentences and names. Each order is one reading; the readings are joined afterwards."""
+    rng = random.Random(seed)
+    rows = []
+    for item in range(count):
+        a, b, c = rng.sample(NAMES, 3)
+        place, thing = rng.choice(PLACES), rng.choice(THINGS)
+        giver, other = (b, a) if item % 2 == 0 else (a, b)
+        home, end = f"{c} was at home.", f" {giver} gave the {thing} to"
+        pairs = {"as written": f"{a} and {b} went to the {place}.", "names swapped": f"{b} and {a} went to the {place}."}
+        for order, pair in pairs.items():
+            for where, text in (("third person first", f"{home} {pair}"), ("third person between", f"{pair} {home}")):
+                rows.append({"prompt": text + end, "answer": " " + other, "wrong": " " + c, "reading": f"{where}, {order}", "item": item})
+    return rows
+
+
 if __name__ == "__main__":
     write("indirect-object-rows.jsonl", indirect_object())
     write("giver-rows.jsonl", giver())
@@ -191,3 +207,4 @@ if __name__ == "__main__":
     write("abilities-rows.jsonl", abilities())
     write("pronoun-rows.jsonl", pronoun())
     write("three-people-rows.jsonl", three_people())
+    write("readings-rows.jsonl", readings())

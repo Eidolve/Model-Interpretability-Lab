@@ -167,7 +167,7 @@ def _act(payload, catalog, manager, progress=None):
     raise ValueError("Unknown action: " + action)
 
 
-KEPT = ("score", "profile", "calibrate", "cross", "frontier", "compare", "sweep")
+KEPT = ("score", "profile", "calibrate", "cross", "frontier", "compare", "sweep", "team")
 
 
 def _store(manager, name):
@@ -255,6 +255,11 @@ def _behavior(payload):
     if step == "calibrate":
         return behavior.calibrate(_json(payload["records"]), payload.get("confidence", "confidence"), payload.get("outcome", "outcome"),
                                   int(payload.get("bins", 5)))
+    if step == "team":
+        return behavior.team(_json(payload["records"]), payload.get("task", "task"), payload.get("member", "member"),
+                             payload.get("outcome", "outcome"), payload.get("score"), payload.get("arrangement"), payload.get("cost"),
+                             prediction=payload.get("prediction"), target=payload.get("target"), binary=payload.get("binary", False),
+                             baseline=payload.get("baseline", "vote"))
     if step == "frontier":
         by = payload.get("by") or ["model", "harness"]
         return behavior.frontier(_json(payload["records"]), by.split(",") if isinstance(by, str) else by,

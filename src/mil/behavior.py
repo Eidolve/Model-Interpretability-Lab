@@ -32,6 +32,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from . import stats
+from .teams import team
 
 DATA = Path(__file__).parent / "data" / "behavior"
 LETTERS = "ABCDEFGH"

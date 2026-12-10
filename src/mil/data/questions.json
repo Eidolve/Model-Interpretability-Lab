@@ -320,6 +320,90 @@
     "en": "Record every step's full prompt with the run's outcome; split by run; ask at which step the outcome becomes readable.",
     "zh-CN": "记录每一步的完整输入和这次运行的结果；按运行划分数据；看结果从第几步起能读出来。"
    }
+  },
+  {
+   "id": "team",
+   "access": [],
+   "keywords": [
+    "team",
+    "multi-agent",
+    "agents",
+    "several agents",
+    "团队",
+    "多个",
+    "协作",
+    "群体",
+    "多智能体"
+   ],
+   "route": {
+    "en": "What several agents add to one",
+    "zh-CN": "多个 agent 比一个多出什么"
+   },
+   "when": {
+    "en": "Several agents work on one task and the question is whether, and through what, they do better than one.",
+    "zh-CN": "几个 agent 做同一件任务，要回答的是：它们是否比一个做得更好，靠的是什么。"
+   },
+   "answer": {
+    "en": "The team against one agent with the same budget and against its own members joined without exchange; how far members err together; which answers the exchange changed, and in which direction.",
+    "zh-CN": "团队与同样预算的单个 agent 相比、与它自己不交流而直接合并的成员相比各差多少；成员在多大程度上一起出错；交流改变了哪些回答，朝哪个方向。"
+   },
+   "not_shown": {
+    "en": "That the channel the team used is what produced the result.",
+    "zh-CN": "结果是由团队所用的通信方式带来的。"
+   },
+   "modules": [
+    "team-gain",
+    "shared-information",
+    "coordination-forms",
+    "model-or-harness",
+    "capability-profile"
+   ],
+   "first": {
+    "en": "Record every member's answer before any exchange, the team's answer after it, and one agent's answer with the same budget, on the same tasks; then `mil behavior team`.",
+    "zh-CN": "在同一批任务上，记录每个成员在交流之前的回答、团队在交流之后的回答，以及同样预算下单个 agent 的回答；然后运行 `mil behavior team`。"
+   }
+  },
+  {
+   "id": "improvement",
+   "access": [],
+   "keywords": [
+    "improve",
+    "improvement",
+    "self-improvement",
+    "recursive",
+    "rsi",
+    "改进",
+    "改善",
+    "自我改进",
+    "递归"
+   ],
+   "route": {
+    "en": "Whether a system got better, and at which level",
+    "zh-CN": "系统是否变好了，在哪个层次上"
+   },
+   "when": {
+    "en": "A prompt, skill, tool, memory design or model was changed, or the system changes itself over rounds.",
+    "zh-CN": "改动了提示词、skill、工具、记忆设计或模型，或者系统在一轮一轮地改动自己。"
+   },
+   "answer": {
+    "en": "The gain on tasks unused by the search, at a matched budget; the part of the system it belongs to; changed and unchanged improvement processes compared by their gains and cumulative effort.",
+    "zh-CN": "同等预算下，在搜索未使用的任务上的增益；它属于系统的哪一部分；改变与未改变的改进过程，在结果与累计投入上的比较。"
+   },
+   "not_shown": {
+    "en": "That a gain on the tasks used for tuning carries over, or that a list of gains means the search itself improved.",
+    "zh-CN": "在用来调整的任务上的增益能够迁移；一连串增益就说明寻找改进的过程本身变好了。"
+   },
+   "modules": [
+    "improvement-levels",
+    "cost-quality",
+    "model-or-harness",
+    "self-knowledge",
+    "capability-profile"
+   ],
+   "first": {
+    "en": "Fix the tasks and the measure before the change and keep some tasks apart; run with and without the change on the same budget.",
+    "zh-CN": "在改动之前定下任务和度量，并留出一部分任务不参与调整；在同样预算下分别运行有这项改动和没有这项改动的系统。"
+   }
   }
  ]
 }

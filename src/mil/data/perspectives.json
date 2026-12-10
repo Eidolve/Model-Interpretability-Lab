@@ -48,8 +48,8 @@
     {
      "do": "small:tinystories-15m",
      "why": {
-      "en": "After the known answer and before a large model: a trained language model that runs on a CPU, with seven measured studies (`story-model.md`).",
-      "zh-CN": "在答案已知的模型之后、大模型之前：一个在 CPU 上就能运行的训练好的语言模型，附七项实测研究（`story-model.md`）。"
+      "en": "After the known answer and before a large model: a trained language model that runs on a CPU, with eight measured studies (`story-model.md`).",
+      "zh-CN": "在答案已知的模型之后、大模型之前：一个在 CPU 上就能运行的训练好的语言模型，附八项实测研究（`story-model.md`）。"
      }
     },
     {

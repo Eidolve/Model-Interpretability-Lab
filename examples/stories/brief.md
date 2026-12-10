@@ -21,6 +21,7 @@ The components that carry the choice, each shown by an intervention with its ref
 - `context-variants.json`: a sentence about a person who was not at the place. Explanation 3 predicts no effect; 2 predicts that the person can be taken for the answer.
 - `three-people.json`: three people at the place, by which of them gave. It separates "the first name of the text" from "the name next to the giver's first mention" as what the writing head takes.
 - `giver-variable.json`, `abilities.json`, `dictionary.json`, `head-motifs.json`: the variable, four abilities under three conditions, a dictionary, attention motifs.
+- `readings.json`: the same story read in four orders, and the four answers joined.
 
 ## Findings
 In `state.md`; the numbers with their references are in the guide `story-model.md`.

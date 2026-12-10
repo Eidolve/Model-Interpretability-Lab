@@ -2321,6 +2321,46 @@
    ],
    "finding": "A synthetic set of short stories in the words a 3 to 4 year old understands, written by GPT-3.5 and GPT-4; models under 10M parameters trained on it write fluent, consistent stories.",
    "opened": true
+  },
+  {
+   "id": "kim2025scaling",
+   "title": "Towards a Science of Scaling Agent Systems",
+   "authors": "Kim, Gu, Park et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2512.08296",
+   "topics": [
+    "agents"
+   ],
+   "finding": "260 configurations of a single agent and four multi-agent designs on six agentic benchmarks: against the single agent, from +80.8% on a decomposable financial task to -70.0% on sequential planning.",
+   "opened": true
+  },
+  {
+   "id": "cemri2025mast",
+   "title": "Why Do Multi-Agent LLM Systems Fail?",
+   "authors": "Cemri, Pan, Yang et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2503.13657",
+   "topics": [
+    "agents"
+   ],
+   "finding": "From 150 traces, 14 kinds of failure in three groups (system design, members working at cross purposes, judging the finished task); more than 1,600 annotated traces from seven frameworks.",
+   "opened": true
+  },
+  {
+   "id": "zhang2025dgm",
+   "title": "Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents",
+   "authors": "Zhang, Hu, Lu, Lange, Clune",
+   "year": 2025,
+   "venue": "arXiv",
+   "url": "https://arxiv.org/abs/2505.22954",
+   "topics": [
+    "agents",
+    "automation"
+   ],
+   "finding": "A coding agent that rewrites its own code and keeps an archive of variants: SWE-bench 20.0% to 50.0%, Polyglot 14.2% to 30.7%.",
+   "opened": true
   }
  ]
 }

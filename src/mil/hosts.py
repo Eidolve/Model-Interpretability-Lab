@@ -39,7 +39,7 @@ def export(manager, output, selections=()):
     write_json(root / "plugin.json", {
         "name": "model-interpretability-lab", "version": __version__, "display_name": "MIL",
         "description": metadata["presentation"]["en"]["summary"],
-        "homepage": "https://github.com/Cherish0925/Model-Interpretability-Lab",
+        "homepage": "https://github.com/Eidolve/Model-Interpretability-Lab",
         "skills": ["skills/" + s for s in skills], "environment": metadata,
         "mcpServers": {"mil": {"transport": "stdio", "command": "${RESEARCH_PYTHON}", "args": ["-B", "${PACKAGE_ROOT}/server.py"],
                                "env": {"MIL_RESEARCH_SPACE": "${WORKSPACE_ROOT}", "PYTHONUTF8": "1"}}}})
